@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuLink, NavigationMenuTrigger, NavigationMenuContent } from './ui/navigation-menu';
 import { buttonVariants } from './ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from './ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from './ui/sheet';
 import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
 import {
@@ -52,6 +52,8 @@ export function Header() {
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-full max-w-sm">
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                    <SheetDescription className="sr-only">Site navigation</SheetDescription>
                     <div className="flex justify-between items-center mb-6">
                         <Link href="/" onClick={() => setIsSheetOpen(false)} className="flex items-center">
                           <Logo />
