@@ -1,7 +1,7 @@
 # Completion — sheet DialogTitle micro-fix
 
 - Branch: `fix/sheet-title` (off master d300a4b, PR #7 merged)
-- PR: (see commit message / HEAD report)
+- PR: https://github.com/ASAYMAN69/newcity/pull/8
 - Status: DONE. Build PASS, typecheck 52 baseline, mobile sheet smoke 0 console errors.
 
 ## Change (only file: `src/components/header.tsx`)
