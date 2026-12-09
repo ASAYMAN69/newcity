@@ -21,7 +21,7 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
         <CardHeader>
           <div className="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-primary/20">
             <Image
-              src={placeholder?.imageUrl || `https://picsum.photos/seed/a${assistant.id}/400/400`}
+              src={placeholder?.imageUrl || assistant.images[0]}
               alt={`Portrait of ${assistant.name}`}
               fill
               className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"
