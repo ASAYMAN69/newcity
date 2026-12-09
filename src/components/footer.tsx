@@ -1,19 +1,13 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { LogoMark } from './logo-mark';
 import { Button } from './ui/button';
 import { Facebook, Twitter, Instagram } from 'lucide-react';
 
 export function Footer() {
   const Logo = () => (
     <div className="flex items-center">
-      <Image 
-        src="/images/logo.png"
-        alt="New City Logo"
-        width={120}
-        height={40}
-        className="object-contain"
-      />
-      <span className="font-headline text-2xl font-bold tracking-tight text-primary -ml-8">
+      <LogoMark className="mr-2 h-10 w-10 text-primary" />
+      <span className="font-headline text-2xl font-bold tracking-tight text-primary">
         New City
       </span>
     </div>
