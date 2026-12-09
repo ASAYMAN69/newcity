@@ -36,7 +36,7 @@ export default async function RentalsPage({ searchParams }: RentalsPageProps) {
       <div className="text-center mb-12">
         <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
           Find Your{' '}
-          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <span className="text-primary">
             New Home
           </span>
         </h1>

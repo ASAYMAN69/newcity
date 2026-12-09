@@ -33,7 +33,7 @@ export function CateringList() {
 
   return (
     <section id="caterers" className="w-full max-w-7xl mx-auto py-8 scroll-mt-20">
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 sticky top-16 bg-background/80 backdrop-blur-sm z-10 p-4 rounded-lg shadow-sm -mx-4">
+      <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 sticky top-16 bg-card z-10 p-4 rounded-lg  -mx-4">
         <div className="flex items-center gap-2 w-full md:max-w-md">
           <div className="relative w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />

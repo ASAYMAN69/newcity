@@ -1,5 +1,19 @@
 import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Hind_Siliguri } from 'next/font/google';
 import './globals.css';
+
+const displayFont = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const bodyFont = Hind_Siliguri({
+  subsets: ['latin', 'bengali'],
+  variable: '--font-body',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/header';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -30,12 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
+      <body className={`${displayFont.variable} ${bodyFont.variable} font-body antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -44,7 +53,7 @@ export default function RootLayout({
         >
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
           >
             Skip to main content
           </a>

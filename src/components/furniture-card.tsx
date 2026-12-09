@@ -13,8 +13,8 @@ type FurnitureCardProps = {
 export function FurnitureCard({ furniture }: FurnitureCardProps) {
   const placeholder = placeholderImages.find(p => p.id === `furniture-${furniture.id}`);
   return (
-    <Link href={`/furniture/${furniture.id}`} className="block group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-      <Card className="overflow-hidden shadow-sm transition-all duration-300 ease-in-out group-hover:shadow-xl motion-safe:group-hover:-translate-y-1 motion-reduce:transform-none flex flex-col h-full">
+    <Link href={`/furniture/${furniture.id}`} className="block group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+      <Card className="overflow-hidden  transition-all duration-300 ease-in-out group-hover:border-primary flex flex-col h-full">
         <CardHeader className="p-0">
           <div className="relative aspect-video">
             <Image
@@ -46,7 +46,7 @@ export function FurnitureCard({ furniture }: FurnitureCardProps) {
         </CardContent>
         <CardFooter className="p-4 pt-0">
           <Badge variant="secondary" className="flex items-center gap-1">
-            <Star aria-hidden="true" className="h-4 w-4 fill-amber-500 text-amber-500" />
+            <Star aria-hidden="true" className="h-4 w-4 fill-accent text-accent" />
             <span>{furniture.rating.toFixed(1)}</span>
           </Badge>
         </CardFooter>

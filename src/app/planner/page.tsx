@@ -70,7 +70,7 @@ export default function PlannerPage() {
   const Recommendation = ({ icon, title, reason, children }: { icon: React.ReactNode, title: string, reason: string, children: React.ReactNode }) => (
     <div>
       <h3 className="font-bold text-lg mb-2 flex items-center gap-2">{icon} {title}</h3>
-      <p className="mb-4 border-l-2 border-primary pl-3 text-sm italic leading-relaxed text-muted-foreground">&ldquo;{reason}&rdquo;</p>
+      <p className="mb-4 rounded-lg bg-secondary/70 px-3 py-2 text-sm leading-relaxed text-muted-foreground">&ldquo;{reason}&rdquo;</p>
       {children}
     </div>
   );
@@ -79,7 +79,7 @@ export default function PlannerPage() {
     <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
       <div className="text-center mb-12">
         <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
-          AI <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Relocation Planner</span>
+          AI <span className="text-primary">Relocation Planner</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
           Tell us what you need, and our AI assistant will create a personalized relocation plan and recommend the perfect local expert for you.
@@ -87,7 +87,7 @@ export default function PlannerPage() {
       </div>
 
       <div className="flex flex-col items-center gap-8">
-        <Card className="w-full max-w-2xl shadow-lg ring-1 ring-border/50">
+        <Card className="w-full max-w-2xl  ">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-6 w-6" /> Your Relocation Needs
@@ -143,7 +143,7 @@ export default function PlannerPage() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={isLoading} className="w-full py-6 text-lg shadow-md" aria-busy={isLoading}>
+                <Button type="submit" disabled={isLoading} className="w-full py-6 text-lg " aria-busy={isLoading}>
                   {isLoading ? (
                     <><LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" /><span className="ml-2">Generating your plan…</span></>
                   ) : (
@@ -159,7 +159,7 @@ export default function PlannerPage() {
 
         <div className="w-full max-w-2xl mt-8">
           {isLoading && (
-            <Card className="animate-pulse shadow-lg ring-1 ring-border/50 motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Generating your plan">
+            <Card className="animate-pulse   motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Generating your plan">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Bot className="h-6 w-6"/> Your Personal Plan</CardTitle>
                     <CardDescription>Our AI is crafting your relocation strategy...</CardDescription>
@@ -174,7 +174,7 @@ export default function PlannerPage() {
           )}
 
           {error && (
-            <Card className="shadow-lg ring-1 ring-destructive/60" role="alert">
+            <Card className=" ring-1 ring-destructive/60" role="alert">
                 <CardHeader>
                     <CardTitle className="text-destructive">An Error Occurred</CardTitle>
                 </CardHeader>
@@ -185,7 +185,7 @@ export default function PlannerPage() {
           )}
 
           {plan && !isLoading && (
-            <Card className="shadow-lg ring-1 ring-border/50" aria-live="polite">
+            <Card className=" " aria-live="polite">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Bot className="h-6 w-6 text-primary"/> Your Personal Plan</CardTitle>
                     <CardDescription>Here is a step-by-step guide for your move.</CardDescription>

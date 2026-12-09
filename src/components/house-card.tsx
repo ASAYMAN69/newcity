@@ -13,8 +13,8 @@ type HouseCardProps = {
 export function HouseCard({ house }: HouseCardProps) {
   const placeholder = PlaceHolderImages.find(p => p.id === house.id.toString());
   return (
-    <Link href={`/rentals/${house.id}`} className="block group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label={`View rental in ${house.location}`}>
-        <Card className="overflow-hidden shadow-sm transition-all duration-300 ease-in-out group-hover:shadow-xl motion-safe:group-hover:-translate-y-1 motion-reduce:transform-none flex flex-col h-full">
+    <Link href={`/rentals/${house.id}`} className="block group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label={`View rental in ${house.location}`}>
+        <Card className="overflow-hidden  transition-all duration-300 ease-in-out group-hover:border-primary flex flex-col h-full">
         <CardHeader className="p-0">
             <div className="relative aspect-video">
             <Image
@@ -48,7 +48,7 @@ export function HouseCard({ house }: HouseCardProps) {
         </CardContent>
         <CardFooter className="p-4 pt-0">
             <Badge variant="secondary" className="flex items-center gap-1" aria-label={`Rated ${house.rating.toFixed(1)} out of 5`}>
-            <Star aria-hidden="true" className="h-4 w-4 fill-amber-500 text-amber-500" />
+            <Star aria-hidden="true" className="h-4 w-4 fill-accent text-accent" />
             <span>{house.rating.toFixed(1)}</span>
             </Badge>
         </CardFooter>

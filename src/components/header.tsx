@@ -37,7 +37,7 @@ export function Header() {
         height={40}
         className="object-contain"
       />
-      <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent -ml-8">
+      <span className="font-headline text-2xl font-bold tracking-tight text-primary -ml-8">
         New City
       </span>
     </>
@@ -45,7 +45,7 @@ export function Header() {
 
   if (isMobile) {
     return (
-      <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
           <div className="w-10">
             {!isHomePage && (
@@ -120,7 +120,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background">
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center">
            <Logo />
@@ -147,7 +147,7 @@ export function Header() {
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
                       <Link href="/catering" aria-current={
                           pathname === '/catering' || pathname.startsWith('/catering/') ? 'page' : undefined
-                        } className={cn((pathname === '/catering' || pathname.startsWith('/catering/')) && 'bg-accent/10 font-medium')}>
+                        } className={cn((pathname === '/catering' || pathname.startsWith('/catering/')) && 'bg-secondary font-medium')}>
                         Catering
                       </Link>
                     </NavigationMenuLink>
@@ -156,7 +156,7 @@ export function Header() {
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
                       <Link href="/furniture" aria-current={
                           pathname === '/furniture' || pathname.startsWith('/furniture/') ? 'page' : undefined
-                        } className={cn((pathname === '/furniture' || pathname.startsWith('/furniture/')) && 'bg-accent/10 font-medium')}>
+                        } className={cn((pathname === '/furniture' || pathname.startsWith('/furniture/')) && 'bg-secondary font-medium')}>
                         Furniture
                       </Link>
                     </NavigationMenuLink>
@@ -165,7 +165,7 @@ export function Header() {
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
                       <Link href="/student-support" aria-current={
                           pathname === '/student-support' || pathname.startsWith('/student-support/') ? 'page' : undefined
-                        } className={cn((pathname === '/student-support' || pathname.startsWith('/student-support/')) && 'bg-accent/10 font-medium')}>
+                        } className={cn((pathname === '/student-support' || pathname.startsWith('/student-support/')) && 'bg-secondary font-medium')}>
                         Student Support
                       </Link>
                     </NavigationMenuLink>
@@ -174,7 +174,7 @@ export function Header() {
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
                       <Link href="/assistant" aria-current={
                           pathname === '/assistant' || pathname.startsWith('/assistant/') ? 'page' : undefined
-                        } className={cn((pathname === '/assistant' || pathname.startsWith('/assistant/')) && 'bg-accent/10 font-medium')}>
+                        } className={cn((pathname === '/assistant' || pathname.startsWith('/assistant/')) && 'bg-secondary font-medium')}>
                         Local Assistants
                       </Link>
                     </NavigationMenuLink>

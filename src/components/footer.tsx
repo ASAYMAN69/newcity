@@ -13,14 +13,14 @@ export function Footer() {
         height={40}
         className="object-contain"
       />
-      <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent -ml-8">
+      <span className="font-headline text-2xl font-bold tracking-tight text-primary -ml-8">
         New City
       </span>
     </div>
   );
 
   return (
-    <footer className="mt-16 border-t bg-muted/40">
+    <footer className="mt-16 border-t bg-secondary/50">
       <div className="container max-w-7xl mx-auto py-12 px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
