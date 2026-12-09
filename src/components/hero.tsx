@@ -34,7 +34,7 @@ export function Hero({ onCTAClick }: HeroProps) {
         </div>
         <div className="group relative order-first h-80 w-full overflow-hidden rounded-3xl shadow-2xl ring-1 ring-border/60 lg:order-last lg:h-full lg:min-h-[28rem]">
             <Image
-                src="https://picsum.photos/seed/hero/800/600"
+                src="/images/hero.webp"
                 alt="Happy people moving to a new city"
                 fill
                 className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"

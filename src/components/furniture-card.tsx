@@ -18,7 +18,7 @@ export function FurnitureCard({ furniture }: FurnitureCardProps) {
         <CardHeader className="p-0">
           <div className="relative aspect-video">
             <Image
-              src={placeholder?.imageUrl || `https://picsum.photos/seed/f${furniture.id}/600/400`}
+              src={placeholder?.imageUrl || furniture.images[0]}
               alt={`Photo of ${furniture.name}`}
               fill
               className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"
