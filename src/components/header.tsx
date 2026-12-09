@@ -31,7 +31,7 @@ export function Header() {
   const Logo = () => (
     <>
       <Image 
-        src="https://i.postimg.cc/HkwsKCjq/1758219798229.png"
+        src="/images/logo.png"
         alt="New City Logo"
         width={120}
         height={40}
