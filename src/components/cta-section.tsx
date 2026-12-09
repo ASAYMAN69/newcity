@@ -5,9 +5,9 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 
 export function CtaSection() {
   return (
-    <section className="w-full max-w-7xl mx-auto py-16">
+    <section className="w-full max-w-7xl py-14 sm:py-16">
       <div className="container mx-auto px-4">
-        <Card className="bg-gradient-to-r from-primary to-accent text-primary-foreground overflow-hidden shadow-2xl">
+        <Card className="overflow-hidden bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-xl ring-1 ring-white/20">
           <div className="p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-left">
               <Sparkles className="h-12 w-12 mb-4 mx-auto md:mx-0" />
@@ -23,7 +23,7 @@ export function CtaSection() {
                 asChild
                 size="lg"
                 variant="secondary"
-                className="text-lg px-8 py-6 shadow-lg transition-transform duration-300 hover:scale-105 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                className="bg-primary-foreground px-8 py-6 text-lg text-primary shadow-lg transition-transform duration-300 hover:bg-primary-foreground/90 motion-safe:hover:scale-[1.03] motion-reduce:transform-none"
               >
                 <Link href="/planner">
                   Get Your Free Plan

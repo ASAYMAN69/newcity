@@ -22,7 +22,7 @@ export function CompanyPortfolio() {
   ];
 
   return (
-    <section id="portfolio" className="w-full max-w-7xl mx-auto py-16 bg-muted/40 rounded-lg">
+    <section id="portfolio" className="w-full max-w-7xl scroll-mt-24 rounded-3xl bg-muted/40 py-14 ring-1 ring-border/50 sm:py-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">About New City</h2>
@@ -33,9 +33,9 @@ export function CompanyPortfolio() {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {achievements.map((item, index) => (
-            <Card key={index} className="text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <Card key={index} className="text-center shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
               <CardContent className="p-6 flex flex-col items-center">
-                <item.icon className="h-12 w-12 text-primary mb-4" />
+                <item.icon aria-hidden="true" className="mb-4 h-12 w-12 text-primary" />
                 <p className="text-3xl font-bold">{item.value}</p>
                 <p className="text-muted-foreground">{item.label}</p>
               </CardContent>

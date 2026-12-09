@@ -10,11 +10,11 @@ export default function Home() {
   const router = useRouter();
 
   return (
-    <main className="flex flex-col items-center justify-start min-h-[calc(100vh-4rem)] p-4 sm:p-8 md:p-12 space-y-16">
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-start space-y-16 px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <Hero onCTAClick={() => router.push('/services')} />
       <CompanyPortfolio />
       <CustomerReviews />
       <CtaSection />
-    </main>
+    </div>
   );
 }
