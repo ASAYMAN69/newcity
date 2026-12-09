@@ -39,8 +39,8 @@ export function CustomerReviews() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((review, index) => (
-            <Card key={index} className="flex flex-col justify-between shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
-              <CardContent className="p-6 text-base italic leading-relaxed text-foreground/85">
+            <Card key={index} className="flex flex-col justify-between  transition-all duration-300 hover:border-primary">
+              <CardContent className="p-6 text-base leading-relaxed text-foreground/85">
                 <blockquote><p>&ldquo;{review.quote}&rdquo;</p></blockquote>
               </CardContent>
               <CardHeader className="p-6 pt-0 mt-auto">

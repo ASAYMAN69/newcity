@@ -94,7 +94,7 @@ export function HouseListings({ initialFilter = 'all' }: HouseListingsProps) {
 
   return (
     <section id="rentals" className="mx-auto w-full max-w-7xl scroll-mt-24 py-8">
-      <div className="-mx-2 sticky top-16 z-10 mb-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border/60 bg-background/90 p-4 shadow-sm backdrop-blur md:flex-row">
+      <div className="-mx-2 sticky top-16 z-10 mb-8 flex flex-col items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 md:flex-row">
         <div className="flex items-center gap-2 w-full md:max-w-md">
           <div className="relative w-full">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
@@ -176,7 +176,7 @@ export function HouseListings({ initialFilter = 'all' }: HouseListingsProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border py-20 text-center">
+        <div className="rounded-lg border border-dashed border-border py-20 text-center">
           <p className="text-xl text-muted-foreground">No houses found for your search.</p>
         </div>
       )}
