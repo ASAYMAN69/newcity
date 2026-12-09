@@ -1,10 +1,8 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import type { Caterer } from '@/lib/data';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
-import { Badge } from './ui/badge';
-import { MapPin, Star, Utensils } from 'lucide-react';
+import { CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { MapPin, Utensils } from 'lucide-react';
 import { placeholderImages } from '@/lib/data';
+import { EntityCardLink, ListingCard, MediaFigure, RatingBadge } from './cards/shared';
 
 type CateringCardProps = {
   caterer: Caterer;
@@ -13,20 +11,16 @@ type CateringCardProps = {
 export function CateringCard({ caterer }: CateringCardProps) {
   const placeholder = placeholderImages.find(p => p.id === `caterer-${caterer.id}`);
   return (
-    <Link href={`/catering/${caterer.id}`} className="block group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-      <Card className="overflow-hidden  transition-all duration-300 ease-in-out group-hover:border-primary flex flex-col h-full">
+    <EntityCardLink href={`/catering/${caterer.id}`}>
+      <ListingCard>
         <CardHeader className="p-0">
-          <div className="relative aspect-video">
-            <Image
-              src={placeholder?.imageUrl || caterer.images[0]}
-              alt={`Food from ${caterer.name}`}
-              fill
-              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"
-              data-ai-hint={placeholder?.imageHint || 'food catering'}
-            />
-          </div>
+          <MediaFigure
+            src={placeholder?.imageUrl || caterer.images[0]}
+            alt={`Food from ${caterer.name}`}
+            imageHint={placeholder?.imageHint || 'food catering'}
+          />
           <div className="p-4 pb-0">
-            <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+            <CardTitle className="tracking-tight text-foreground">
               {caterer.name}
             </CardTitle>
             <p className="text-lg font-semibold">৳{caterer.price_per_meal.toLocaleString()}/meal</p>
@@ -48,12 +42,9 @@ export function CateringCard({ caterer }: CateringCardProps) {
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0">
-          <Badge variant="secondary" className="flex items-center gap-1">
-            <Star aria-hidden="true" className="h-4 w-4 fill-accent text-accent" />
-            <span>{caterer.rating.toFixed(1)}</span>
-          </Badge>
+          <RatingBadge rating={caterer.rating} />
         </CardFooter>
-      </Card>
-    </Link>
+      </ListingCard>
+    </EntityCardLink>
   );
 }

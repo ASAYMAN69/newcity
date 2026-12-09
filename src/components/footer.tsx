@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { LogoMark } from './logo-mark';
+import { PageContainer } from './layout/page-container';
 import { Button } from './ui/button';
 import { Facebook, Twitter, Instagram } from 'lucide-react';
+
+const footerLinkClass =
+  'text-sm text-muted-foreground underline-offset-4 transition-colors duration-motion-fast ease-expo hover:text-foreground hover:underline focus-visible:text-foreground';
 
 export function Footer() {
   const Logo = () => (
@@ -14,10 +18,10 @@ export function Footer() {
   );
 
   return (
-    <footer className="mt-16 border-t bg-secondary/50">
-      <div className="container max-w-7xl mx-auto py-12 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-1">
+    <footer className="surface-inset mt-section border-t">
+      <PageContainer variant="wide" className="py-section-sm">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
             <Link href="/" className="mb-4 inline-block">
               <Logo />
             </Link>
@@ -25,26 +29,26 @@ export function Footer() {
               Making your move to a new city seamless and stress-free. Your one-stop solution for relocation.
             </p>
           </div>
-          <nav aria-label="Services">
+          <nav aria-label="Services" className="md:col-span-3">
             <h3 className="mb-4 text-lg font-semibold">Services</h3>
             <ul className="space-y-2">
-              <li><Link href="/rentals" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Rent a House</Link></li>
-              <li><Link href="/catering" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Catering</Link></li>
-              <li><Link href="/furniture" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Furniture</Link></li>
-              <li><Link href="/assistant" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Local Assistants</Link></li>
-              <li><Link href="/student-support" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Student Support</Link></li>
+              <li><Link href="/rentals" className={footerLinkClass}>Rent a House</Link></li>
+              <li><Link href="/catering" className={footerLinkClass}>Catering</Link></li>
+              <li><Link href="/furniture" className={footerLinkClass}>Furniture</Link></li>
+              <li><Link href="/assistant" className={footerLinkClass}>Local Assistants</Link></li>
+              <li><Link href="/student-support" className={footerLinkClass}>Student Support</Link></li>
             </ul>
           </nav>
-           <div>
-            <h3 className="text-lg font-semibold mb-4">About</h3>
+           <div className="md:col-span-2">
+            <h3 className="mb-4 text-lg font-semibold">About</h3>
             <ul className="space-y-2">
-              <li><Link href="/#portfolio" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">About Us</Link></li>
-              <li><Link href="/#reviews" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Testimonials</Link></li>
-               <li><a href="mailto:contact@newcity.com" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground">Contact Us</a></li>
+              <li><Link href="/#portfolio" className={footerLinkClass}>About Us</Link></li>
+              <li><Link href="/#reviews" className={footerLinkClass}>Testimonials</Link></li>
+               <li><a href="mailto:contact@newcity.com" className={footerLinkClass}>Contact Us</a></li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
+          <div className="md:col-span-3">
+            <h3 className="mb-4 text-lg font-semibold">Follow Us</h3>
             <div className="flex items-center gap-4">
                 <Button variant="ghost" size="icon" asChild>
                     <a href="#" aria-label="Facebook" className="rounded-full hover:bg-accent/15 focus-visible:bg-accent/15">
@@ -64,10 +68,10 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
+        <div className="mt-section-sm border-t pt-8 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} New City. All rights reserved.</p>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   );
 }

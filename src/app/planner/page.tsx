@@ -24,6 +24,8 @@ import { AssistantCard } from '@/components/assistant-card';
 import { HouseCard } from '@/components/house-card';
 import { CateringCard } from '@/components/catering-card';
 import { FurnitureCard } from '@/components/furniture-card';
+import { PageContainer } from '@/components/layout/page-container';
+import { SectionHeader } from '@/components/layout/section';
 import { assistants, houses, caterers, furniture } from '@/lib/data';
 
 const formSchema = z.object({
@@ -76,18 +78,15 @@ export default function PlannerPage() {
   );
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
-          AI <span className="text-primary">Relocation Planner</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-          Tell us what you need, and our AI assistant will create a personalized relocation plan and recommend the perfect local expert for you.
-        </p>
-      </div>
+    <PageContainer variant="wide" spacing="page">
+      <SectionHeader
+        as="h1"
+        title={<>AI <span className="text-primary">Relocation Planner</span></>}
+        description="Tell us what you need, and our AI assistant will create a personalized relocation plan and recommend the perfect local expert for you."
+      />
 
-      <div className="flex flex-col items-center gap-8">
-        <Card className="w-full max-w-2xl  ">
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        <Card className="w-full">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-6 w-6" /> Your Relocation Needs
@@ -157,7 +156,7 @@ export default function PlannerPage() {
           </CardContent>
         </Card>
 
-        <div className="w-full max-w-2xl mt-8">
+        <div className="w-full">
           {isLoading && (
             <Card className="animate-pulse   motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Generating your plan">
                 <CardHeader>
@@ -255,6 +254,6 @@ export default function PlannerPage() {
 
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }

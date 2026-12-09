@@ -1,6 +1,7 @@
 'use client';
 import { Services } from '@/components/services';
 import { useRouter } from 'next/navigation';
+import { PageContainer } from '@/components/layout/page-container';
 
 export default function ServicesPage() {
   const router = useRouter();
@@ -10,8 +11,8 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-10 sm:py-12">
+    <PageContainer variant="wide" spacing="page">
       <Services onRentClick={handleRentClick} />
-    </div>
+    </PageContainer>
   );
 }

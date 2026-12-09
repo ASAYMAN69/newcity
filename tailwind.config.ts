@@ -14,6 +14,32 @@ export default {
         headline: ['var(--font-display)', 'sans-serif'],
         code: ['monospace'],
       },
+      fontSize: {
+        display: ['clamp(2.75rem, 5.5vw + 1rem, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'h-page': ['clamp(2.25rem, 4vw + 0.75rem, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h-section': ['clamp(1.75rem, 3vw + 0.5rem, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'h-card': ['1.5rem', { lineHeight: '1.2', fontWeight: '700' }],
+        price: ['1.75rem', { lineHeight: '1.15', fontWeight: '700' }],
+        eyebrow: ['0.8125rem', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '600' }],
+      },
+      spacing: {
+        section: 'clamp(3.5rem, 7vw, 5.5rem)',
+        'section-sm': 'clamp(2.5rem, 5vw, 3.5rem)',
+        'section-lg': 'clamp(4.5rem, 9vw, 7rem)',
+      },
+      maxWidth: {
+        'shell-narrow': '44rem',
+        'shell-default': '68rem',
+        'shell-wide': '80rem',
+      },
+      transitionTimingFunction: {
+        expo: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+      transitionDuration: {
+        motion: '250ms',
+        'motion-fast': '150ms',
+        'motion-slow': '400ms',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

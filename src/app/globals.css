@@ -58,6 +58,19 @@
   }
 }
 
+@layer components {
+  /* Skeleton v3 surface tiers: flat bordered surfaces, no shadow elevation. */
+  .surface-raised {
+    @apply border bg-card text-card-foreground;
+  }
+  .surface-inset {
+    @apply bg-secondary/50;
+  }
+  .surface-brand {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

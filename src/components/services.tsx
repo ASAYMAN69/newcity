@@ -1,4 +1,6 @@
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { SectionHeader } from './layout/section';
+import { EntityCardLink, ListingCard, IconChip } from './cards/shared';
 import { Home, UtensilsCrossed, Sofa, Users, BookOpenCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -59,27 +61,25 @@ export function Services({ onRentClick }: ServicesProps) {
     const isClickable = service.enabled && (service.href || service.onClick);
 
     const cardContent = (
-      <Card
+      <ListingCard
         onClick={service.onClick}
         className={cn(
-          'group h-full text-center  transition-all duration-300 motion-reduce:transform-none',
+          'text-center',
           isClickable
-            ? 'cursor-pointer hover:border-primary'
-            : 'opacity-50 cursor-not-allowed bg-muted/50'
+            ? 'cursor-pointer'
+            : 'cursor-not-allowed bg-muted/50 opacity-50'
         )}
       >
         <CardHeader className="items-center">
-          <div className="p-4 bg-secondary rounded-lg mb-4 transition-colors duration-300 group-hover:bg-primary">
-            <service.icon aria-hidden="true" className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
-          </div>
+          <IconChip icon={service.icon} />
           <CardTitle>{service.title}</CardTitle>
           <CardDescription>{service.description}</CardDescription>
         </CardHeader>
-      </Card>
+      </ListingCard>
     );
 
     if (service.enabled && service.href) {
-      return <Link href={service.href} className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{cardContent}</Link>;
+      return <EntityCardLink href={service.href}>{cardContent}</EntityCardLink>;
     }
 
     return cardContent;
@@ -87,11 +87,11 @@ export function Services({ onRentClick }: ServicesProps) {
 
 
   return (
-    <section className="w-full max-w-5xl mx-auto py-12">
-      <div className="text-center mb-12">
-        <h2 className="text-balance text-3xl font-extrabold tracking-tight md:text-4xl">Our Services</h2>
-        <p className="text-muted-foreground mt-2">Everything you need for a smooth transition.</p>
-      </div>
+    <section className="mx-auto w-full max-w-5xl">
+      <SectionHeader
+        title="Our Services"
+        description="Everything you need for a smooth transition."
+      />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service) => (
           <ServiceCard key={service.title} service={service} />
