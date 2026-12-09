@@ -7,7 +7,7 @@ export function Footer() {
   const Logo = () => (
     <div className="flex items-center">
       <Image 
-        src="https://i.postimg.cc/HkwsKCjq/1758219798229.png"
+        src="/images/logo.png"
         alt="New City Logo"
         width={120}
         height={40}
