@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { MoveRight } from 'lucide-react';
 import Image from 'next/image';
+import { Section } from './layout/section';
 
 type HeroProps = {
   onCTAClick: () => void;
@@ -8,10 +9,10 @@ type HeroProps = {
 
 export function Hero({ onCTAClick }: HeroProps) {
   return (
-    <section className="relative w-full overflow-hidden">
-      <div className="container relative mx-auto grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
-        <div className="text-left">
-            <h1 className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+    <Section spacing="lg" className="relative overflow-hidden">
+      <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="text-left lg:col-span-6">
+            <h1 className="text-balance text-display tracking-tight text-foreground">
             Travelling to a New city?{' '}
             <span className="text-primary underline decoration-accent decoration-[0.1em] underline-offset-[0.22em]">
                 New City
@@ -24,23 +25,23 @@ export function Hero({ onCTAClick }: HeroProps) {
             <div className="mt-10">
             <Button
                 size="lg"
-                className="px-8 py-6 text-lg  transition-transform duration-300 motion-safe:hover:scale-[1.03] motion-reduce:transform-none"
+                className="px-8 py-6 text-lg  transition-transform duration-motion ease-expo motion-safe:hover:scale-[1.03] motion-reduce:transform-none"
                 onClick={onCTAClick}
             >
                 Let&apos;s move in <MoveRight className="ml-2 h-5 w-5" />
             </Button>
             </div>
         </div>
-        <div className="group relative order-first h-80 w-full overflow-hidden rounded-lg border border-border lg:order-last lg:h-full lg:min-h-[28rem]">
+        <div className="group relative order-first h-80 w-full overflow-hidden rounded-lg border border-border lg:order-last lg:col-span-6 lg:h-full lg:min-h-[28rem]">
             <Image
                 src="/images/hero.webp"
                 alt="Happy people moving to a new city"
                 fill
-                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"
+                className="object-cover transition-transform duration-motion-slow ease-expo motion-safe:group-hover:scale-105 motion-reduce:transform-none"
                 data-ai-hint="people moving city"
             />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

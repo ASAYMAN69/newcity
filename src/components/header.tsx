@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from './theme-toggle';
 import { LogoMark } from './logo-mark';
+import { PageContainer } from './layout/page-container';
 import { cn } from '@/lib/utils';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuLink, NavigationMenuTrigger, NavigationMenuContent } from './ui/navigation-menu';
 import { buttonVariants } from './ui/button';
@@ -40,7 +41,7 @@ export function Header() {
   if (isMobile) {
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background">
-        <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
+        <PageContainer variant="wide" className="grid h-16 grid-cols-[2.5rem_1fr_2.5rem] items-center">
           <div className="w-10">
             {!isHomePage && (
               <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -105,22 +106,22 @@ export function Header() {
             </Link>
           </div>
           
-          <div className="w-10">
+          <div className="w-10 justify-self-end">
             {isHomePage && <ThemeToggle />}
           </div>
-        </div>
+        </PageContainer>
       </header>
     );
   }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background">
-      <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
+      <PageContainer variant="wide" className="grid h-16 grid-cols-[auto_1fr_auto] items-center">
         <Link href="/" className="flex items-center">
            <Logo />
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 justify-self-end">
           {!isHomePage && (
             <NavigationMenu>
               <NavigationMenuList>
@@ -178,7 +179,7 @@ export function Header() {
           )}
           <ThemeToggle />
         </div>
-      </div>
+      </PageContainer>
     </header>
   );
 }

@@ -1,4 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Section, SectionHeader } from './layout/section';
 import { Button } from '@/components/ui/button';
 import { Award, Building, Users, Mail } from 'lucide-react';
 
@@ -22,18 +23,15 @@ export function CompanyPortfolio() {
   ];
 
   return (
-    <section id="portfolio" className="w-full max-w-7xl scroll-mt-24 rounded-lg bg-secondary/50 py-14  sm:py-16">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold">About New City</h2>
-          <p className="text-muted-foreground mt-4 max-w-3xl mx-auto">
-            New City was founded with a simple mission: to make relocating to a new city as seamless and stress-free as possible. We connect you with trusted local services, from housing to expert assistance, ensuring you feel at home from day one.
-          </p>
-        </div>
+    <Section id="portfolio" tier="inset" spacing="md">
+        <SectionHeader
+          title="About New City"
+          description="New City was founded with a simple mission: to make relocating to a new city as seamless and stress-free as possible. We connect you with trusted local services, from housing to expert assistance, ensuring you feel at home from day one."
+        />
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <div className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {achievements.map((item, index) => (
-            <Card key={index} className="text-center  transition-all duration-300 hover:border-primary">
+            <Card key={index} className="text-center transition-colors duration-motion-fast ease-expo hover:border-primary">
               <CardContent className="p-6 flex flex-col items-center">
                 <item.icon aria-hidden="true" className="mb-4 h-12 w-12 text-primary" />
                 <p className="text-3xl font-bold">{item.value}</p>
@@ -53,7 +51,6 @@ export function CompanyPortfolio() {
             </a>
           </Button>
         </div>
-      </div>
-    </section>
+    </Section>
   );
 }

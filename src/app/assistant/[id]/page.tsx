@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DetailTemplate } from '@/components/layout/detail-template';
 import { Star, ArrowLeft, MapPin, Sparkles, Phone } from 'lucide-react';
 
 export default function AssistantDetailPage({ params }: { params: { id: string } }) {
@@ -16,18 +17,12 @@ export default function AssistantDetailPage({ params }: { params: { id: string }
   }
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
-      <Button variant="outline" asChild className="mb-6 inline-flex items-center  sm:mb-8">
-        <Link href="/assistant">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Assistants
-        </Link>
-      </Button>
-
-      <Card className="overflow-hidden  ">
-        <div className="grid md:grid-cols-3">
-          <div className="md:col-span-1">
-            <div className="relative h-full w-full min-h-[250px]">
+    <DetailTemplate
+      backHref="/assistant"
+      backLabel="Back to Assistants"
+      mediaLayout="side"
+      media={
+        <div className="relative h-full w-full min-h-[250px]">
               <Image
                 src={assistant.images[0]}
                 alt={`Portrait of ${assistant.name}`}
@@ -36,10 +31,18 @@ export default function AssistantDetailPage({ params }: { params: { id: string }
                 data-ai-hint="person portrait"
               />
             </div>
-          </div>
-          <div className="md:col-span-2">
-            <CardHeader>
-              <CardTitle className="text-4xl font-extrabold tracking-tight">{assistant.name}</CardTitle>
+      }
+      footer={
+        <CardFooter className="bg-muted/50 p-6">
+          <Button size="lg" className="w-full md:w-auto md:ml-auto text-lg py-6 px-8  hover:border-primary transition-colors">
+            <Phone className="mr-3 h-5 w-5" />
+            Hire {assistant.name.split(' ')[0]}
+          </Button>
+        </CardFooter>
+      }
+    >
+      <CardHeader>
+              <CardTitle className="text-h-page">{assistant.name}</CardTitle>
               <div className="flex items-center gap-2 mt-2 text-lg text-muted-foreground">
                   <MapPin className="h-5 w-5" />
                   <span>{assistant.location}</span>
@@ -50,7 +53,7 @@ export default function AssistantDetailPage({ params }: { params: { id: string }
                       <span className="font-bold">{assistant.rating.toFixed(1)}</span>
                       <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
                   </Badge>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-price text-primary">
                     ৳{assistant.rate.toLocaleString()}
                     <span className="text-base font-normal text-muted-foreground">
                       /hour
@@ -74,15 +77,6 @@ export default function AssistantDetailPage({ params }: { params: { id: string }
                 ))}
                 </div>
             </CardContent>
-          </div>
-        </div>
-        <CardFooter className="bg-muted/40 p-6">
-          <Button size="lg" className="w-full md:w-auto md:ml-auto text-lg py-6 px-8  hover:border-primary transition-colors">
-            <Phone className="mr-3 h-5 w-5" />
-            Hire {assistant.name.split(' ')[0]}
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+    </DetailTemplate>
   );
 }

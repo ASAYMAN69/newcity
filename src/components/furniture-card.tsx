@@ -1,10 +1,8 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import type { Furniture } from '@/lib/data';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
-import { Badge } from './ui/badge';
-import { Star, Sofa, Store } from 'lucide-react';
+import { CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { Sofa, Store } from 'lucide-react';
 import { placeholderImages } from '@/lib/data';
+import { EntityCardLink, ListingCard, MediaFigure, RatingBadge } from './cards/shared';
 
 type FurnitureCardProps = {
   furniture: Furniture;
@@ -13,20 +11,16 @@ type FurnitureCardProps = {
 export function FurnitureCard({ furniture }: FurnitureCardProps) {
   const placeholder = placeholderImages.find(p => p.id === `furniture-${furniture.id}`);
   return (
-    <Link href={`/furniture/${furniture.id}`} className="block group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-      <Card className="overflow-hidden  transition-all duration-300 ease-in-out group-hover:border-primary flex flex-col h-full">
+    <EntityCardLink href={`/furniture/${furniture.id}`}>
+      <ListingCard>
         <CardHeader className="p-0">
-          <div className="relative aspect-video">
-            <Image
-              src={placeholder?.imageUrl || furniture.images[0]}
-              alt={`Photo of ${furniture.name}`}
-              fill
-              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transform-none"
-              data-ai-hint={placeholder?.imageHint || 'modern furniture'}
-            />
-          </div>
+          <MediaFigure
+            src={placeholder?.imageUrl || furniture.images[0]}
+            alt={`Photo of ${furniture.name}`}
+            imageHint={placeholder?.imageHint || 'modern furniture'}
+          />
           <div className="p-4 pb-0">
-            <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+            <CardTitle className="tracking-tight text-foreground">
               {furniture.name}
             </CardTitle>
             <p className="text-lg font-semibold">৳{furniture.price.toLocaleString()}</p>
@@ -45,14 +39,9 @@ export function FurnitureCard({ furniture }: FurnitureCardProps) {
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0">
-          <Badge variant="secondary" className="flex items-center gap-1">
-            <Star aria-hidden="true" className="h-4 w-4 fill-accent text-accent" />
-            <span>{furniture.rating.toFixed(1)}</span>
-          </Badge>
+          <RatingBadge rating={furniture.rating} />
         </CardFooter>
-      </Card>
-    </Link>
+      </ListingCard>
+    </EntityCardLink>
   );
 }
-
-    

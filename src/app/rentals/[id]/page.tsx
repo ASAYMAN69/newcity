@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DetailTemplate } from '@/components/layout/detail-template';
 import { User, Star, ArrowLeft, BedDouble, Bath, Wifi, ParkingSquare, Utensils } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
@@ -50,15 +51,10 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
   }
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 sm:py-12">
-      <Button variant="outline" asChild className="mb-6 inline-flex items-center  sm:mb-8">
-        <Link href="/rentals">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Listings
-        </Link>
-      </Button>
-
-      <Card className="overflow-hidden  ">
+    <DetailTemplate
+      backHref="/rentals"
+      backLabel="Back to Listings"
+      media={
         <Carousel className="w-full">
           <CarouselContent>
             {house.images.map((src, index) => (
@@ -78,18 +74,29 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
           <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
           <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
         </Carousel>
-
-        <CardHeader className="p-6">
+      }
+      footer={
+        <CardFooter className="flex flex-col gap-4 bg-muted/50 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <Badge variant="secondary" className="flex items-center gap-2 py-2 px-4 text-lg">
+            <Star className="h-5 w-5 fill-accent text-accent" />
+            <span className="font-bold">{house.rating.toFixed(1)}</span>
+            <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
+          </Badge>
+          <Button size="lg" className="w-full  sm:w-auto">Book Now</Button>
+        </CardFooter>
+      }
+    >
+      <CardHeader className="p-6">
           <div className="flex flex-col md:flex-row justify-between items-start gap-4">
             <div className="flex-1">
-              <CardTitle className="text-balance text-3xl font-extrabold tracking-tight">{house.location}</CardTitle>
+              <CardTitle className="text-balance text-h-section tracking-tight">{house.location}</CardTitle>
               <div className="flex items-center gap-2 mt-2">
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span className="text-md text-muted-foreground">Hosted by {house.owner}</span>
               </div>
             </div>
             <div className="text-left md:text-right mt-4 md:mt-0">
-              <p className="text-3xl font-bold text-primary">
+              <p className="text-price text-primary">
                 ৳{house.price.toLocaleString()}
                 <span className="text-lg font-normal text-muted-foreground">
                   {house.type === 'monthly' ? '/month' : '/night'}
@@ -133,15 +140,6 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
              </div>
           </div>
         </CardContent>
-        <CardFooter className="flex flex-col gap-4 bg-muted/50 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <Badge variant="secondary" className="flex items-center gap-2 py-2 px-4 text-lg">
-            <Star className="h-5 w-5 fill-accent text-accent" />
-            <span className="font-bold">{house.rating.toFixed(1)}</span>
-            <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
-          </Badge>
-          <Button size="lg" className="w-full  sm:w-auto">Book Now</Button>
-        </CardFooter>
-      </Card>
-    </div>
+    </DetailTemplate>
   );
 }

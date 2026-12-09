@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HouseListings } from '@/components/house-listings';
+import { IndexTemplate } from '@/components/layout/index-template';
 
 export const metadata: Metadata = {
   title: 'Rentals | New City',
@@ -32,20 +33,19 @@ export default async function RentalsPage({ searchParams }: RentalsPageProps) {
     type === 'monthly' || type === 'nightly' ? type : 'all';
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-10 sm:py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
+    <IndexTemplate
+      container="wide"
+      title={
+        <>
           Find Your{' '}
           <span className="text-primary">
             New Home
           </span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-          Browse houses and apartments for monthly or nightly stays, and
-          settle into your new city with ease.
-        </p>
-      </div>
+        </>
+      }
+      description="Browse houses and apartments for monthly or nightly stays, and settle into your new city with ease."
+    >
       <HouseListings initialFilter={initialFilter} />
-    </div>
+    </IndexTemplate>
   );
 }

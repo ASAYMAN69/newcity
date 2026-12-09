@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { tutors as allTutors } from '@/lib/data';
 import { TutorCard } from './tutor-card';
 import { Input } from './ui/input';
+import { FilterBar, EmptyState } from './layout/filter-bar';
 import { Search } from 'lucide-react';
 
 export function TutorList() {
@@ -19,8 +20,8 @@ export function TutorList() {
   }, [searchTerm]);
 
   return (
-    <section id="tutors" className="w-full max-w-7xl mx-auto py-8 scroll-mt-20">
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 sticky top-16 bg-card z-10 p-4 rounded-lg  -mx-4">
+    <section id="tutors" className="w-full scroll-mt-24">
+      <FilterBar>
         <div className="relative w-full md:max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
@@ -31,7 +32,7 @@ export function TutorList() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-      </div>
+      </FilterBar>
 
       {processedTutors.length > 0 ? (
          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
@@ -40,9 +41,7 @@ export function TutorList() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20">
-          <p className="text-xl text-muted-foreground">No tutors found for your search.</p>
-        </div>
+        <EmptyState>No tutors found for your search.</EmptyState>
       )}
     </section>
   );

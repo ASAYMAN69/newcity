@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DetailTemplate } from '@/components/layout/detail-template';
 import { Star, ArrowLeft, MapPin, Sparkles, Phone, BookOpen, Briefcase } from 'lucide-react';
 
 export default function TutorDetailPage({ params }: { params: { id: string } }) {
@@ -15,18 +16,12 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
   }
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
-      <Button variant="outline" asChild className="mb-6 inline-flex items-center  sm:mb-8">
-        <Link href="/student-support/tutors">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Tutors
-        </Link>
-      </Button>
-
-      <Card className="overflow-hidden  ">
-        <div className="grid md:grid-cols-3">
-          <div className="md:col-span-1">
-            <div className="relative h-full w-full min-h-[250px]">
+    <DetailTemplate
+      backHref="/student-support/tutors"
+      backLabel="Back to Tutors"
+      mediaLayout="side"
+      media={
+        <div className="relative h-full w-full min-h-[250px]">
               <Image
                 src={tutor.images[0]}
                 alt={`Portrait of ${tutor.name}`}
@@ -35,10 +30,18 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
                 data-ai-hint="person portrait"
               />
             </div>
-          </div>
-          <div className="md:col-span-2">
-            <CardHeader>
-              <CardTitle className="text-4xl font-extrabold tracking-tight">{tutor.name}</CardTitle>
+      }
+      footer={
+        <CardFooter className="bg-muted/50 p-6">
+          <Button size="lg" className="w-full md:w-auto md:ml-auto text-lg py-6 px-8  hover:border-primary transition-colors">
+            <Phone className="mr-3 h-5 w-5" />
+            Contact {tutor.name.split(' ')[0]}
+          </Button>
+        </CardFooter>
+      }
+    >
+      <CardHeader>
+              <CardTitle className="text-h-page">{tutor.name}</CardTitle>
               <div className="flex items-center gap-2 mt-2 text-lg text-muted-foreground">
                   <MapPin className="h-5 w-5" />
                   <span>{tutor.location}</span>
@@ -53,7 +56,7 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
                       <span className="font-bold">{tutor.rating.toFixed(1)}</span>
                       <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
                   </Badge>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-price text-primary">
                     ৳{tutor.rate.toLocaleString()}
                     <span className="text-base font-normal text-muted-foreground">
                       /month
@@ -77,15 +80,6 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
                 ))}
                 </div>
             </CardContent>
-          </div>
-        </div>
-        <CardFooter className="bg-muted/40 p-6">
-          <Button size="lg" className="w-full md:w-auto md:ml-auto text-lg py-6 px-8  hover:border-primary transition-colors">
-            <Phone className="mr-3 h-5 w-5" />
-            Contact {tutor.name.split(' ')[0]}
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+    </DetailTemplate>
   );
 }

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { houses as allHouses, type House } from '@/lib/data';
 import { HouseCard } from './house-card';
 import { Input } from './ui/input';
+import { FilterBar, EmptyState } from './layout/filter-bar';
 import { Button } from './ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Label } from '@/components/ui/label';
@@ -93,8 +94,8 @@ export function HouseListings({ initialFilter = 'all' }: HouseListingsProps) {
   const hasMore = displayedHouses.length < processedHouses.length;
 
   return (
-    <section id="rentals" className="mx-auto w-full max-w-7xl scroll-mt-24 py-8">
-      <div className="-mx-2 sticky top-16 z-10 mb-8 flex flex-col items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 md:flex-row">
+    <section id="rentals" className="w-full scroll-mt-24">
+      <FilterBar>
         <div className="flex items-center gap-2 w-full md:max-w-md">
           <div className="relative w-full">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
@@ -163,7 +164,7 @@ export function HouseListings({ initialFilter = 'all' }: HouseListingsProps) {
             Hire for me
           </Button>
         </Link>
-      </div>
+      </FilterBar>
 
       <p id="rental-results-count" className="mb-6 text-sm text-muted-foreground" role="status" aria-live="polite">
         Showing {displayedHouses.length} of {processedHouses.length} {processedHouses.length === 1 ? 'rental' : 'rentals'}
@@ -176,9 +177,7 @@ export function HouseListings({ initialFilter = 'all' }: HouseListingsProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-dashed border-border py-20 text-center">
-          <p className="text-xl text-muted-foreground">No houses found for your search.</p>
-        </div>
+        <EmptyState>No houses found for your search.</EmptyState>
       )}
 
       <div className="flex justify-center mt-12">
