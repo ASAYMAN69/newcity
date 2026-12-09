@@ -16,11 +16,17 @@ DECK = Path(__file__).resolve().parent
 ASSETS, ICONS, RAW = DECK/"assets", DECK/"icons", DECK/"icons"/"raw"
 for d in (ASSETS, ICONS, RAW): d.mkdir(parents=True, exist_ok=True)
 
-DEEP=RGBColor(0x03,0x2E,0x37); TEAL=RGBColor(0x04,0x8F,0xA7); BLUE=RGBColor(0x27,0x4E,0xDB)
-PALE=RGBColor(0xE6,0xF5,0xF7); MIST=RGBColor(0xCF,0xE9,0xED); WHITE=RGBColor(0xFF,0xFF,0xFF)
-INK=RGBColor(0x0B,0x3A,0x44); MUTED=RGBColor(0x4A,0x6E,0x77); GOLD=RGBColor(0xF2,0xB8,0x05)
-ORANGE=RGBColor(0xC2,0x6A,0x1B); PURPLE=RGBColor(0x7C,0x5C,0xBF)
-FONT="Calibri"; W,H=Inches(13.333),Inches(7.5)
+# v3 site scheme (src/app/globals.css + DESIGN.md, exact HSL->hex)
+PAPER=RGBColor(0xF9,0xF5,0xEE); FG=RGBColor(0x39,0x28,0x1D); CARD=RGBColor(0xFD,0xFB,0xF7)
+CREAM=RGBColor(0xFC,0xF9,0xF3); SAND=RGBColor(0xEA,0xDD,0xCC); MUTEDFG=RGBColor(0x76,0x58,0x42)
+TERRA=RGBColor(0xAB,0x3F,0x21); MARIGOLD=RGBColor(0xF0,0x9A,0x0F); ESPRESSO=RGBColor(0x22,0x1A,0x16)
+DARKFG=RGBColor(0xF0,0xE8,0xDB); LTTERRA=RGBColor(0xE4,0x7B,0x58); DARKGOLD=RGBColor(0xF2,0xAA,0x36)
+BORDERC=RGBColor(0xDB,0xCB,0xB8); OLIVE=RGBColor(0x64,0x8D,0x49); CINNAMON=RGBColor(0xCB,0x80,0x4D); BERRY=RGBColor(0xB1,0x43,0x56)
+# v2 aliases remapped to v3 tokens
+DEEP=ESPRESSO; TEAL=TERRA; BLUE=MARIGOLD; ORANGE=CINNAMON; PURPLE=BERRY
+PALE=PAPER; MIST=SAND; WHITE=CREAM; GOLD=DARKGOLD; INK=FG; MUTED=MUTEDFG
+FONT_HEAD="Bricolage Grotesque"; FONT_BODY="Hind Siliguri"; FONT=FONT_BODY
+W,H=Inches(13.333),Inches(7.5)
 
 def img(name, rel):
     src=ROOT/"public/images"/rel; out=ASSETS/(name+".jpg")
@@ -91,9 +97,10 @@ def shape(s,kind,x,y,w,h,fill=None):
     if fill is None: sh.fill.background()
     else: sh.fill.solid(); sh.fill.fore_color.rgb=fill
     sh.line.fill.background(); return sh
-def card(s,x,y,w,h,fill=WHITE):
-    c=shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,x,y,w,h,fill); c.adjustments[0]=0.07; return c
-def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=MSO_ANCHOR.TOP,leading=1.08):
+def card(s,x,y,w,h,fill=CARD):
+    c=shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,x,y,w,h,fill); c.adjustments[0]=0.07
+    c.line.color.rgb=BORDERC; c.line.width=Pt(1); return c
+def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=MSO_ANCHOR.TOP,leading=1.08,font=None):
     tb=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)); tf=tb.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor
     for m in ("margin_left","margin_right","margin_top","margin_bottom"): setattr(tf,m,0)
     if isinstance(runs,str): runs=[runs]
@@ -101,7 +108,7 @@ def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=
         p=tf.paragraphs[0] if i==0 else tf.add_paragraph(); p.alignment=align; p.line_spacing=leading
         if isinstance(para,str): para=[(para,{})]
         for txt,ov in para:
-            r=p.add_run(); r.text=txt; f=r.font; f.name=FONT; f.size=Pt(ov.get("size",size)); f.bold=ov.get("bold",bold); f.color.rgb=ov.get("color",color)
+            r=p.add_run(); r.text=txt; f=r.font; f.name=ov.get("font",font or FONT_BODY); f.size=Pt(ov.get("size",size)); f.bold=ov.get("bold",bold); f.color.rgb=ov.get("color",color)
     return tb
 def notes(s,t): s.notes_slide.notes_text_frame.text=t
 def pic(s,path,x,y,w,h): return s.shapes.add_picture(path,Inches(x),Inches(y),Inches(w),Inches(h))
@@ -119,21 +126,21 @@ def icon(s,name,x,y,size=0.62,bg=TEAL,hexcolor="FFFFFF"):
         r.font.name="DejaVu Sans"; r.font.size=Pt(20); r.font.bold=True; r.font.color.rgb=WHITE
 def head(s,kicker,headline,n,kcolor=TEAL):
     text(s,0.55,0.45,10,0.35,kicker.upper(),size=13,bold=True,color=kcolor)
-    text(s,0.55,0.85,12.2,1.0,headline,size=34,bold=True,color=DEEP,leading=0.98)
+    text(s,0.55,0.85,12.2,1.0,headline,size=30,bold=True,color=FG,leading=0.98,font=FONT_HEAD)
     pageno(s,n)
 def point_cards(s,points,y=2.15,h=2.5):
     """points: list of (icon, bold-part, rest, circle-color). ≤6 words each incl bold."""
-    cols=[TEAL,BLUE,ORANGE]
+    cols=[TERRA,MARIGOLD,ESPRESSO]
     for i,(ic,b,rest) in enumerate([(p[0],p[1],p[2]) for p in points]):
         x=0.55+i*4.22; card(s,x,y,3.85,h)
         icon(s,ic,x+0.3,y+0.3,0.85,bg=cols[i%3])
-        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":21,"color":DEEP})],[(rest,{"size":17,"color":MUTED})]],leading=1.15) if rest else \
-        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":21,"color":DEEP})]],leading=1.15)
+        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})],[(rest,{"size":17,"color":MUTED})]],leading=1.15) if rest else \
+        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})]],leading=1.15)
 
 # ---------- 1 TITLE (≤30 words) ----------
 s=slide(DEEP); pic(s,HERO,6.4,0,6.93,7.5)
 text(s,0.65,0.55,5.2,0.4,"NEW CITY",size=15,bold=True,color=GOLD)
-text(s,0.65,1.45,5.5,2.0,"Your guide to settling in a new city.",size=42,bold=True,color=WHITE,leading=1.04)
+text(s,0.65,1.45,5.5,2.0,"Your guide to settling in a new city.",size=38,bold=True,color=WHITE,leading=1.04,font=FONT_HEAD)
 text(s,0.65,3.7,5.2,0.5,"Rentals, help, food, furniture, books, tutors.",size=16,color=MIST)
 for i,ic in enumerate(["home","utensils","users","heart"]):
     icon(s,ic,0.65+i*0.95,4.45,0.72,bg=TEAL)
@@ -168,17 +175,17 @@ notes(s,"How it works. Compare detail = actual data fields: rent type, bedrooms,
 # ---------- 6 MARKET (giant numerals) ----------
 s=slide(DEEP)
 text(s,0.55,0.45,10,0.35,"MARKET",size=13,bold=True,color=GOLD)
-text(s,0.55,0.82,12.2,0.8,"Big cities. Constant moves.",size=34,bold=True,color=WHITE)
-rows=[("users","TAM","56.7M","urban residents",TEAL,7.4),
-      ("truck","EACH YEAR","≈1.7M","move or resettle",BLUE,6.2),
-      ("map-pin","SAM","≈0.60M","movers reachable",PURPLE,5.2),
-      ("target","SOM","≈3,000","moves, year-3 target",ORANGE,4.4)]
+text(s,0.55,0.82,12.2,0.8,"Big cities. Constant moves.",size=30,bold=True,color=WHITE,font=FONT_HEAD)
+rows=[("users","TAM","56.7M","urban residents",TERRA,7.4),
+      ("truck","EACH YEAR","≈1.7M","move or resettle",CINNAMON,6.2),
+      ("map-pin","SAM","≈0.60M","movers reachable",BERRY,5.2),
+      ("target","SOM","≈3,000","moves, year-3 target",OLIVE,4.4)]
 for i,(ic,lab,num,sub,col,wdt) in enumerate(rows):
     y=1.95+i*1.18
     shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,0.55,y,wdt,1.02,fill=col)
-    icon(s,ic,0.8,y+0.19,0.64,bg=WHITE,hexcolor="0B3A44")
+    icon(s,ic,0.8,y+0.19,0.64,bg=WHITE,hexcolor="221A16")
     text(s,1.65,y+0.12,wdt-1.2,0.85,
-         [[(lab+"  ",{"bold":True,"color":WHITE,"size":12}),(num,{"bold":True,"color":WHITE,"size":30})],
+         [[(lab+"  ",{"bold":True,"color":WHITE,"size":12}),(num,{"bold":True,"color":WHITE,"size":30,"font":FONT_HEAD})],
           [(sub,{"color":WHITE,"size":13})]],leading=1.0)
 text(s,0.55,6.78,10,0.3,"Assumptions + sources: speaker notes.",size=10,color=MIST)
 pageno(s,6,color=GOLD)
@@ -196,18 +203,18 @@ notes(s,"Business model is PROPOSED, not operating — nothing is charged today.
 
 # ---------- 9 STAGE HONESTLY ----------
 s=slide(); head(s,"Stage, honestly","Live demo. Mock catalogue. No fake traction.",9)
-stats=[("list-checks","82","demo listings",TEAL),("circle-check","1","verified planner submit",BLUE),("ban","0","revenue claimed",ORANGE)]
+stats=[("list-checks","82","demo listings",TERRA),("circle-check","1","verified planner submit",OLIVE),("ban","0","revenue claimed",BERRY)]
 for i,(ic,num,lab,col) in enumerate(stats):
     x=0.55+i*4.22; card(s,x,2.15,3.85,3.3)
     icon(s,ic,x+0.3,2.45,0.85,bg=col)
-    text(s,x+0.3,3.5,3.3,1.7,[[(num,{"bold":True,"size":64,"color":col})],[(lab,{"size":18,"color":MUTED})]],leading=1.05)
+    text(s,x+0.3,3.5,3.3,1.7,[[(num,{"bold":True,"size":60,"color":col,"font":FONT_HEAD})],[(lab,{"size":18,"color":MUTED})]],leading=1.05)
 notes(s,"Stage honesty. Verified: production deployment at newcity.asayman.xyz, retest PASS incl. one successful /planner AI submit (project context); 82 listings counted in src/lib/data.ts (30/12/8/12/8/12 across 6 categories). Listings/people/prices/reviews are demonstration data, not real supply — the 0 is deliberate: no users/revenue claimed because none evidenced. Real supplier onboarding is the gating work.")
 
 # ---------- 10 VISION ----------
 s=slide(DEEP)
 pic(s,FURN,7.3,0,6.03,7.5)  # Bangladesh home interior (sofa/living-room photo from local catalog), replaces v1 pavilion
 text(s,0.65,0.55,5.5,0.35,"VISION",size=13,bold=True,color=GOLD)
-text(s,0.65,0.95,6.2,1.7,"Every city. One starter kit.",size=36,bold=True,color=WHITE,leading=1.05)
+text(s,0.65,0.95,6.2,1.7,"Every city. One starter kit.",size=32,bold=True,color=WHITE,leading=1.05,font=FONT_HEAD)
 icon(s,"home",0.65,3.1,0.8,bg=TEAL)
 text(s,1.7,3.35,4.5,0.45,"Landing well.",size=21,bold=True,color=WHITE)
 icon(s,"heart",0.65,4.15,0.8,bg=BLUE)
