@@ -34,7 +34,7 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Services</h3>
             <ul className="space-y-2">
-              <li><Link href="/#rentals" className="text-sm text-muted-foreground hover:text-primary">Rent a House</Link></li>
+              <li><Link href="/rentals" className="text-sm text-muted-foreground hover:text-primary">Rent a House</Link></li>
               <li><Link href="/catering" className="text-sm text-muted-foreground hover:text-primary">Catering</Link></li>
               <li><Link href="/furniture" className="text-sm text-muted-foreground hover:text-primary">Furniture</Link></li>
               <li><Link href="/assistant" className="text-sm text-muted-foreground hover:text-primary">Local Assistants</Link></li>

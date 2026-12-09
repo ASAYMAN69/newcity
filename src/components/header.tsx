@@ -74,10 +74,10 @@ export function Header() {
                             <AccordionTrigger className={cn(buttonVariants({ variant: "ghost" }), "justify-between text-base font-normal")}>Residence</AccordionTrigger>
                             <AccordionContent className="pb-0 pl-4">
                                 <div className="flex flex-col space-y-1">
-                                    <Link href="/#rentals" className={cn(buttonVariants({ variant: "ghost" }), "justify-start text-base font-normal")} onClick={() => setIsSheetOpen(false)}>
+                                    <Link href="/rentals?type=monthly" className={cn(buttonVariants({ variant: "ghost" }), "justify-start text-base font-normal")} onClick={() => setIsSheetOpen(false)}>
                                         Per Month
                                     </Link>
-                                    <Link href="/#rentals-nightly" className={cn(buttonVariants({ variant: "ghost" }), "justify-start text-base font-normal")} onClick={() => setIsSheetOpen(false)}>
+                                    <Link href="/rentals?type=nightly" className={cn(buttonVariants({ variant: "ghost" }), "justify-start text-base font-normal")} onClick={() => setIsSheetOpen(false)}>
                                         Per Night
                                     </Link>
                                 </div>
@@ -134,10 +134,10 @@ export function Header() {
                       <NavigationMenuTrigger>Residence</NavigationMenuTrigger>
                       <NavigationMenuContent>
                           <ul className="grid w-[400px] gap-3 p-4 md:w-[200px] lg:w-[250px] ">
-                               <ListItem href="/#rentals" title="Per Month">
+                               <ListItem href="/rentals?type=monthly" title="Per Month">
                                   Find your next home for a long-term stay.
                               </ListItem>
-                              <ListItem href="/#rentals-nightly" title="Per Night">
+                              <ListItem href="/rentals?type=nightly" title="Per Night">
                                   Book a short stay for your vacation or trip.
                               </ListItem>
                           </ul>

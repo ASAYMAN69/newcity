@@ -6,8 +6,21 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://newcity.asayman.xyz'),
   title: 'New City',
   description: 'Your guide to settling in a new city.',
+  openGraph: {
+    title: 'New City',
+    description: 'Your guide to settling in a new city.',
+    url: 'https://newcity.asayman.xyz',
+    siteName: 'New City',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'New City',
+    description: 'Your guide to settling in a new city.',
+  },
 };
 
 export default function RootLayout({

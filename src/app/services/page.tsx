@@ -6,9 +6,7 @@ export default function ServicesPage() {
   const router = useRouter();
 
   const handleRentClick = () => {
-    // This assumes you have a page or section for rentals.
-    // Let's navigate to the root and scroll to the rentals section.
-    router.push('/#rentals');
+    router.push('/rentals');
   };
 
   return (

@@ -52,7 +52,7 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
   return (
     <main className="container max-w-5xl mx-auto py-12 px-4">
       <Button variant="outline" asChild className="mb-8 inline-flex items-center">
-        <Link href="/#rentals">
+        <Link href="/rentals">
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Listings
         </Link>
