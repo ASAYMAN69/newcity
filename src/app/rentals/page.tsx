@@ -32,20 +32,20 @@ export default async function RentalsPage({ searchParams }: RentalsPageProps) {
     type === 'monthly' || type === 'nightly' ? type : 'all';
 
   return (
-    <main className="container max-w-7xl mx-auto py-12 px-4">
+    <div className="container mx-auto max-w-7xl px-4 py-10 sm:py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold">
+        <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
           Find Your{' '}
           <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             New Home
           </span>
         </h1>
-        <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+        <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
           Browse houses and apartments for monthly or nightly stays, and
           settle into your new city with ease.
         </p>
       </div>
       <HouseListings initialFilter={initialFilter} />
-    </main>
+    </div>
   );
 }

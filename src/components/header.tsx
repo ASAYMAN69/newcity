@@ -45,7 +45,7 @@ export function Header() {
 
   if (isMobile) {
     return (
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
           <div className="w-10">
             {!isHomePage && (
@@ -120,7 +120,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center">
            <Logo />
@@ -145,28 +145,36 @@ export function Header() {
                   </NavigationMenuItem>
                 <NavigationMenuItem>
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
-                      <Link href="/catering">
+                      <Link href="/catering" aria-current={
+                          pathname === '/catering' || pathname.startsWith('/catering/') ? 'page' : undefined
+                        } className={cn((pathname === '/catering' || pathname.startsWith('/catering/')) && 'bg-accent/10 font-medium')}>
                         Catering
                       </Link>
                     </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
-                      <Link href="/furniture">
+                      <Link href="/furniture" aria-current={
+                          pathname === '/furniture' || pathname.startsWith('/furniture/') ? 'page' : undefined
+                        } className={cn((pathname === '/furniture' || pathname.startsWith('/furniture/')) && 'bg-accent/10 font-medium')}>
                         Furniture
                       </Link>
                     </NavigationMenuLink>
                 </NavigationMenuItem>
                  <NavigationMenuItem>
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
-                      <Link href="/student-support">
+                      <Link href="/student-support" aria-current={
+                          pathname === '/student-support' || pathname.startsWith('/student-support/') ? 'page' : undefined
+                        } className={cn((pathname === '/student-support' || pathname.startsWith('/student-support/')) && 'bg-accent/10 font-medium')}>
                         Student Support
                       </Link>
                     </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                     <NavigationMenuLink asChild className={cn(buttonVariants({ variant: "ghost" }), "transition-colors text-foreground")}>
-                      <Link href="/assistant">
+                      <Link href="/assistant" aria-current={
+                          pathname === '/assistant' || pathname.startsWith('/assistant/') ? 'page' : undefined
+                        } className={cn((pathname === '/assistant' || pathname.startsWith('/assistant/')) && 'bg-accent/10 font-medium')}>
                         Local Assistants
                       </Link>
                     </NavigationMenuLink>

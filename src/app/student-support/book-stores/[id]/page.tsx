@@ -16,15 +16,15 @@ export default function BookStoreDetailPage({ params }: { params: { id: string }
   }
 
   return (
-    <main className="container max-w-5xl mx-auto py-12 px-4">
-      <Button variant="outline" asChild className="mb-8 inline-flex items-center">
+    <div className="container mx-auto max-w-5xl px-4 py-8 sm:py-12">
+      <Button variant="outline" asChild className="mb-6 inline-flex items-center shadow-sm sm:mb-8">
         <Link href="/student-support/book-stores">
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Book Stores
         </Link>
       </Button>
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden shadow-lg ring-1 ring-border/50">
         <Carousel className="w-full">
           <CarouselContent>
             {store.images.map((src, index) => (
@@ -77,9 +77,9 @@ export default function BookStoreDetailPage({ params }: { params: { id: string }
             </div>
           </div>
         </CardContent>
-        <CardFooter className="bg-muted/50 p-6 flex justify-between items-center">
+        <CardFooter className="flex flex-col gap-4 bg-muted/50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <Badge variant="secondary" className="flex items-center gap-2 py-2 px-4 text-lg">
-            <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+            <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
             <span className="font-bold">{store.rating.toFixed(1)}</span>
             <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
           </Badge>
@@ -89,7 +89,7 @@ export default function BookStoreDetailPage({ params }: { params: { id: string }
           </Button>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   );
 }
 

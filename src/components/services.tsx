@@ -62,15 +62,15 @@ export function Services({ onRentClick }: ServicesProps) {
       <Card
         onClick={service.onClick}
         className={cn(
-          'group text-center transition-all duration-300 h-full',
+          'group h-full text-center shadow-sm transition-all duration-300 motion-reduce:transform-none',
           isClickable
-            ? 'cursor-pointer hover:shadow-xl hover:-translate-y-2 hover:border-primary'
+            ? 'cursor-pointer hover:border-primary hover:shadow-lg motion-safe:hover:-translate-y-1'
             : 'opacity-50 cursor-not-allowed bg-muted/50'
         )}
       >
         <CardHeader className="items-center">
           <div className="p-4 bg-primary/10 rounded-full mb-4 transition-colors duration-300 group-hover:bg-primary">
-            <service.icon className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
+            <service.icon aria-hidden="true" className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
           </div>
           <CardTitle>{service.title}</CardTitle>
           <CardDescription>{service.description}</CardDescription>
@@ -79,7 +79,7 @@ export function Services({ onRentClick }: ServicesProps) {
     );
 
     if (service.enabled && service.href) {
-      return <Link href={service.href} className="block h-full">{cardContent}</Link>;
+      return <Link href={service.href} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{cardContent}</Link>;
     }
 
     return cardContent;
@@ -89,7 +89,7 @@ export function Services({ onRentClick }: ServicesProps) {
   return (
     <section className="w-full max-w-5xl mx-auto py-12">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold">Our Services</h2>
+        <h2 className="text-balance text-3xl font-extrabold tracking-tight md:text-4xl">Our Services</h2>
         <p className="text-muted-foreground mt-2">Everything you need for a smooth transition.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

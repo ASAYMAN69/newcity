@@ -10,8 +10,8 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="container max-w-7xl mx-auto py-12 px-4">
+    <div className="container mx-auto max-w-7xl px-4 py-10 sm:py-12">
       <Services onRentClick={handleRentClick} />
-    </main>
+    </div>
   );
 }

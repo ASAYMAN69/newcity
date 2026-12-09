@@ -28,7 +28,7 @@ const reviews = [
 
 export function CustomerReviews() {
   return (
-    <section id="reviews" className="w-full max-w-7xl mx-auto py-16">
+    <section id="reviews" className="w-full max-w-7xl scroll-mt-24 py-14 sm:py-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">What Our Clients Say</h2>
@@ -39,9 +39,9 @@ export function CustomerReviews() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((review, index) => (
-            <Card key={index} className="flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-              <CardContent className="p-6 text-base text-foreground/80 italic">
-                <p>"{review.quote}"</p>
+            <Card key={index} className="flex flex-col justify-between shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
+              <CardContent className="p-6 text-base italic leading-relaxed text-foreground/85">
+                <blockquote><p>&ldquo;{review.quote}&rdquo;</p></blockquote>
               </CardContent>
               <CardHeader className="p-6 pt-0 mt-auto">
                 <div className="flex items-center gap-4">
@@ -57,9 +57,9 @@ export function CustomerReviews() {
                   <div>
                     <p className="font-bold text-lg">{review.name}</p>
                     <p className="text-sm text-muted-foreground">{review.role}</p>
-                     <div className="flex items-center gap-0.5 mt-1">
+                     <div className="mt-1 flex items-center gap-0.5" role="img" aria-label={`Rated ${review.rating} out of 5`}>
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
+                        <Star aria-hidden="true"
                           key={i}
                           className={`h-5 w-5 ${
                             i < review.rating ? 'text-yellow-500 fill-yellow-500' : 'text-muted-foreground/30'

@@ -15,15 +15,15 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
   }
 
   return (
-    <main className="container max-w-4xl mx-auto py-12 px-4">
-      <Button variant="outline" asChild className="mb-8 inline-flex items-center">
+    <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
+      <Button variant="outline" asChild className="mb-6 inline-flex items-center shadow-sm sm:mb-8">
         <Link href="/student-support/tutors">
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Tutors
         </Link>
       </Button>
 
-      <Card className="overflow-hidden shadow-lg">
+      <Card className="overflow-hidden shadow-lg ring-1 ring-border/50">
         <div className="grid md:grid-cols-3">
           <div className="md:col-span-1">
             <div className="relative h-full w-full min-h-[250px]">
@@ -49,7 +49,7 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
               </div>
               <div className="flex items-center gap-4 mt-4">
                   <Badge variant="secondary" className="flex items-center gap-2 py-2 px-4 text-md">
-                      <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+                      <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
                       <span className="font-bold">{tutor.rating.toFixed(1)}</span>
                       <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
                   </Badge>
@@ -86,6 +86,6 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
           </Button>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   );
 }

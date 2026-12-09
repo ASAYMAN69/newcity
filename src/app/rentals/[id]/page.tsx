@@ -50,15 +50,15 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
   }
 
   return (
-    <main className="container max-w-5xl mx-auto py-12 px-4">
-      <Button variant="outline" asChild className="mb-8 inline-flex items-center">
+    <div className="container mx-auto max-w-5xl px-4 py-8 sm:py-12">
+      <Button variant="outline" asChild className="mb-6 inline-flex items-center shadow-sm sm:mb-8">
         <Link href="/rentals">
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Listings
         </Link>
       </Button>
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden shadow-lg ring-1 ring-border/50">
         <Carousel className="w-full">
           <CarouselContent>
             {house.images.map((src, index) => (
@@ -82,7 +82,7 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
         <CardHeader className="p-6">
           <div className="flex flex-col md:flex-row justify-between items-start gap-4">
             <div className="flex-1">
-              <CardTitle className="text-3xl font-bold">{house.location}</CardTitle>
+              <CardTitle className="text-balance text-3xl font-extrabold tracking-tight">{house.location}</CardTitle>
               <div className="flex items-center gap-2 mt-2">
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span className="text-md text-muted-foreground">Hosted by {house.owner}</span>
@@ -121,7 +121,7 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
 
           <div className="mt-6 pt-6 border-t">
              <h3 className="text-xl font-semibold mb-4">Property Details</h3>
-             <div className="flex items-center gap-6 text-md">
+             <div className="flex flex-wrap items-center gap-4 text-md sm:gap-6">
                 <div className="flex items-center gap-2">
                     <BedDouble className="h-5 w-5 text-primary" />
                     <span>{house.bedrooms} {house.bedrooms > 1 ? 'Bedrooms' : 'Bedroom'}</span>
@@ -133,15 +133,15 @@ export default function HouseDetailPage({ params }: { params: { id: string } }) 
              </div>
           </div>
         </CardContent>
-        <CardFooter className="bg-muted/50 p-6 flex justify-between items-center">
+        <CardFooter className="flex flex-col gap-4 bg-muted/50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <Badge variant="secondary" className="flex items-center gap-2 py-2 px-4 text-lg">
-            <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+            <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
             <span className="font-bold">{house.rating.toFixed(1)}</span>
             <span className="text-sm text-muted-foreground ml-1">(Rating)</span>
           </Badge>
-          <Button size="lg">Book Now</Button>
+          <Button size="lg" className="w-full shadow-md sm:w-auto">Book Now</Button>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   );
 }

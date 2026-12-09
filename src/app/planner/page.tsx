@@ -70,24 +70,24 @@ export default function PlannerPage() {
   const Recommendation = ({ icon, title, reason, children }: { icon: React.ReactNode, title: string, reason: string, children: React.ReactNode }) => (
     <div>
       <h3 className="font-bold text-lg mb-2 flex items-center gap-2">{icon} {title}</h3>
-      <p className="text-sm text-muted-foreground mb-4 italic border-l-2 border-primary pl-3">"{reason}"</p>
+      <p className="mb-4 border-l-2 border-primary pl-3 text-sm italic leading-relaxed text-muted-foreground">&ldquo;{reason}&rdquo;</p>
       {children}
     </div>
   );
 
   return (
-    <main className="container max-w-4xl mx-auto py-12 px-4">
+    <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold">
+        <h1 className="text-balance text-4xl font-extrabold tracking-tight md:text-5xl">
           AI <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Relocation Planner</span>
         </h1>
-        <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+        <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
           Tell us what you need, and our AI assistant will create a personalized relocation plan and recommend the perfect local expert for you.
         </p>
       </div>
 
       <div className="flex flex-col items-center gap-8">
-        <Card className="shadow-lg w-full max-w-2xl">
+        <Card className="w-full max-w-2xl shadow-lg ring-1 ring-border/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-6 w-6" /> Your Relocation Needs
@@ -104,7 +104,7 @@ export default function PlannerPage() {
                     <FormItem>
                       <FormLabel>Destination City</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Dhaka, Chittagong" {...field} />
+                        <Input placeholder="e.g., Dhaka, Chittagong" className="h-11" autoComplete="address-level2" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -132,7 +132,7 @@ export default function PlannerPage() {
                       <FormControl>
                         <Textarea
                           placeholder="Tell us what you're looking for. e.g., 'I am moving with my family of four and need a 3-bedroom apartment near a good school. We also need help setting up utilities and finding a reliable caterer.'"
-                          className="min-h-[120px]"
+                          className="min-h-[120px] leading-relaxed"
                           {...field}
                         />
                       </FormControl>
@@ -143,9 +143,9 @@ export default function PlannerPage() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={isLoading} className="w-full text-lg py-6">
+                <Button type="submit" disabled={isLoading} className="w-full py-6 text-lg shadow-md" aria-busy={isLoading}>
                   {isLoading ? (
-                    <LoaderCircle className="animate-spin" />
+                    <><LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" /><span className="ml-2">Generating your plan…</span></>
                   ) : (
                     <>
                       Generate My Plan <Sparkles className="ml-2 h-5 w-5" />
@@ -159,22 +159,22 @@ export default function PlannerPage() {
 
         <div className="w-full max-w-2xl mt-8">
           {isLoading && (
-            <Card className="shadow-lg animate-pulse">
+            <Card className="animate-pulse shadow-lg ring-1 ring-border/50 motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Generating your plan">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Bot className="h-6 w-6"/> Your Personal Plan</CardTitle>
                     <CardDescription>Our AI is crafting your relocation strategy...</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div className="h-4 bg-muted rounded w-3/4"></div>
-                    <div className="h-4 bg-muted rounded w-1/2"></div>
-                    <div className="h-4 bg-muted rounded w-full"></div>
-                    <div className="h-4 bg-muted rounded w-2/3"></div>
+                    <div aria-hidden="true" className="h-4 w-3/4 rounded bg-muted"></div>
+                    <div aria-hidden="true" className="h-4 rounded bg-muted w-1/2"></div>
+                    <div aria-hidden="true" className="h-4 rounded bg-muted w-full"></div>
+                    <div aria-hidden="true" className="h-4 rounded bg-muted w-2/3"></div>
                 </CardContent>
             </Card>
           )}
 
           {error && (
-            <Card className="shadow-lg border-destructive">
+            <Card className="shadow-lg ring-1 ring-destructive/60" role="alert">
                 <CardHeader>
                     <CardTitle className="text-destructive">An Error Occurred</CardTitle>
                 </CardHeader>
@@ -185,7 +185,7 @@ export default function PlannerPage() {
           )}
 
           {plan && !isLoading && (
-            <Card className="shadow-lg">
+            <Card className="shadow-lg ring-1 ring-border/50" aria-live="polite">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Bot className="h-6 w-6 text-primary"/> Your Personal Plan</CardTitle>
                     <CardDescription>Here is a step-by-step guide for your move.</CardDescription>
@@ -255,6 +255,6 @@ export default function PlannerPage() {
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }
