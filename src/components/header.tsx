@@ -3,9 +3,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from './theme-toggle';
+import { LogoMark } from './logo-mark';
 import { cn } from '@/lib/utils';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuLink, NavigationMenuTrigger, NavigationMenuContent } from './ui/navigation-menu';
 import { buttonVariants } from './ui/button';
@@ -30,14 +30,8 @@ export function Header() {
 
   const Logo = () => (
     <>
-      <Image 
-        src="/images/logo.png"
-        alt="New City Logo"
-        width={120}
-        height={40}
-        className="object-contain"
-      />
-      <span className="font-headline text-2xl font-bold tracking-tight text-primary -ml-8">
+      <LogoMark className="mr-2 h-10 w-10 text-primary" />
+      <span className="font-headline text-2xl font-bold tracking-tight text-primary">
         New City
       </span>
     </>
