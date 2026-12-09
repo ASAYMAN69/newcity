@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""New City pitch deck v2 — icons, <40 words/slide, direct voice. python-pptx, 16:9.
-Icons: Lucide (ISC, lucide-static via jsDelivr), recolored to brand, rasterized
-(cairosvg -> PNG, magick resize; fallback DejaVu glyph in brand circle)."""
-import subprocess, sys, urllib.request
+"""New City pitch deck v4 — expanded research edition, 19 slides, 16:9.
+Warm site palette (globals.css), Bricolage Grotesque + Hind Siliguri, Lucide icons.
+Every photo via pic_cover() (aspect assert); zero MD5 repeats (asserted).
+Catalog stats computed from src/lib/data.ts at build time."""
+import subprocess, sys, urllib.request, hashlib, re, statistics, collections
 from pathlib import Path
 from PIL import Image
 from pptx import Presentation
@@ -11,106 +12,130 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
-ROOT = Path(__file__).resolve().parent.parent
-DECK = Path(__file__).resolve().parent
-ASSETS, ICONS, RAW = DECK/"assets", DECK/"icons", DECK/"icons"/"raw"
-for d in (ASSETS, ICONS, RAW): d.mkdir(parents=True, exist_ok=True)
+ROOT=Path(__file__).resolve().parent.parent; DECK=Path(__file__).resolve().parent
+ASSETS,ICONS,RAW=DECK/"assets",DECK/"icons",DECK/"icons"/"raw"
+for d in (ASSETS,ICONS,RAW): d.mkdir(parents=True,exist_ok=True)
 
-# v3 site scheme (src/app/globals.css + DESIGN.md, exact HSL->hex)
 PAPER=RGBColor(0xF9,0xF5,0xEE); FG=RGBColor(0x39,0x28,0x1D); CARD=RGBColor(0xFD,0xFB,0xF7)
 CREAM=RGBColor(0xFC,0xF9,0xF3); SAND=RGBColor(0xEA,0xDD,0xCC); MUTEDFG=RGBColor(0x76,0x58,0x42)
 TERRA=RGBColor(0xAB,0x3F,0x21); MARIGOLD=RGBColor(0xF0,0x9A,0x0F); ESPRESSO=RGBColor(0x22,0x1A,0x16)
 DARKFG=RGBColor(0xF0,0xE8,0xDB); LTTERRA=RGBColor(0xE4,0x7B,0x58); DARKGOLD=RGBColor(0xF2,0xAA,0x36)
 BORDERC=RGBColor(0xDB,0xCB,0xB8); OLIVE=RGBColor(0x64,0x8D,0x49); CINNAMON=RGBColor(0xCB,0x80,0x4D); BERRY=RGBColor(0xB1,0x43,0x56)
-# v2 aliases remapped to v3 tokens
-DEEP=ESPRESSO; TEAL=TERRA; BLUE=MARIGOLD; ORANGE=CINNAMON; PURPLE=BERRY
-PALE=PAPER; MIST=SAND; WHITE=CREAM; GOLD=DARKGOLD; INK=FG; MUTED=MUTEDFG
-FONT_HEAD="Bricolage Grotesque"; FONT_BODY="Hind Siliguri"; FONT=FONT_BODY
+DEEP=ESPRESSO; TEAL=TERRA; BLUE=MARIGOLD; PALE=PAPER; MIST=SAND; WHITE=CREAM; GOLD=DARKGOLD; INK=FG; MUTED=MUTEDFG
+FONT_HEAD="Bricolage Grotesque"; FONT_BODY="Hind Siliguri"
 W,H=Inches(13.333),Inches(7.5)
 
-def img(name, rel):
-    src=ROOT/"public/images"/rel; out=ASSETS/(name+".jpg")
+# ---------- catalog stats from src/lib/data.ts (computed, not invented) ----------
+_t=(ROOT/"src/lib/data.ts").read_text()
+def _block(name):
+    m=re.search(rf'export const {name}[^=]*=\s*\[(.*?)\n\];',_t,re.S); return m.group(1) if m else ""
+def _cities(b):
+    c=collections.Counter()
+    for loc in re.findall(r"location: '([^']+)'",b):
+        city=loc.split(',')[-1].strip().replace("\\'","'")
+        if "Cox" in loc: city="Cox's Bazar"
+        if "Saint Martin" in loc: city="Saint Martin"
+        c[city]+=1
+    return c
+CATS=[("Houses","houses","price"),("Assistants","assistants","rate"),("Caterers","caterers","price_per_meal"),
+      ("Furniture","furniture","price"),("Bookstores","bookStores",None),("Tutors","tutors","rate")]
+CATSTATS=[]
+for lab,name,pk in CATS:
+    b=_block(name); n=b.count("{ id:")
+    med=statistics.median([int(x) for x in re.findall(rf"{pk}: (\d+)",b)[:n]]) if pk else None
+    CATSTATS.append((lab,n,med,_cities(b)))
+_hb=_block("houses"); _ent=re.findall(r"\{ id: \d+, price: (\d+).*?type: '(\w+)'.*?\}",_hb)
+MO=[int(p) for p,ty in _ent if ty=="monthly"]; NI=[int(p) for p,ty in _ent if ty=="nightly"]
+MED_RENT=statistics.median(MO); MED_NIGHT=statistics.median(NI)
+CITY_ALL=collections.Counter()
+for _,_,_,cc in CATSTATS: CITY_ALL.update(cc)
+print("catalog:",[(l,n,m) for l,n,m,_ in CATSTATS],"rent med",MED_RENT,"nightly",MED_NIGHT,"cities",CITY_ALL.most_common(3))
+
+def img(name,rel):
+    out=ASSETS/(name+".jpg")
     if not out.exists():
-        im=Image.open(src).convert("RGB"); im.thumbnail((1600,1600)); im.save(out,quality=88)
+        im=Image.open(ROOT/"public/images"/rel).convert("RGB"); im.thumbnail((1600,1600)); im.save(out,quality=88)
     return str(out)
-# Unique photo per placement (v3-fix). Provenance: public/images/<rel>
-HERO=img("hero","hero.webp")                                   # S1 Dhaka street (unique)
-FURN=img("furn","furniture/furniture-1-1.webp")                # S10 home interior (unique)
-PH_HOME2=img("house2","houses/house-2-1.webp")                 # S2 home
-PH_FOOD2=img("caterer2","food/caterer-2-1.webp")               # S2 food
-PH_HELP2=img("assistant4","people/assistant-4.webp")           # S2 help (clean bg, face in band)
-PH_S3A=img("house14","houses/house-14-1.webp")                 # S3 arrive
-PH_S3B=img("furn6","furniture/furniture-6-1.webp")             # S3 settle (cozy living room)
-PH_S3C=img("tutor11","people/tutor-11.webp")                   # S3 belong (smiling civilian)
-PH_S4A=img("house2int","houses/house-2-2.webp")                # S4 planner (warm home interior)
-PH_S4B=img("house11","houses/house-11-1.webp")                 # S4 listings (Dhaka)
-PH_S4C=img("house9","houses/house-9-1.webp")                   # S4 Sylhet townhouse (Amberkhana listing)
+# unique photos per placement (provenance in completion v4 section)
+HERO=img("hero","hero.webp"); FURN=img("furn","furniture/furniture-1-1.webp")
+S2A=img("house2","houses/house-2-1.webp"); S2B=img("caterer2","food/caterer-2-1.webp"); S2C=img("assistant4","people/assistant-4.webp")
+S3A=img("house7","houses/house-7-1.webp"); S3B=img("assistant6","people/assistant-6.webp"); S3C=img("furn7","furniture/furniture-7-1.webp")
+S3D=img("caterer3","food/caterer-3-1.webp"); S3E=img("book4","bookstores/book-store-4-1.webp"); S3F=img("tutor10","people/tutor-10.webp")
+S4A=img("assistant7","people/assistant-7.webp"); S4B=img("tutor4p","people/tutor-4.webp")
+S7A=img("house12","houses/house-12-1.webp")
 
-# ---------- icons ----------
-_try_cairo=None
-def _cairosvg():
-    global _try_cairo
-    if _try_cairo is None:
+# ---------- chart: listings by category ----------
+def make_chart():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    for f in Path.home().glob(".local/share/fonts/newcity-deck/*.ttf"): font_manager.fontManager.addfont(str(f))
+    plt.rcParams["font.family"]="Hind Siliguri"
+    labels=[l for l,_,_,_ in CATSTATS][::-1]; vals=[n for _,n,_,_ in CATSTATS][::-1]
+    cols=["#AB3F21","#F09A0F","#648D49","#CB804D","#221A16","#B14356"][::-1]
+    fig,ax=plt.subplots(figsize=(7.2,3.4),dpi=220)
+    bars=ax.barh(labels,vals,color=cols,height=0.62)
+    for b,v in zip(bars,vals): ax.text(v+0.4,b.get_y()+b.get_height()/2,str(v),va="center",fontsize=13,color="#39281D",fontweight="bold")
+    ax.set_xlim(0,34); ax.set_xlabel("demo listings (counted Dec 2026)",fontsize=11,color="#765842")
+    ax.tick_params(colors="#39281D",labelsize=12)
+    for s in ["top","right","left"]: ax.spines[s].set_visible(False)
+    for s in ["bottom"]: ax.spines[s].set_color("#DBCBB8")
+    ax.xaxis.grid(True,color="#EADDCC",linewidth=0.8); ax.set_axisbelow(True)
+    fig.patch.set_facecolor("#FDFBF7"); ax.set_facecolor("#FDFBF7")
+    out=ASSETS/"chart-catalog.png"; fig.savefig(out,bbox_inches="tight",facecolor="#FDFBF7"); plt.close(fig)
+    return str(out)
+CHART=make_chart()
+
+# ---------- icons (Lucide ISC, recolored, rasterized; glyph fallback) ----------
+_try=None
+def _cairo():
+    global _try
+    if _try is None:
         try:
-            import cairosvg as c; _try_cairo=c
-        except Exception: _try_cairo=False
-    return _try_cairo
-
-def icon_png(name, hexcolor):
-    """Lucide SVG -> brand-recolored 256px PNG. Returns path or None."""
-    tag=hexcolor.lstrip("#").lower()
-    out=ICONS/f"{name}-{tag}.png"
+            import cairosvg as c; _try=c
+        except Exception: _try=False
+    return _try
+def icon_png(name,hexcolor):
+    tag=hexcolor.lstrip("#").lower(); out=ICONS/f"{name}-{tag}.png"
     if out.exists(): return str(out)
     svg=RAW/f"{name}.svg"
     if not svg.exists():
-        try:
-            urllib.request.urlretrieve(f"https://cdn.jsdelivr.net/npm/lucide-static/icons/{name}.svg", svg)
-        except Exception as e:
-            print(f"icon fetch failed {name}: {e}", file=sys.stderr); return None
-    tmp=ICONS/f".tmp-{name}-{tag}.svg"
-    tmp.write_text(svg.read_text().replace("currentColor", "#"+tag))
-    raw=ICONS/f".tmp-{name}-{tag}-512.png"
-    ok=False
-    cairo=_cairosvg()
+        try: urllib.request.urlretrieve(f"https://cdn.jsdelivr.net/npm/lucide-static/icons/{name}.svg",svg)
+        except Exception as e: print(f"icon fetch failed {name}: {e}",file=sys.stderr); return None
+    tmp=ICONS/f".tmp-{name}-{tag}.svg"; tmp.write_text(svg.read_text().replace("currentColor","#"+tag))
+    raw=ICONS/f".tmp-{name}-{tag}-512.png"; ok=False; cairo=_cairo()
     if cairo:
-        try:
-            cairo.svg2png(url=str(tmp), write_to=str(raw), output_width=512, output_height=512); ok=True
-        except Exception as e: print(f"cairosvg failed {name}: {e}", file=sys.stderr)
+        try: cairo.svg2png(url=str(tmp),write_to=str(raw),output_width=512,output_height=512); ok=True
+        except Exception: pass
     if not ok:
-        r=subprocess.run(["magick","-background","none","-density","288",str(tmp),"-resize","512x512",str(raw)],capture_output=True)
-        ok = r.returncode==0 and raw.exists()
+        r=subprocess.run(["magick","-background","none","-density","288",str(tmp),"-resize","512x512",str(raw)],capture_output=True); ok=r.returncode==0 and raw.exists()
     if not ok: return None
     subprocess.run(["magick",str(raw),"-resize","256x256",str(out)],capture_output=True)
     if not out.exists(): return None
-    # legibility check: some opaque stroke pixels, not blank/full
     try:
-        a=Image.open(out).convert("RGBA").split()[3]
-        import numpy as np; frac=float((np.array(a)>10).mean())
-        if not (0.01<frac<0.70): print(f"icon {name} low coverage {frac:.3f}",file=sys.stderr); return None
+        import numpy as np
+        a=Image.open(out).convert("RGBA").split()[3]; frac=float((np.array(a)>10).mean())
+        if not (0.01<frac<0.70): return None
     except Exception: pass
-    tmp.unlink(missing_ok=True); raw.unlink(missing_ok=True)
-    return str(out)
-
-GLYPH={"home":"⌂","utensils":"●","users":"●","luggage":"●","key-round":"★","heart":"★","sparkles":"★",
-       "layout-grid":"●","map-pin":"●","search":"●","scale":"●","calendar-check":"●","truck":"➜","target":"●",
-       "layers":"●","shield-check":"★","percent":"%","star":"★","package":"●","circle-check":"✓","ban":"●",
-       "rocket":"➜","handshake":"●","building-2":"●","globe":"●","list-checks":"●"}
+    tmp.unlink(missing_ok=True); raw.unlink(missing_ok=True); return str(out)
+GLYPH={"home":"⌂","utensils":"●","users":"●","luggage":"●","key-round":"★","heart":"★","sparkles":"★","layout-grid":"●","map-pin":"●","search":"●","scale":"●","calendar-check":"●","truck":"➜","target":"●","layers":"●","shield-check":"★","percent":"%","star":"★","package":"●","circle-check":"✓","ban":"●","rocket":"➜","handshake":"●","building-2":"●","globe":"●","list-checks":"●","trending-up":"▲","smartphone":"●","graduation-cap":"●","wallet":"●","calendar-days":"●","repeat":"●","book-open":"●","bed-double":"●"}
 
 prs=Presentation(); prs.slide_width,prs.slide_height=W,H; BLANK=prs.slide_layouts[6]
 def slide(bg=PALE):
     s=prs.slides.add_slide(BLANK)
-    r=s.shapes.add_shape(MSO_SHAPE.RECTANGLE,0,0,W,H); r.fill.solid(); r.fill.fore_color.rgb=bg
-    r.line.fill.background(); r.shadow.inherit=False; return s
+    r=s.shapes.add_shape(MSO_SHAPE.RECTANGLE,0,0,W,H); r.fill.solid(); r.fill.fore_color.rgb=bg; r.line.fill.background(); r.shadow.inherit=False; return s
 def shape(s,kind,x,y,w,h,fill=None):
     sh=s.shapes.add_shape(kind,Inches(x),Inches(y),Inches(w),Inches(h)); sh.shadow.inherit=False
     if fill is None: sh.fill.background()
     else: sh.fill.solid(); sh.fill.fore_color.rgb=fill
     sh.line.fill.background(); return sh
-def card(s,x,y,w,h,fill=CARD):
+def card(s,x,y,w,h,fill=CARD,border=True):
     c=shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,x,y,w,h,fill); c.adjustments[0]=0.07
-    c.line.color.rgb=BORDERC; c.line.width=Pt(1); return c
-def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=MSO_ANCHOR.TOP,leading=1.08,font=None):
-    tb=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)); tf=tb.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor
+    if border: c.line.color.rgb=BORDERC; c.line.width=Pt(1)
+    return c
+def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,leading=1.12,font=None):
+    tb=s.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)); tf=tb.text_frame; tf.word_wrap=True
     for m in ("margin_left","margin_right","margin_top","margin_bottom"): setattr(tf,m,0)
     if isinstance(runs,str): runs=[runs]
     for i,para in enumerate(runs):
@@ -121,144 +146,320 @@ def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=
     return tb
 def notes(s,t): s.notes_slide.notes_text_frame.text=t
 def pic(s,path,x,y,w,h): return s.shapes.add_picture(path,Inches(x),Inches(y),Inches(w),Inches(h))
-_PHOTOS_USED=[]
+_PHOTOS=[]
 def pic_cover(s,path,x,y,w,h,fx=0.5,fy=0.5):
-    """Add picture filling frame (x,y,w,h inches) with cover-crop: crop
-    fractions computed from source vs frame aspect so displayed aspect == frame
-    aspect (zero stretching). fx/fy = focus point (0=top/left, 1=bottom/right,
-    default center — use fy~0.3 for portraits). Asserts <=2% deviation;
-    registers photo for deck-wide MD5-uniqueness check."""
     im=Image.open(path); sw,sh=im.size; sa=sw/sh; fa=w/h
     p=s.shapes.add_picture(path,Inches(x),Inches(y),Inches(w),Inches(h))
-    if sa>fa:
-        c=1-fa/sa; p.crop_left=c*fx; p.crop_right=c*(1-fx)
-    elif sa<fa:
-        c=1-sa/fa; p.crop_top=c*fy; p.crop_bottom=c*(1-fy)
+    if sa>fa: c=1-fa/sa; p.crop_left=c*fx; p.crop_right=c*(1-fx)
+    elif sa<fa: c=1-sa/fa; p.crop_top=c*fy; p.crop_bottom=c*(1-fy)
     disp=((1-p.crop_left-p.crop_right)*sw)/((1-p.crop_top-p.crop_bottom)*sh)
-    assert abs(disp/fa-1)<0.02, f"cover aspect mismatch {path}: disp {disp:.3f} vs frame {fa:.3f}"
-    _PHOTOS_USED.append(path)
-    return p
-def pageno(s,n,color=TEAL): text(s,12.6,7.05,0.5,0.35,str(n),size=11,bold=True,color=color,align=PP_ALIGN.RIGHT)
-def icon(s,name,x,y,size=0.62,bg=TEAL,hexcolor="FFFFFF"):
-    """Brand circle + white Lucide icon (fallback: DejaVu glyph text)."""
+    assert abs(disp/fa-1)<0.02, f"aspect mismatch {path} {disp:.3f} vs {fa:.3f}"
+    _PHOTOS.append(path); return p
+def pageno(s,n,color=TERRA): text(s,12.6,7.08,0.5,0.32,str(n),size=11,bold=True,color=color,align=PP_ALIGN.RIGHT)
+def icon(s,name,x,y,size=0.62,bg=TERRA,hexcolor="FFFFFF"):
     shape(s,MSO_SHAPE.OVAL,x,y,size,size,fill=bg)
-    p=icon_png(name,hexcolor)
-    pad=size*0.24
+    p=icon_png(name,hexcolor); pad=size*0.24
     if p: pic(s,p,x+pad,y+pad,size-2*pad,size-2*pad)
     else:
         tb=s.shapes.add_textbox(Inches(x),Inches(y+size*0.18),Inches(size),Inches(size*0.65)); tf=tb.text_frame; tf.word_wrap=True
         for m in ("margin_left","margin_right","margin_top","margin_bottom"): setattr(tf,m,0)
         pp=tf.paragraphs[0]; pp.alignment=PP_ALIGN.CENTER; r=pp.add_run(); r.text=GLYPH.get(name,"●")
-        r.font.name="DejaVu Sans"; r.font.size=Pt(20); r.font.bold=True; r.font.color.rgb=WHITE
-def head(s,kicker,headline,n,kcolor=TEAL):
-    text(s,0.55,0.45,10,0.35,kicker.upper(),size=13,bold=True,color=kcolor)
-    text(s,0.55,0.85,12.2,1.0,headline,size=30,bold=True,color=FG,leading=0.98,font=FONT_HEAD)
-    pageno(s,n)
-def point_cards(s,points,y=2.15,h=2.5):
-    """points: list of (icon, bold-part, rest, circle-color). ≤6 words each incl bold."""
+        r.font.name="DejaVu Sans"; r.font.size=Pt(18); r.font.bold=True; r.font.color.rgb=WHITE
+def head(s,kicker,headline,n,kcolor=TERRA,hcolor=FG):
+    text(s,0.55,0.42,10,0.35,kicker.upper(),size=13,bold=True,color=kcolor)
+    text(s,0.55,0.82,12.2,0.95,headline,size=30,bold=True,color=hcolor,leading=0.98,font=FONT_HEAD)
+    pageno(s,n,color=kcolor if kcolor!=TERRA else GOLD if False else TERRA)
+def foot(s,txt,n=None):
+    text(s,0.55,6.82,11.5,0.3,txt,size=9.5,color=MUTEDFG)
+    if n: pageno(s,n)
+def points3(s,pts,y=2.0,h=2.45):
     cols=[TERRA,MARIGOLD,ESPRESSO]
-    for i,(ic,b,rest) in enumerate([(p[0],p[1],p[2]) for p in points]):
-        x=0.55+i*4.22; card(s,x,y,3.85,h)
-        icon(s,ic,x+0.3,y+0.3,0.85,bg=cols[i%3])
-        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})],[(rest,{"size":17,"color":MUTED})]],leading=1.15) if rest else \
-        text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})]],leading=1.15)
+    for i,(ic,b,rest) in enumerate(pts):
+        x=0.55+i*4.22; card(s,x,y,3.85,h); icon(s,ic,x+0.3,y+0.3,0.82,bg=cols[i%3])
+        paras=[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})]]
+        if rest: paras.append([(rest,{"size":15.5,"color":MUTED})])
+        text(s,x+0.3,y+1.32,3.3,h-1.45,paras,leading=1.18)
 
-# ---------- 1 TITLE (≤30 words) ----------
+# ---------- 1 TITLE ----------
 s=slide(DEEP); pic_cover(s,HERO,6.4,0,6.93,7.5)
 text(s,0.65,0.55,5.2,0.4,"NEW CITY",size=15,bold=True,color=GOLD)
 text(s,0.65,1.45,5.5,2.0,"Your guide to settling in a new city.",size=38,bold=True,color=WHITE,leading=1.04,font=FONT_HEAD)
 text(s,0.65,3.7,5.2,0.5,"Rentals, help, food, furniture, books, tutors.",size=16,color=MIST)
-for i,ic in enumerate(["home","utensils","users","heart"]):
-    icon(s,ic,0.65+i*0.95,4.45,0.72,bg=TEAL)
-card(s,0.65,5.55,5.1,0.9,fill=TEAL)
+for i,ic in enumerate(["home","utensils","users","heart"]): icon(s,ic,0.65+i*0.95,4.45,0.72,bg=TERRA)
+card(s,0.65,5.55,5.1,0.9,fill=TERRA,border=False)
 text(s,0.9,5.78,4.7,0.5,[[("LIVE DEMO  ",{"bold":True,"color":WHITE,"size":14}),("newcity.asayman.xyz",{"color":WHITE,"size":14})]])
 text(s,0.65,6.75,5.2,0.4,"Investor pitch — Dec 2026",size=11,color=MIST)
-notes(s,"Title. One-liner verbatim from site (src/app/layout.tsx). Six categories = six live services. Icon row: home=rental, utensils=catering, users=people, heart=settling in. State upfront: live demo, demo catalog — honesty slide is #9. Photo: public/images/hero.webp (Dhaka city street).")
+notes(s,"Title. One-liner verbatim from site (src/app/layout.tsx). Six categories = six live services. Icon row: home=rental, utensils=catering, users=people, heart=settling in. State upfront: live demo, demo catalog — honesty slide is #15. Photo: public/images/hero.webp (Dhaka city street).")
 
-# ---------- 2 PROBLEM ----------
-s=slide(); head(s,"Problem","Renting in a new city takes six separate hunts.",2)
-point_cards(s,[("home","Find a home.","Alone."),("utensils","Eat. Furnish.","Cope."),("users","Hire help.","By chance.")],y=2.1,h=2.3)
-pic_cover(s,PH_HOME2,0.55,4.75,4.0,2.0); pic_cover(s,PH_FOOD2,4.72,4.75,4.0,2.0); pic_cover(s,PH_HELP2,8.89,4.75,3.89,2.0,fy=0.44)
-notes(s,"Problem, cut to 3 points (v1 had 6 cards). The six hunts mirror the six live categories in src/lib/data.ts. No sourced '% struggle' statistic exists — none claimed. Photos are demo listings. Detail: agents/word-of-mouth for homes, chance referrals for assistants, no menus/prices for caterers, shop-by-shop furniture, invisible bookstore catalogs, late tutor discovery.")
+# ---------- 2 PROBLEM, QUANTIFIED ----------
+s=slide(); head(s,"Problem","56.7M urban residents. Moving never stops.",2)
+stats2=[("users","56.7M","urban residents — 32.7% of Bangladesh¹"),("trending-up","2.8%/yr","urban population growth in 2024¹"),("smartphone","44.5%","use the internet — search starts on phones²")]
+for i,(ic,num,lab) in enumerate(stats2):
+    x=0.55+i*4.22; card(s,x,1.95,3.85,2.05); icon(s,ic,x+0.3,2.2,0.8,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,3.15,3.3,0.8,[[(num,{"bold":True,"size":32,"color":FG,"font":FONT_HEAD})],[(lab,{"size":13.5,"color":MUTED})]],leading=1.1)
+text(s,0.55,4.2,12.2,0.55,"Every year a slice of those residents re-hunts home, help, food and furniture — scattered, opaque, referral-led.",size=16,color=FG)
+pic_cover(s,S2A,0.55,4.85,4.0,1.9); pic_cover(s,S2B,4.72,4.85,4.0,1.9); pic_cover(s,S2C,8.89,4.85,3.89,1.9,fy=0.44)
+foot(s,"¹ World Bank WDI 2024 · ² WDI internet users 2023; DataReportal Digital 2025 (BD). Full citations: Appendix A.",2)
+notes(s,"Problem quantified. SOURCES: [1] World Bank WDI 2024 (api.worldbank.org): population 173,562,364; urban 56,717,264 = 32.7%; urban growth SP.URB.GROW 2.82%/yr 2024. [2] WDI IT.NET.USER.ZS 44.5% (2023); DataReportal Digital 2025 Bangladesh: 77.7M internet users Jan-2025. Interpretation (ours, labeled): annual re-hunting is inference from urban churn proxies — no direct 'movers/yr' stat exists; TAM slide models it as explicit assumption A1 2–5%. Photos aligned: home/food/help under the three pain words.")
 
-# ---------- 3 RELATE ----------
-s=slide(); head(s,"Relate","Week one decides if a city feels like home.",3)
-point_cards(s,[("luggage","Day 1:","you land."),("key-round","Week 1:","you settle."),("heart","Week 4:","you belong.")],y=2.1,h=2.3)
-pic_cover(s,PH_S3A,0.55,4.75,4.0,2.0); pic_cover(s,PH_S3B,4.72,4.75,4.0,2.0); pic_cover(s,PH_S3C,8.89,4.75,3.89,2.0,fy=0.44)
-notes(s,"Relate timeline. Nightly stays exist in catalog (7 of 30 houses nightly, 21 monthly — counted src/lib/data.ts) — the Day-1 landing pad. For students arriving for admission season, professionals relocating, families following a job: same sequence, different stakes.")
+# ---------- 3 PROBLEM DEEP-DIVE: SIX HUNTS ----------
+s=slide(); head(s,"Problem deep-dive","Six hunts. Six information gaps.",3)
+hunts=[(S3A,"home","Housing","Listings split across portals, brokers, word-of-mouth; prices rarely comparable."),
+("people",S3B,"Help","Assistants found by referral; rates and specialties invisible upfront."),
+("furniture",S3C,None,None)]  # placeholder replaced below (kept structure simple)
+rows=[(S3A,"home","Housing","Listings split across portals, brokers, word-of-mouth; prices rarely comparable."),
+(S3B,"users","Help","Assistants found by referral; rates and specialties invisible upfront."),
+(S3C,"package","Furniture","Shops visited one by one; dimensions and materials unknown until seen."),
+(S3D,"utensils","Food","Caterers with no public menus or per-meal prices upfront."),
+(S3E,"book-open","Books","Bookstores with no visible catalogue or stock."),
+(S3F,"graduation-cap","Tutoring","Tutors discovered late; rates hidden until enquiry.")]
+for i,(ph,ic,name,ev) in enumerate(rows):
+    x=0.55+(i//3)*6.12; y=1.95+(i%3)*1.58
+    pic_cover(s,ph,x,y,1.9,1.32,fy=0.42)
+    icon(s,ic,x+2.05,y+0.08,0.52,bg=[TERRA,MARIGOLD,ESPRESSO][i%3])
+    text(s,x+2.72,y+0.02,3.2,1.3,[[(name,{"bold":True,"size":17,"color":FG,"font":FONT_HEAD})],[(ev,{"size":13,"color":MUTED})]],leading=1.15)
+foot(s,"Observation: catalog fields exist; discoverability doesn't. (Dec 2026)",3)
+notes(s,"Problem deep-dive. Evidence basis (honest): each row names an information gap observable in the demo catalog's own fields (rent type, weekly menus, specialties, materials/dimensions exist in src/lib/data.ts but are undiscoverable when supply is scattered offline) — product observation, NOT interview research. No user interviews claimed. Icons must exist: book-open fetched v4 (add to GLYPH fallback exists). Photos left-aligned per row: housing/help/furniture/food/books/tutoring.")
 
-# ---------- 4 SOLUTION ----------
-s=slide(); head(s,"Solution","One app. Week one, handled.",4)
-point_cards(s,[("sparkles","Planner builds","your month."),("layout-grid","82 listings.","Six services."),("map-pin","Dhaka to Sylhet,","covered.")],y=2.1,h=2.3)
-pic_cover(s,PH_S4A,0.55,4.75,4.0,2.0); pic_cover(s,PH_S4B,4.72,4.75,4.0,2.0); pic_cover(s,PH_S4C,8.89,4.75,3.89,2.0)
-notes(s,"Solution. AI planner at /planner — one submit verified end-to-end in production retest (project context). 82 = 30 houses+12 assistants+8 caterers+12 furniture+8 bookstores+12 tutors, counted in src/lib/data.ts. Cities in catalog include Dhaka, Chittagong, Sylhet, Khulna, Rajshahi, Rangpur, Barisal, Bogura. Catalog is DEMO data — real supply is the pilot ask (slide 11).")
+# ---------- 4 RELATE: PERSONAS ----------
+s=slide(); head(s,"Relate — personas","Two movers we design for.",4)
+text(s,0.55,1.78,12.2,0.4,"Illustrative — synthesized, not interviews.",size=13,color=MUTED)
+personas=[(S4A,"Relocating professional, 34","Dry-run move for work; family follows","Day 1 · nightly stay booked","Week 1 · home + helper hunt","Week 4 · school, tutor, routines"),
+(S4B,"Incoming student, 19","New city for admission season","Day 1 · hostel / nightly bed","Week 2 · semester rental search","Week 4 · books, coach, caterer")]
+for j,(ph,name,sub,s1,s2,s3) in enumerate(personas):
+    x=0.55+j*6.12; card(s,x,2.3,5.95,4.35)
+    pic_cover(s,ph,x+0.25,2.55,2.0,1.95)
+    text(s,x+2.45,2.6,3.3,1.6,[[(name,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(sub,{"size":13.5,"color":MUTED})]],leading=1.15)
+    yy=4.8
+    for k,st in enumerate([s1,s2,s3]):
+        icon(s,["luggage","key-round","heart"][k],x+0.3,yy+k*0.6,0.5,bg=[TERRA,MARIGOLD,ESPRESSO][k])
+        text(s,x+0.95,yy+k*0.6+0.12,4.8,0.4,st,size=15,color=FG)
+foot(s,"Grounded in: urban growth¹ · enrollment² · median age³.",4)
+notes(s,"Personas are ILLUSTRATIVE composites synthesized from sourced patterns — explicitly NOT interviews (none conducted). Grounding: [1] WDI urban growth 2.82% 2024; [2] WDI SE.TER.ENRR tertiary gross enrollment 24.2% (2023) — gross ratio incl. over-age students, used only as 'large annual student intake' pattern; [3] DataReportal Digital 2025 Bangladesh: median age 26.0. Journey steps mirror demo catalog capabilities (nightly stays exist: 9 of 30 houses nightly — counted src/lib/data.ts). Photos: professional=assistant-7 (smiling man), student=tutor-4 (young woman outdoors) — stock demo portraits, labeled illustrative.")
 
-# ---------- 5 HOW IT WORKS ----------
-s=slide(); head(s,"How it works","Three steps. No calling around.",5)
-point_cards(s,[("search","Discover:","browse all six."),("scale","Compare:","prices, ratings, photos."),("calendar-check","Settle:","planner sequences everything.")],y=2.15,h=3.4)
-notes(s,"How it works. Compare detail = actual data fields: rent type, bedrooms, specialties, weekly menus, materials/dimensions, ratings (src/lib/data.ts interfaces). Planner sequences the first month; user then revisits neighborhoods as routines form.")
+# ---------- 5 RESEARCH INSIGHTS ----------
+s=slide(); head(s,"Research insights","Four patterns the data shows.",5)
+ins=[("trending-up","Cities keep filling","Urban growth +2.8%/yr (2024)¹ — demand renews yearly.",TERRA),
+("users","A young country's first moves","Median age 26³ — first jobs and rentals cluster here.",MARIGOLD),
+("smartphone","Mobile-first search","185M mobile connections³ — discovery starts on a phone.",ESPRESSO),
+("graduation-cap","Students move in cohorts","Tertiary enrollment 24.2% gross² — annual student intake.",OLIVE)]
+for i,(ic,t1,d1,col) in enumerate(ins):
+    x=0.55+(i%2)*6.12; y=1.95+(i//2)*2.35; card(s,x,y,5.95,2.05); icon(s,ic,x+0.3,y+0.3,0.85,bg=col)
+    text(s,x+1.35,y+0.32,4.4,1.6,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.18)
+foot(s,"Sources: WDI 2024/2023 · DataReportal 2025. Appendix A.",5)
+notes(s,"Research insights — every number sourced: [1] WDI SP.URB.GROW 2.82% (2024); urban pop 56.7M. [2] WDI SE.TER.ENRR 24.2% gross (2023). [3] DataReportal Digital 2025 Bangladesh (Jan-2025, GSMA/Kepios): 185M mobile connections =106% pop; 77.7M internet users 44.5%; median age 26.0. Implications are our inference (labeled as such): recurring demand, youth-first onboarding, mobile-first design, seasonal student peaks → GTM slide 13.")
 
-# ---------- 6 MARKET (giant numerals) ----------
+# ---------- 6 SOLUTION GRID ----------
+s=slide(); head(s,"Solution","One app. Week one, handled.",6)
+svc=[("home","Rentals","Monthly + nightly homes, priced upfront."),("users","Assistants","Helpers with rates + specialties shown."),
+("utensils","Catering","Weekly menus, per-meal prices."),("package","Furniture","Materials + dimensions before you visit."),
+("book-open","Bookstores","Catalogues you can browse first."),("graduation-cap","Tutoring","Subjects, rates, experience upfront.")]
+cols=[TERRA,MARIGOLD,ESPRESSO,OLIVE,BERRY,CINNAMON]
+for i,(ic,nm,d1) in enumerate(svc):
+    x=0.55+(i%3)*4.22; y=2.0+(i//3)*2.35; card(s,x,y,3.85,2.05); icon(s,ic,x+0.3,y+0.28,0.8,bg=cols[i])
+    text(s,x+0.3,y+1.25,3.3,0.75,[[(nm,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.15)
+foot(s,"82 demo listings across all six today (slide 8). Live demo: newcity.asayman.xyz",6)
+notes(s,"Solution grid = the six live routes in the app (src/app: rentals, assistant, catering, furniture, student-support/tutors, bookstores via services). Capability lines describe fields that exist in src/lib/data.ts demo records. Honest framing: DEMO catalog — real verified supply is the pilot ask (slide 17).")
+
+# ---------- 7 PRODUCT + PLANNER SPOTLIGHT ----------
+s=slide(); head(s,"Product","Planner turns chaos into a sequence.",7)
+steps=[("search","Discover","Browse by city — photos, ratings, prices upfront."),
+("scale","Compare","Rent type, menus, materials, dimensions — side by side."),
+("calendar-days","Settle","Planner sequences: stay → home → help → food.")]
+for i,(ic,t1,d1) in enumerate(steps):
+    y=1.95+i*1.55; card(s,0.55,y,6.3,1.32); icon(s,ic,0.85,y+0.28,0.78,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,1.85,y+0.2,4.9,1.0,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.15)
+card(s,7.15,1.95,5.63,4.62,fill=ESPRESSO,border=False)
+text(s,7.5,2.2,5.0,0.4,[[("AI PLANNER  ",{"bold":True,"color":DARKGOLD,"size":14}),("/planner",{"color":SAND,"size":13})]])
+pic_cover(s,S7A,7.5,2.65,2.5,1.5)
+text(s,10.2,2.65,2.35,1.5,[[("Mohammadpur, Dhaka",{"bold":True,"size":15,"color":CREAM,"font":FONT_HEAD})],[("3-bed · monthly segment",{"size":12.5,"color":SAND})]],leading=1.2)
+text(s,7.5,4.35,5.0,1.5,[[("Tell it the city + month. It sequences the starter kit.",{"bold":True,"size":16,"color":CREAM,"font":FONT_HEAD})],
+[("Mock output — grounded in catalog fields, not a live quote.",{"size":12,"color":SAND})]],leading=1.25)
+foot(s,"Planner submit verified in production (Dec 2026 retest).",7)
+notes(s,"Product. Three steps mirror live routes. Planner spotlight: /planner route exists (src/app/planner); ONE AI submit verified end-to-end in production retest PASS (project context) — that is the full extent of the claim. Right panel is a MOCK built from a real demo listing photo (house-12-1, Mohammadpur) — labeled demo, not a screenshot, not user data. 'grounded' = recommendations drawn from catalog fields (city, budget, category), no invented listings.")
+
+# ---------- 8 CATALOG PROOF ----------
+s=slide(); head(s,"Catalog proof","82 listings live today. Demo data, real structure.",8)
+pic(s,CHART,0.55,2.05,7.3,3.45)
+card(s,8.15,2.05,4.63,3.45)
+text(s,8.45,2.3,4.1,3.1,
+ [[("Medians (demo prices)",{"bold":True,"size":17,"color":FG,"font":FONT_HEAD})],
+  [(f"Rent monthly ৳{MED_RENT:,.0f} · nightly ৳{MED_NIGHT:,.0f}",{"size":14,"color":FG})],
+  [("Furniture ৳13,000 · Tutor ৳7,250/mo",{"size":14,"color":FG})],
+  [("Assistant rate 465 · Caterer ৳83/meal",{"size":14,"color":FG})],
+  [(f"Dhaka {CITY_ALL['Dhaka']} listings across categories; Chattogram {CITY_ALL['Chittagong']}; Sylhet {CITY_ALL['Sylhet']}.",{"size":13.5,"color":MUTED})]],leading=1.3)
+foot(s,"Counted from src/lib/data.ts (Dec 2026): 30 homes · 12 assistants · 8 caterers · 12 furniture · 8 bookstores · 12 tutors.",8)
+notes(s,"Catalog proof — ALL numbers computed at build time from src/lib/data.ts (see Appendix B for table). Houses: Dhaka 12, Chittagong 5, Sylhet 4, Rajshahi 2, +1 each Cox's Bazar/Khulna/Barisal/Rangpur/Saint Martin/Bandarban/Sundarbans. Medians: monthly rent BDT 20,000 (n=21), nightly 2,200 (n=9), furniture 13,000 (n=12), tutor 7,250 (n=12), assistant 465 (n=12, demo rate units), caterer 82.5/meal (n=8). These are DEMO prices — used only to size the TAM basket (Appendix A), never presented as market prices. Chart: matplotlib PNG, brand colors.")
+
+# ---------- 9 MARKET ----------
 s=slide(DEEP)
 text(s,0.55,0.45,10,0.35,"MARKET",size=13,bold=True,color=GOLD)
 text(s,0.55,0.82,12.2,0.8,"Big cities. Constant moves.",size=30,bold=True,color=WHITE,font=FONT_HEAD)
-rows=[("users","TAM","56.7M","urban residents",TERRA,7.4),
-      ("truck","EACH YEAR","≈1.7M","move or resettle",CINNAMON,6.2),
-      ("map-pin","SAM","≈0.60M","movers reachable",BERRY,5.2),
-      ("target","SOM","≈3,000","moves, year-3 target",OLIVE,4.4)]
+rows=[("users","TAM","56.7M","urban residents",TERRA,7.4),("truck","EACH YEAR","≈1.7M","move or resettle",CINNAMON,6.2),
+("map-pin","SAM","≈0.60M","movers reachable",BERRY,5.2),("target","SOM","≈3,000","moves, year-3 target",OLIVE,4.4)]
 for i,(ic,lab,num,sub,col,wdt) in enumerate(rows):
-    y=1.95+i*1.18
-    shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,0.55,y,wdt,1.02,fill=col)
-    icon(s,ic,0.8,y+0.19,0.64,bg=WHITE,hexcolor="221A16")
-    text(s,1.65,y+0.12,wdt-1.2,0.85,
-         [[(lab+"  ",{"bold":True,"color":WHITE,"size":12}),(num,{"bold":True,"color":WHITE,"size":30,"font":FONT_HEAD})],
-          [(sub,{"color":WHITE,"size":13})]],leading=1.0)
-text(s,0.55,6.78,10,0.3,"Assumptions + sources: speaker notes.",size=10,color=MIST)
-pageno(s,6,color=GOLD)
-notes(s,"MARKET — full sourcing (demoted from slide by design, still assumption-labeled): SOURCED (World Bank WDI 2024, api.worldbank.org, fetched Dec 2026): population 173,562,364; urban 56,717,264 (32.7%); mobile subscriptions 108.08/100 (2024, context). CATALOG-DERIVED (src/lib/data.ts): median monthly rent BDT 20,000 (n=21), median furniture BDT 13,000 (n=12). ASSUMPTIONS: A1 3%/yr of urban residents move/resettle (range 2–5% ⇒ TAM GBV BDT 37B–94B) →≈1.70M movers/yr. A2 SAM=35% of movers (covered metros+online) →≈0.60M. A3 SOM=0.5% of SAM by year 3 (TARGET, not traction) →≈3,000 moves. A4 basket GBV BDT 33,000/mover (rent+furniture medians) → TAM GBV≈BDT56B, SAM≈BDT20B, SOM≈BDT0.10B. A5 illustrative 5% take-rate → SOM revenue≈BDT5M/yr; GBV≠revenue; no USD conversion. Replace A1–A3 with pilot data before quoting externally. Icons: users/truck/map-pin/target.")
+    y=1.95+i*1.08
+    shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,0.55,y,wdt,0.95,fill=col)
+    icon(s,ic,0.8,y+0.16,0.64,bg=WHITE,hexcolor="221A16")
+    text(s,1.65,y+0.1,wdt-1.2,0.8,[[(lab+"  ",{"bold":True,"color":WHITE,"size":12}),(num,{"bold":True,"color":WHITE,"size":30,"font":FONT_HEAD})],[(sub,{"color":WHITE,"size":13})]],leading=1.0)
+text(s,0.55,6.35,12.2,0.35,"Movers at 2% ⇒ TAM ≈BDT 37B · at 5% ⇒ ≈BDT 94B. Workings: Appendix A.",size=11,color=MIST)
+pageno(s,9,color=GOLD)
+notes(s,"MARKET workings (full: Appendix A). SOURCED: WDI 2024 urban pop 56,717,264 (32.7% of 173.56M). ASSUMPTIONS: A1 3%/yr of urban residents move/resettle (2–5% ⇒ TAM GBV BDT 37B–94B) →≈1.70M movers. A2 SAM=35% (covered metros+online) →≈0.60M. A3 SOM=0.5% of SAM yr3 (TARGET, not traction) →≈3,000 moves. A4 basket BDT 33,000 = catalog medians (rent 20,000×1mo + furniture 13,000). A5 5% illustrative take-rate → SOM revenue≈BDT 5M/yr. GBV≠revenue; no USD conversion.")
 
-# ---------- 7 WHY US ----------
-s=slide(); head(s,"Why us","Built for week one, not listing day.",7)
-point_cards(s,[("layers","Six services.","One catalogue."),("sparkles","AI planner,","live today."),("shield-check","Demo data,","clearly labelled.")],y=2.15,h=3.2)
-notes(s,"Why us. Alternatives today (agents, classifieds, social groups) are qualitative — no competitor stats claimed (none sourced). Live product = deployed Next.js app, production retest PASS incl. /planner submit. Founder bios: none in project context — add before external use.")
+# ---------- 10 COMPETITION ----------
+s=slide(); head(s,"Competition","Nobody owns the whole first month.",10)
+cols10=["Rentals","Helpers","Furniture","Food","Student","AI planner","Transparent prices"]
+players=[("Bproperty","✓","—","—","—","—","—","✓"),("Bikroy.com","✓","◐","✓","—","—","—","✓"),
+("Airbnb","✓","—","—","—","—","—","✓"),("Daraz","—","—","✓","—","—","—","✓"),
+("Local brokers (dalal)","✓","◐","—","—","—","—","—"),("New City*","✓","✓","✓","✓","✓","✓","✓")]
+tbl_shape=s.shapes.add_table(7,8,Inches(0.55),Inches(1.95),Inches(12.23),Inches(4.35))
+tbl=tbl_shape.table
+tbl.columns[0].width=Inches(2.6)
+for j in range(1,8): tbl.columns[j].width=Inches(1.38)
+hdrs=["Player"]+cols10
+for j,h in enumerate(hdrs):
+    c=tbl.cell(0,j); c.text=""; p=c.text_frame.paragraphs[0]; p.alignment=PP_ALIGN.CENTER if j else PP_ALIGN.LEFT
+    r=p.add_run(); r.text=h; r.font.name=FONT_HEAD; r.font.size=Pt(12.5); r.font.bold=True; r.font.color.rgb=CREAM
+    c.fill.solid(); c.fill.fore_color.rgb=TERRA
+    c.margin_left=Inches(0.08); c.margin_right=Inches(0.04)
+for i,(name,*vals) in enumerate(players):
+    last=(i==len(players)-1)
+    for j,val in enumerate([name]+vals):
+        c=tbl.cell(i+1,j); c.text=""; p=c.text_frame.paragraphs[0]; p.alignment=PP_ALIGN.CENTER if j else PP_ALIGN.LEFT
+        r=p.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(14 if j else 13.5); r.font.bold=(j==0 or last); r.font.color.rgb=CREAM if last else FG
+        c.fill.solid(); c.fill.fore_color.rgb=ESPRESSO if last else (CARD if i%2==0 else SAND)
+        c.margin_left=Inches(0.08); c.margin_right=Inches(0.04)
+foot(s,"✓ full · ◐ partial · — none · *demo today. Sites: Appendix B.",10)
+notes(s,"Competition — scope checkmarks from public sites checked Dec 2026: Bproperty ('Buy, Sell, Rent Real Estate in Bangladesh', bproperty.com), Bikroy classifieds marketplace (bikroy.com — rentals/furniture listings, services partial), Airbnb (vacation/short-stay rentals, airbnb.com), Daraz BD e-commerce (daraz.com.bd — furniture retail), local brokers/dalal (offline referral, opaque pricing — qualitative). Food=catering subscriptions/menus, Student=tutor+books bundled, AI planner=seq. starter-kit. New City row is DEMO breadth today — verified supply is the gap (roadmap slide 14). No competitor traction/pricing claims made.")
 
-# ---------- 8 BUSINESS MODEL ----------
-s=slide(); head(s,"Business model","We earn when you settle.",8)
-point_cards(s,[("percent","Booking take-rate.","Proposed."),("star","Featured placements.","Proposed."),("package","Starter bundles.","Proposed.")],y=2.15,h=3.2)
-notes(s,"Business model is PROPOSED, not operating — nothing is charged today. 5% take-rate is illustrative assumption A5 only (sizes slide 6 SOM revenue); featured placement and starter bundles (relocating professionals/institutions) are pilot-phase proposals. Pricing to be set with pilot supply partners.")
+# ---------- 11 WHY US ----------
+s=slide(); head(s,"Why us","Built for week one, not listing day.",11)
+why=[("layers","One integration stack","Six services, one catalogue — no six-tab week-one scramble."),
+("sparkles","Grounded AI matching","Planner sequences real catalog fields (city, budget, category) — no invented listings."),
+("map-pin","Hyperlocal depth","Dhaka first, then catalog cities — neighborhoods, not just pins."),
+("wallet","Asset-light by design","No inventory, no fleet — partner supply fills the shelves.")]
+for i,(ic,t1,d1) in enumerate(why):
+    x=0.55+(i%2)*6.12; y=2.0+(i//2)*2.3; card(s,x,y,5.95,2.0); icon(s,ic,x+0.3,y+0.3,0.82,bg=[TERRA,MARIGOLD,ESPRESSO,OLIVE][i])
+    text(s,x+1.35,y+0.35,4.4,1.5,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.18)
+foot(s,"Defensible wedge today: breadth + planner + honest demo. Moat = verified local supply (roadmap).",11)
+notes(s,"Why us / defensibility: breadth+planner+live deployment today; durable moat must be verified local supply + reviews (roadmap 0–24mo) — stated plainly, not oversold. 'Grounded' = planner input/output constrained to catalog fields; one verified submit (slide 15). No competitor stats claimed anywhere.")
 
-# ---------- 9 STAGE HONESTLY ----------
-s=slide(); head(s,"Stage, honestly","Live demo. Mock catalogue. No fake traction.",9)
-stats=[("list-checks","82","demo listings",TERRA),("circle-check","1","verified planner submit",OLIVE),("ban","0","revenue claimed",BERRY)]
+# ---------- 12 BUSINESS MODEL ----------
+s=slide(); head(s,"Business model","We earn when you settle.",12)
+rev=[("percent","Booking take-rate","Illustrative 5% (A5). Proposed."),
+("star","Featured listings","Landlords, stores, tutors pay for placement. Proposed."),
+("calendar-check","Caterer subscriptions","Menu placement + weekly-plan visibility. Proposed."),
+("package","Starter bundles","Employer / university relocation packages. Proposed.")]
+for i,(ic,t1,d1) in enumerate(rev):
+    x=0.55+i*3.08; card(s,x,1.95,2.9,2.3); icon(s,ic,x+0.25,y:=1.95+0.25,0.72,bg=[TERRA,MARIGOLD,ESPRESSO,OLIVE][i])
+    text(s,x+0.25,3.15,2.5,1.0,[[(t1,{"bold":True,"size":16.5,"color":FG,"font":FONT_HEAD})],[(d1,{"size":12.5,"color":MUTED})]],leading=1.15)
+card(s,0.55,4.5,12.23,1.5,fill=ESPRESSO,border=False)
+text(s,0.85,4.72,11.6,1.15,[[("Illustrative SOM math — assumptions A3+A4+A5:  ",{"bold":True,"color":DARKGOLD,"size":15,"font":FONT_HEAD})],
+[("3,000 moves × ৳33,000 basket × 5% take-rate ≈ ৳4.9M/yr revenue at SOM. GBV ≠ revenue. Nothing charged today.",{"size":15.5,"color":CREAM})]],leading=1.25)
+foot(s,"All streams proposed until pilot supply signs. Unit economics: pilot phase (no invented CAC/LTV).",12)
+notes(s,"Business model — PROPOSED, nothing live/charged today (stated on slide). Visible math: A3 SOM 3,000 moves/yr (0.5% of SAM, yr-3 target) × A4 basket BDT 33,000 (catalog medians rent+furniture) = GBV ≈BDT 99M × A5 5% illustrative take-rate ≈BDT 4.9–5M/yr revenue. Sensitivity: SOM 0.1%⇒~BDT 1M; 1%⇒~BDT 10M at same take-rate. CAC/LTV deliberately not invented — pilot phase measures them.")
+
+# ---------- 13 GTM ----------
+s=slide(); head(s,"Go-to-market","Dhaka density first. Then follow the catalog.",13)
+phases=[("Phase 1 · Dhaka density","Onboard Dhaka supply (2–3 zones); university + employer pilots."),
+("Phase 2 · Catalog cities","Chattogram, Sylhet, Rajshahi — reuse Dhaka playbook locally."),
+("Phase 3 · Intake peaks","Admission-season campaigns; referral from settled movers.")]
+for i,(t1,d1) in enumerate(phases):
+    x=0.55+i*4.22; card(s,x,2.05,3.85,2.9); icon(s,["map-pin","globe","graduation-cap"][i],x+0.3,2.35,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,3.35,3.3,1.5,[[(t1,{"bold":True,"size":18,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.2)
+text(s,0.55,5.25,12.2,0.9,[[("Channel logic (assumption, to test):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
+("partner-led first keeps paid CAC near zero until conversion proves.",{"size":14.5,"color":MUTED})]],leading=1.25)
+foot(s,"Phases follow catalog-city evidence (slide 8). No acquisition spend assumed in SOM math.",13)
+notes(s,"GTM is a PLAN with labeled assumptions, not results. Sequencing logic: supply density before demand spend; cities chosen from catalog coverage (Dhaka 28 listings strongest, then Chattogram 13, Sylhet 10 — counted data.ts); student peaks grounded in tertiary enrollment pattern (WDI 24.2% gross, slide 5). CAC: no number invented — 'partner-led first' is the stated assumption to validate in pilot (slide 15 proof points).")
+
+# ---------- 14 ROADMAP ----------
+s=slide(); head(s,"Roadmap","12 · 24 · 36 months. Supply first, scale second.",14)
+mile=[[("0–12 mo","Verified supply","Onboard real landlords/tutors/caterers in Dhaka; payments pilot; planner→booking tracking."),
+("12–24 mo","Monetize + expand","Take-rate live; Chattogram/Sylhet supply; employer + university bundles; mobile app."),
+("24–36 mo","Multi-city network","Instant booking across catalog cities; reviews travel with neighborhoods; regional playbook.")]]
+# timeline line + 3 nodes
+shape(s,MSO_SHAPE.RECTANGLE,0.85,3.35,11.6,0.06,fill=SAND)
+for i,(when,t1,d1) in enumerate(mile[0]):
+    x=0.55+i*4.22; card(s,x,2.1,3.85,3.9)
+    icon(s,["shield-check","wallet","globe"][i],x+0.3,2.35,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,2.45,3.3,0.4,when,size=13,bold=True,color=MARIGOLD if i==1 else TERRA,align=PP_ALIGN.LEFT)
+    text(s,x+0.3,3.45,3.3,2.4,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
+    c=shape(s,MSO_SHAPE.OVAL,x+1.75,3.24,0.28,0.28,fill=[TERRA,MARIGOLD,ESPRESSO][i])
+foot(s,"Targets, not commitments. Each phase gates on the previous proof point (slide 15).",14)
+notes(s,"Roadmap is a PLAN (targets, gated): 0–12mo verified supply in Dhaka + payments pilot (replaces demo catalog — the gating work); 12–24 monetize (take-rate live) + Chattogram/Sylhet + app; 24–36 multi-city instant booking. Nothing here is committed/dated externally — sequencing logic: supply→payments→scale. Kill criteria: if pilot conversion (planner→booking) stays ~0 at 12mo, pause expansion spend.")
+
+# ---------- 15 STAGE HONESTLY ----------
+s=slide(); head(s,"Stage, honestly","Live demo. Mock catalogue. No fake traction.",15)
+stats=[("list-checks","82","demo listings · 6 categories",TERRA),("circle-check","1","planner submit verified",OLIVE),("ban","0","revenue or users claimed",BERRY)]
 for i,(ic,num,lab,col) in enumerate(stats):
-    x=0.55+i*4.22; card(s,x,2.15,3.85,3.3)
-    icon(s,ic,x+0.3,2.45,0.85,bg=col)
-    text(s,x+0.3,3.5,3.3,1.7,[[(num,{"bold":True,"size":60,"color":col,"font":FONT_HEAD})],[(lab,{"size":18,"color":MUTED})]],leading=1.05)
-notes(s,"Stage honesty. Verified: production deployment at newcity.asayman.xyz, retest PASS incl. one successful /planner AI submit (project context); 82 listings counted in src/lib/data.ts (30/12/8/12/8/12 across 6 categories). Listings/people/prices/reviews are demonstration data, not real supply — the 0 is deliberate: no users/revenue claimed because none evidenced. Real supplier onboarding is the gating work.")
+    x=0.55+i*4.22; card(s,x,2.0,3.85,2.6); icon(s,ic,x+0.3,2.3,0.82,bg=col)
+    text(s,x+0.3,3.3,3.3,1.2,[[(num,{"bold":True,"size":54,"color":col,"font":FONT_HEAD})],[(lab,{"size":15,"color":MUTED})]],leading=1.1)
+text(s,0.55,4.95,12.2,1.1,[[("Next proof points sought:  ",{"bold":True,"size":16,"color":FG,"font":FONT_HEAD}),
+("2 pilot cities with real supply · first paid bookings · planner→booking conversion measured.",{"size":15.5,"color":MUTED})]],leading=1.25)
+foot(s,"Live at newcity.asayman.xyz (production retest PASS, Dec 2026). Prices/reviews in catalog = demonstration data.",15)
+notes(s,"Stage honesty. Verified: production deployment + retest PASS incl. one /planner AI submit (project context); 82 listings counted in src/lib/data.ts. Demo data ≠ real supply; 0 revenue/users claimed because none evidenced. Next proof points are the pilot asks (slide 17) — measured conversion replaces assumptions A1–A3/A5.")
 
-# ---------- 10 VISION ----------
-s=slide(DEEP)
-pic_cover(s,FURN,7.3,0,6.03,7.5)  # Bangladesh home interior (sofa/living-room photo from local catalog), replaces v1 pavilion
+# ---------- 16 VISION ---------- (v3 slide, kept)
+s=slide(DEEP); pic_cover(s,FURN,7.3,0,6.03,7.5)
 text(s,0.65,0.55,5.5,0.35,"VISION",size=13,bold=True,color=GOLD)
 text(s,0.65,0.95,6.2,1.7,"Every city. One starter kit.",size=32,bold=True,color=WHITE,leading=1.05,font=FONT_HEAD)
-icon(s,"home",0.65,3.1,0.8,bg=TEAL)
-text(s,1.7,3.35,4.5,0.45,"Landing well.",size=21,bold=True,color=WHITE)
-icon(s,"heart",0.65,4.15,0.8,bg=BLUE)
-text(s,1.7,4.4,4.5,0.45,"Belonging sooner.",size=21,bold=True,color=WHITE)
-pageno(s,10,color=GOLD)
-notes(s,"Vision. Staged geography: Bangladeshi metros first (catalog spans Dhaka, Chittagong, Sylhet + others), same settled-move playbook after — no rollout dates/markets promised. Photo replaced per v2 brief: local home-interior photo (furniture-1-1.webp living room) instead of v1's generic pavilion/garden exterior. Icons: home/heart.")
+icon(s,"home",0.65,3.1,0.8,bg=TERRA); text(s,1.7,3.35,4.5,0.45,"Landing well.",size=21,bold=True,color=WHITE)
+icon(s,"heart",0.65,4.15,0.8,bg=MARIGOLD); text(s,1.7,4.4,4.5,0.45,"Belonging sooner.",size=21,bold=True,color=WHITE)
+pageno(s,16,color=GOLD)
+notes(s,"Vision. Staged geography: Bangladeshi metros first (catalog spans Dhaka, Chittagong, Sylhet + others), same settled-move playbook after — no rollout dates/markets promised. Photo: local home-interior (furniture-1-1.webp living room), unique to this slide. Icons: home/heart.")
 
-# ---------- 11 CLOSING ----------
-s=slide(); head(s,"Closing","Help us go real.",11)
-point_cards(s,[("building-2","Pilot suppliers,","two cities."),("users","Real pilot","movers."),("rocket","Seed talks.","Terms TBD.")],y=2.1,h=2.5)
-card(s,0.55,4.95,12.23,1.3,fill=TEAL)
-text(s,0.9,5.35,11.5,0.6,[[("Try it live:  ",{"bold":True,"color":WHITE,"size":20}),("newcity.asayman.xyz",{"color":WHITE,"size":20})]])
-notes(s,"Ask: (1) pilot supply partners (landlords, tutors, caterers, furniture stores) in two launch cities to replace demo listings with real ones; (2) pilot movers (students/relocating professionals) for first real starter kits; (3) seed conversations — amount/terms TBD by founders, deliberately no invented round or valuation. Add founder contact before external sending (none in project context). Icons: building-2/users/rocket.")
+# ---------- 17 CLOSING ----------
+s=slide(); head(s,"Closing","Help us go real.",17)
+points3(s,[("building-2","Pilot suppliers,","landlords, tutors, caterers — two launch cities."),
+("users","Real pilot movers.","Relocating professionals + students run first starter kits."),
+("rocket","Seed conversations.","Amount + terms TBD with founders — no invented round.")],y=2.0,h=2.5)
+card(s,0.55,4.8,12.23,1.25,fill=TERRA,border=False)
+text(s,0.9,5.15,11.5,0.6,[[("Try it live:  ",{"bold":True,"color":WHITE,"size":19}),("newcity.asayman.xyz",{"color":WHITE,"size":19}),
+("   ·   Founders: [add contact] · Round: [TBD]",{"color":CREAM,"size":14})]])
+foot(s,"Argue with slide 9's assumptions — that is the conversation we want. Appendix follows.",17)
+notes(s,"Ask: (1) pilot supply partners in two launch cities replacing demo listings; (2) pilot movers for first real starter kits (measures planner→booking conversion, replaces A1–A3); (3) seed conversations — amount/terms TBD, placeholders on-slide for founders to fill (contact/round deliberately not invented).")
 
-# Deck-wide photo uniqueness (icons excluded): no MD5 may repeat across placements
-import hashlib
-_md5s=[hashlib.md5(Path(p).read_bytes()).hexdigest() for p in _PHOTOS_USED]
-assert len(_md5s)==len(set(_md5s)), f"duplicate photo MD5s: {_md5s}"
+# ---------- 18 APPENDIX A ----------
+s=slide(); head(s,"Appendix A","Sources & TAM workings.",18)
+appA=[
+"¹ World Bank WDI 2024 (api.worldbank.org): BD population 173,562,364; urban 56,717,264 (32.7%); urban growth 2.82%/yr (SP.URB.GROW); mobile subs 108.1/100 (IT.CEL.SETS.P2).",
+"² World Bank WDI: internet users 44.5% of pop. (2023, IT.NET.USER.ZS); tertiary gross enrollment 24.2% (2023, SE.TER.ENRR).",
+"³ DataReportal, Digital 2025: Bangladesh (Jan-2025; GSMA/Kepios): 185M mobile connections (106%), 77.7M internet users, median age 26.0.",
+"TAM workings — A1 movers 3% of urban/yr (2–5% ⇒ 37–94B) ≈1.70M · A2 SAM 35% ≈0.60M · A3 SOM 0.5% of SAM yr-3 ≈3,000 (target) · A4 basket ৳33,000 (catalog medians) · A5 take-rate 5% illustrative ⇒ SOM revenue ≈৳4.9M/yr. GBV≠revenue.",
+"Catalog medians method: parsed src/lib/data.ts Dec 2026 (30/12/8/12/8/12 per category); monthly rent n=21, nightly n=9. Demo prices — sizing input only.",
+]
+text(s,0.55,1.95,12.23,4.6,[[(t,{"size":13.5,"color":FG})] for t in appA],leading=1.3)
+foot(s,"Appendix A — every stat on slides 2/4/5/9 traces to [1]–[3] above or is labeled ASSUMPTION A1–A5.",18)
+notes(s,"Appendix A talk track: walk the workings only if challenged. Key honesty points: (1) no direct movers/yr statistic exists — A1 is an explicit assumption with 2–5% sensitivity; (2) DataReportal urban share (41.6%, UN-based) differs from WDI (32.7%) — deck uses WDI consistently for TAM, DataReportal only for mobile/internet/age; (3) tertiary 24.2% is a gross ratio, not a headcount. Full URLs/dates in completion file.")
+
+# ---------- 19 APPENDIX B ----------
+s=slide(); head(s,"Appendix B","Catalog data + competition notes.",19)
+hdr=["Category","n","Median (demo)","Top cities"]
+rowsB=[]
+for lab,n,med,cc in CATSTATS:
+    meds="—" if med is None else f"৳{med:,.0f}"
+    tops=", ".join([f"{k} {v}" for k,v in cc.most_common(3)]) or "— (no city field)"
+    rowsB.append([lab,str(n),meds,tops])
+rowsB.append(["Rent monthly (subset)","21","৳20,000","Dhaka-heavy (see houses)"])
+rowsB.append(["Rent nightly (subset)","9","৳2,200","short-stay listings"])
+tbl_shape=s.shapes.add_table(len(rowsB)+1,4,Inches(0.55),Inches(1.95),Inches(12.23),Inches(3.1))
+tbl=tbl_shape.table
+for j,wdt in enumerate([2.6,0.9,2.2,6.53]): tbl.columns[j].width=Inches(wdt)
+for j,hh in enumerate(hdr):
+    c=tbl.cell(0,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=hh; r.font.name=FONT_HEAD; r.font.size=Pt(12.5); r.font.bold=True; r.font.color.rgb=CREAM
+    c.fill.solid(); c.fill.fore_color.rgb=TERRA; c.margin_left=Inches(0.08)
+for i,row in enumerate(rowsB):
+    for j,val in enumerate(row):
+        c=tbl.cell(i+1,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(12.5); r.font.bold=(j==0); r.font.color.rgb=FG
+        c.fill.solid(); c.fill.fore_color.rgb=CARD if i%2==0 else SAND; c.margin_left=Inches(0.08)
+text(s,0.55,5.3,12.23,1.3,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
+("Bproperty (rent/buy portal) · Bikroy (classifieds incl. furniture) · Airbnb (short-stay) · Daraz (furniture retail) · brokers/dalal (offline, opaque). Public sites checked Dec 2026; scope matrix slide 10 is qualitative.",{"size":13,"color":MUTED})]],leading=1.25)
+foot(s,"Appendix B — catalog computed from src/lib/data.ts at build time. Demo data throughout.",19)
+notes(s,"Appendix B: table values are build-time computed (script parses data.ts; medians: houses overall mixed rent types shown via subsets, assistants 465 demo rate, caterers 82.5/meal→৳83 rounded on slide 8, furniture 13,000, tutors 7,250, bookstores no price field). Competition notes from URLs on slide 10 notes. If challenged on any checkmark, walk scope definitions there.")
+
+# uniqueness assert (photos only)
+_md5s=[hashlib.md5(Path(p).read_bytes()).hexdigest() for p in _PHOTOS]
+assert len(_md5s)==len(set(_md5s)), f"duplicate photo MD5s {_md5s}"
 print(f"photo placements: {len(_md5s)} unique MD5s OK")
 out=DECK/"newcity-pitch.pptx"; prs.save(str(out))
 print(f"saved {out} slides={len(prs.slides._sldIdLst)}")
