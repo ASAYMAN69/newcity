@@ -33,9 +33,18 @@ def img(name, rel):
     if not out.exists():
         im=Image.open(src).convert("RGB"); im.thumbnail((1600,1600)); im.save(out,quality=88)
     return str(out)
-HERO=img("hero","hero.webp"); HOUSE1=img("house1","houses/house-1-1.webp")
-FOOD=img("food","food/caterer-1-1.webp"); FURN=img("furn","furniture/furniture-1-1.webp")
-HOUSE3=img("house3","houses/house-3-1.webp")
+# Unique photo per placement (v3-fix). Provenance: public/images/<rel>
+HERO=img("hero","hero.webp")                                   # S1 Dhaka street (unique)
+FURN=img("furn","furniture/furniture-1-1.webp")                # S10 home interior (unique)
+PH_HOME2=img("house2","houses/house-2-1.webp")                 # S2 home
+PH_FOOD2=img("caterer2","food/caterer-2-1.webp")               # S2 food
+PH_HELP2=img("assistant4","people/assistant-4.webp")           # S2 help (clean bg, face in band)
+PH_S3A=img("house14","houses/house-14-1.webp")                 # S3 arrive
+PH_S3B=img("furn6","furniture/furniture-6-1.webp")             # S3 settle (cozy living room)
+PH_S3C=img("tutor11","people/tutor-11.webp")                   # S3 belong (smiling civilian)
+PH_S4A=img("house2int","houses/house-2-2.webp")                # S4 planner (warm home interior)
+PH_S4B=img("house11","houses/house-11-1.webp")                 # S4 listings (Dhaka)
+PH_S4C=img("house9","houses/house-9-1.webp")                   # S4 Sylhet townhouse (Amberkhana listing)
 
 # ---------- icons ----------
 _try_cairo=None
@@ -112,6 +121,23 @@ def text(s,x,y,w,h,runs,size=16,bold=False,color=INK,align=PP_ALIGN.LEFT,anchor=
     return tb
 def notes(s,t): s.notes_slide.notes_text_frame.text=t
 def pic(s,path,x,y,w,h): return s.shapes.add_picture(path,Inches(x),Inches(y),Inches(w),Inches(h))
+_PHOTOS_USED=[]
+def pic_cover(s,path,x,y,w,h,fx=0.5,fy=0.5):
+    """Add picture filling frame (x,y,w,h inches) with cover-crop: crop
+    fractions computed from source vs frame aspect so displayed aspect == frame
+    aspect (zero stretching). fx/fy = focus point (0=top/left, 1=bottom/right,
+    default center — use fy~0.3 for portraits). Asserts <=2% deviation;
+    registers photo for deck-wide MD5-uniqueness check."""
+    im=Image.open(path); sw,sh=im.size; sa=sw/sh; fa=w/h
+    p=s.shapes.add_picture(path,Inches(x),Inches(y),Inches(w),Inches(h))
+    if sa>fa:
+        c=1-fa/sa; p.crop_left=c*fx; p.crop_right=c*(1-fx)
+    elif sa<fa:
+        c=1-sa/fa; p.crop_top=c*fy; p.crop_bottom=c*(1-fy)
+    disp=((1-p.crop_left-p.crop_right)*sw)/((1-p.crop_top-p.crop_bottom)*sh)
+    assert abs(disp/fa-1)<0.02, f"cover aspect mismatch {path}: disp {disp:.3f} vs frame {fa:.3f}"
+    _PHOTOS_USED.append(path)
+    return p
 def pageno(s,n,color=TEAL): text(s,12.6,7.05,0.5,0.35,str(n),size=11,bold=True,color=color,align=PP_ALIGN.RIGHT)
 def icon(s,name,x,y,size=0.62,bg=TEAL,hexcolor="FFFFFF"):
     """Brand circle + white Lucide icon (fallback: DejaVu glyph text)."""
@@ -138,7 +164,7 @@ def point_cards(s,points,y=2.15,h=2.5):
         text(s,x+0.3,y+1.35,3.3,h-1.5,[[(b,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})]],leading=1.15)
 
 # ---------- 1 TITLE (≤30 words) ----------
-s=slide(DEEP); pic(s,HERO,6.4,0,6.93,7.5)
+s=slide(DEEP); pic_cover(s,HERO,6.4,0,6.93,7.5)
 text(s,0.65,0.55,5.2,0.4,"NEW CITY",size=15,bold=True,color=GOLD)
 text(s,0.65,1.45,5.5,2.0,"Your guide to settling in a new city.",size=38,bold=True,color=WHITE,leading=1.04,font=FONT_HEAD)
 text(s,0.65,3.7,5.2,0.5,"Rentals, help, food, furniture, books, tutors.",size=16,color=MIST)
@@ -152,19 +178,19 @@ notes(s,"Title. One-liner verbatim from site (src/app/layout.tsx). Six categorie
 # ---------- 2 PROBLEM ----------
 s=slide(); head(s,"Problem","Renting in a new city takes six separate hunts.",2)
 point_cards(s,[("home","Find a home.","Alone."),("utensils","Eat. Furnish.","Cope."),("users","Hire help.","By chance.")],y=2.1,h=2.3)
-pic(s,HOUSE1,0.55,4.75,4.0,2.0); pic(s,FOOD,4.72,4.75,4.0,2.0); pic(s,FURN,8.89,4.75,3.89,2.0)
+pic_cover(s,PH_HOME2,0.55,4.75,4.0,2.0); pic_cover(s,PH_FOOD2,4.72,4.75,4.0,2.0); pic_cover(s,PH_HELP2,8.89,4.75,3.89,2.0,fy=0.44)
 notes(s,"Problem, cut to 3 points (v1 had 6 cards). The six hunts mirror the six live categories in src/lib/data.ts. No sourced '% struggle' statistic exists — none claimed. Photos are demo listings. Detail: agents/word-of-mouth for homes, chance referrals for assistants, no menus/prices for caterers, shop-by-shop furniture, invisible bookstore catalogs, late tutor discovery.")
 
 # ---------- 3 RELATE ----------
 s=slide(); head(s,"Relate","Week one decides if a city feels like home.",3)
 point_cards(s,[("luggage","Day 1:","you land."),("key-round","Week 1:","you settle."),("heart","Week 4:","you belong.")],y=2.1,h=2.3)
-pic(s,HOUSE1,0.55,4.75,6.0,2.0); pic(s,FOOD,6.72,4.75,6.06,2.0)
+pic_cover(s,PH_S3A,0.55,4.75,4.0,2.0); pic_cover(s,PH_S3B,4.72,4.75,4.0,2.0); pic_cover(s,PH_S3C,8.89,4.75,3.89,2.0,fy=0.44)
 notes(s,"Relate timeline. Nightly stays exist in catalog (7 of 30 houses nightly, 21 monthly — counted src/lib/data.ts) — the Day-1 landing pad. For students arriving for admission season, professionals relocating, families following a job: same sequence, different stakes.")
 
 # ---------- 4 SOLUTION ----------
 s=slide(); head(s,"Solution","One app. Week one, handled.",4)
 point_cards(s,[("sparkles","Planner builds","your month."),("layout-grid","82 listings.","Six services."),("map-pin","Dhaka to Sylhet,","covered.")],y=2.1,h=2.3)
-pic(s,HOUSE1,0.55,4.75,12.23,2.0)
+pic_cover(s,PH_S4A,0.55,4.75,4.0,2.0); pic_cover(s,PH_S4B,4.72,4.75,4.0,2.0); pic_cover(s,PH_S4C,8.89,4.75,3.89,2.0)
 notes(s,"Solution. AI planner at /planner — one submit verified end-to-end in production retest (project context). 82 = 30 houses+12 assistants+8 caterers+12 furniture+8 bookstores+12 tutors, counted in src/lib/data.ts. Cities in catalog include Dhaka, Chittagong, Sylhet, Khulna, Rajshahi, Rangpur, Barisal, Bogura. Catalog is DEMO data — real supply is the pilot ask (slide 11).")
 
 # ---------- 5 HOW IT WORKS ----------
@@ -212,7 +238,7 @@ notes(s,"Stage honesty. Verified: production deployment at newcity.asayman.xyz, 
 
 # ---------- 10 VISION ----------
 s=slide(DEEP)
-pic(s,FURN,7.3,0,6.03,7.5)  # Bangladesh home interior (sofa/living-room photo from local catalog), replaces v1 pavilion
+pic_cover(s,FURN,7.3,0,6.03,7.5)  # Bangladesh home interior (sofa/living-room photo from local catalog), replaces v1 pavilion
 text(s,0.65,0.55,5.5,0.35,"VISION",size=13,bold=True,color=GOLD)
 text(s,0.65,0.95,6.2,1.7,"Every city. One starter kit.",size=32,bold=True,color=WHITE,leading=1.05,font=FONT_HEAD)
 icon(s,"home",0.65,3.1,0.8,bg=TEAL)
@@ -229,5 +255,10 @@ card(s,0.55,4.95,12.23,1.3,fill=TEAL)
 text(s,0.9,5.35,11.5,0.6,[[("Try it live:  ",{"bold":True,"color":WHITE,"size":20}),("newcity.asayman.xyz",{"color":WHITE,"size":20})]])
 notes(s,"Ask: (1) pilot supply partners (landlords, tutors, caterers, furniture stores) in two launch cities to replace demo listings with real ones; (2) pilot movers (students/relocating professionals) for first real starter kits; (3) seed conversations — amount/terms TBD by founders, deliberately no invented round or valuation. Add founder contact before external sending (none in project context). Icons: building-2/users/rocket.")
 
+# Deck-wide photo uniqueness (icons excluded): no MD5 may repeat across placements
+import hashlib
+_md5s=[hashlib.md5(Path(p).read_bytes()).hexdigest() for p in _PHOTOS_USED]
+assert len(_md5s)==len(set(_md5s)), f"duplicate photo MD5s: {_md5s}"
+print(f"photo placements: {len(_md5s)} unique MD5s OK")
 out=DECK/"newcity-pitch.pptx"; prs.save(str(out))
 print(f"saved {out} slides={len(prs.slides._sldIdLst)}")
