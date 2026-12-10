@@ -22,10 +22,11 @@ New City is one app for week one: homes, assistants, furniture, caterers, bookst
 **[5. Why us]**
 Portals do rentals. Marketplaces do furniture. Brokers do introductions. Nobody sequences week one. We combine all six services with the planner — and the moat we build first is verified local supply and reviews.
 
-**[6. Our team — BLANK, you speak]**
-*(Leave this empty — say it yourself. Team slide is on screen.)*
-- [cue: Ayshwarja Jeet introduces herself — one line]
-- [cue: Nirob Hossain introduces himself — one line]
+**[6. Our team — Team slide on screen]**
+AYMAN: "I'm AS Ayman, the team lead. I came up with New City, built the product and its AI planner, and I'm presenting it today — most of the building you see is my work."
+AYSHWARJA: "I'm Ayshwarja Jeet. I led the market research and customer validation behind this pitch."
+NIROB: "I'm Nirob Hossain. I worked on the design and outreach, making sure New City looks as clear as it works."
+AYMAN (close): "Three students, one local problem — and building it for real is our next step."
 
 **[7. Vision]**
 Every city, one starter kit. Land well first. Belong sooner. The demo is live at newcity.asayman.xyz — thank you.
