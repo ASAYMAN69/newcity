@@ -62,7 +62,7 @@ S2A=img("house2","houses/house-2-1.webp"); S2B=img("caterer2","food/caterer-2-1.
 S3A=img("house7","houses/house-7-1.webp"); S3B=img("assistant6","people/assistant-6.webp"); S3C=img("furn7","furniture/furniture-7-1.webp")
 S3D=img("caterer3","food/caterer-3-1.webp"); S3E=img("book4","bookstores/book-store-4-1.webp"); S3F=img("tutor10","people/tutor-10.webp")
 S4A=img("assistant7","people/assistant-7.webp"); S4B=img("tutor4p","people/tutor-4.webp")
-S7A=img("house12","houses/house-12-1.webp")
+S7A=img("house12","houses/house-12-1.webp"); S7B=img("house5","houses/house-5-1.webp")
 
 # ---------- chart: listings by category ----------
 def make_chart():
@@ -193,12 +193,12 @@ notes(s,"Title. One-liner verbatim from site (src/app/layout.tsx). Six categorie
 
 # ---------- 2 PROBLEM, QUANTIFIED ----------
 s=slide(); head(s,"Problem","56.7M urban residents. Moving never stops.",2)
-stats2=[("users","56.7M","urban residents — 32.7% of Bangladesh¹"),("trending-up","2.8%/yr","urban population growth in 2024¹"),("smartphone","44.5%","use the internet — search starts on phones²")]
+stats2=[("users","56.7M","urban residents — 32.7% of Bangladesh¹"),("trending-up","2.8%/yr","urban population growth in 2024¹"),("smartphone","44.5%","online — phone-first search²")]
 for i,(ic,num,lab) in enumerate(stats2):
-    x=0.55+i*4.22; card(s,x,1.95,3.85,2.05); icon(s,ic,x+0.3,2.2,0.8,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+0.3,3.15,3.3,0.8,[[(num,{"bold":True,"size":32,"color":FG,"font":FONT_HEAD})],[(lab,{"size":13.5,"color":MUTED})]],leading=1.1)
-text(s,0.55,4.2,12.2,0.55,"Every year a slice of those residents re-hunts home, help, food and furniture — scattered, opaque, referral-led.",size=16,color=FG)
-pic_cover(s,S2A,0.55,4.85,4.0,1.9); pic_cover(s,S2B,4.72,4.85,4.0,1.9); pic_cover(s,S2C,8.89,4.85,3.89,1.9,fy=0.44)
+    x=0.55+i*4.22; card(s,x,1.95,3.85,2.2); icon(s,ic,x+0.3,2.15,0.8,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,3.05,3.3,0.95,[[(num,{"bold":True,"size":30,"color":FG,"font":FONT_HEAD})],[(lab,{"size":13.5,"color":MUTED})]],leading=1.1)
+text(s,0.55,4.3,12.2,0.55,"Every year a slice of those residents re-hunts home, help, food and furniture — scattered, opaque, referral-led.",size=16,color=FG)
+pic_cover(s,S2A,0.55,4.85,4.0,1.9); pic_cover(s,S2B,4.72,4.85,4.0,1.9); pic_cover(s,S2C,8.89,4.85,3.89,1.9,fy=0.36)
 foot(s,"¹ World Bank WDI 2024 · ² WDI internet users 2023; DataReportal Digital 2025 (BD). Full citations: Appendix A.",2)
 notes(s,"Problem quantified. SOURCES: [1] World Bank WDI 2024 (api.worldbank.org): population 173,562,364; urban 56,717,264 = 32.7%; urban growth SP.URB.GROW 2.82%/yr 2024. [2] WDI IT.NET.USER.ZS 44.5% (2023); DataReportal Digital 2025 Bangladesh: 77.7M internet users Jan-2025. Interpretation (ours, labeled): annual re-hunting is inference from urban churn proxies — no direct 'movers/yr' stat exists; TAM slide models it as explicit assumption A1 2–5%. Photos aligned: home/food/help under the three pain words.")
 
@@ -224,7 +224,7 @@ notes(s,"Problem deep-dive. Evidence basis (honest): each row names an informati
 # ---------- 4 RELATE: PERSONAS ----------
 s=slide(); head(s,"Relate — personas","Two movers we design for.",4)
 text(s,0.55,1.78,12.2,0.4,"Illustrative — synthesized, not interviews.",size=13,color=MUTED)
-personas=[(S4A,"Relocating professional, 34","Dry-run move for work; family follows","Day 1 · nightly stay booked","Week 1 · home + helper hunt","Week 4 · school, tutor, routines"),
+personas=[(S4A,"Relocating professional","34 · dry-run move for work; family follows","Day 1 · nightly stay booked","Week 1 · home + helper hunt","Week 4 · school, tutor, routines"),
 (S4B,"Incoming student, 19","New city for admission season","Day 1 · hostel / nightly bed","Week 2 · semester rental search","Week 4 · books, coach, caterer")]
 for j,(ph,name,sub,s1,s2,s3) in enumerate(personas):
     x=0.55+j*6.12; card(s,x,2.3,5.95,4.35)
@@ -256,8 +256,8 @@ svc=[("home","Rentals","Monthly + nightly homes, priced upfront."),("users","Ass
 ("book-open","Bookstores","Catalogues you can browse first."),("graduation-cap","Tutoring","Subjects, rates, experience upfront.")]
 cols=[TERRA,MARIGOLD,ESPRESSO,OLIVE,BERRY,CINNAMON]
 for i,(ic,nm,d1) in enumerate(svc):
-    x=0.55+(i%3)*4.22; y=2.0+(i//3)*2.35; card(s,x,y,3.85,2.05); icon(s,ic,x+0.3,y+0.28,0.8,bg=cols[i])
-    text(s,x+0.3,y+1.25,3.3,0.75,[[(nm,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.15)
+    x=0.55+(i%3)*4.22; y=2.1+(i//3)*2.42; card(s,x,y,3.85,2.22); icon(s,ic,x+0.3,y+0.38,0.8,bg=cols[i])
+    text(s,x+0.3,y+1.42,3.3,0.75,[[(nm,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.15)
 foot(s,"82 demo listings across all six today (slide 8). Live demo: newcity.asayman.xyz",6)
 notes(s,"Solution grid = the six live routes in the app (src/app: rentals, assistant, catering, furniture, student-support/tutors, bookstores via services). Capability lines describe fields that exist in src/lib/data.ts demo records. Honest framing: DEMO catalog — real verified supply is the pilot ask (slide 17).")
 
@@ -275,18 +275,19 @@ pic_cover(s,S7A,7.5,2.65,2.5,1.5)
 text(s,10.2,2.65,2.35,1.5,[[("Mohammadpur, Dhaka",{"bold":True,"size":15,"color":CREAM,"font":FONT_HEAD})],[("3-bed · monthly segment",{"size":12.5,"color":SAND})]],leading=1.2)
 text(s,7.5,4.35,5.0,1.5,[[("Tell it the city + month. It sequences the starter kit.",{"bold":True,"size":16,"color":CREAM,"font":FONT_HEAD})],
 [("Mock output — grounded in catalog fields, not a live quote.",{"size":12,"color":SAND})]],leading=1.25)
+pic_cover(s,S7B,7.5,5.35,4.93,1.02)  # unique Mirpur listing photo fills planner panel lower half
 foot(s,"Planner submit verified in production (Dec 2026 retest).",7)
 notes(s,"Product. Three steps mirror live routes. Planner spotlight: /planner route exists (src/app/planner); ONE AI submit verified end-to-end in production retest PASS (project context) — that is the full extent of the claim. Right panel is a MOCK built from a real demo listing photo (house-12-1, Mohammadpur) — labeled demo, not a screenshot, not user data. 'grounded' = recommendations drawn from catalog fields (city, budget, category), no invented listings.")
 
 # ---------- 8 CATALOG PROOF ----------
 s=slide(); head(s,"Catalog proof","82 listings live today. Demo data, real structure.",8)
-pic(s,CHART,0.55,2.05,7.3,3.45)
+_ci=Image.open(CHART); _cw=7.0; pic(s,CHART,0.55,2.08,_cw,_cw/(_ci.size[0]/_ci.size[1]))  # frame = native chart AR (0% stretch)
 card(s,8.15,2.05,4.63,3.45)
 text(s,8.45,2.3,4.1,3.1,
  [[("Medians (demo prices)",{"bold":True,"size":17,"color":FG,"font":FONT_HEAD})],
   [(f"Rent monthly ৳{MED_RENT:,.0f} · nightly ৳{MED_NIGHT:,.0f}",{"size":14,"color":FG})],
   [("Furniture ৳13,000 · Tutor ৳7,250/mo",{"size":14,"color":FG})],
-  [("Assistant rate 465 · Caterer ৳83/meal",{"size":14,"color":FG})],
+  [("Assistant rate ৳465/hr · Caterer ৳83/meal",{"size":14,"color":FG})],
   [(f"Dhaka {CITY_ALL['Dhaka']} listings across categories; Chattogram {CITY_ALL['Chittagong']}; Sylhet {CITY_ALL['Sylhet']}.",{"size":13.5,"color":MUTED})]],leading=1.3)
 foot(s,"Counted from src/lib/data.ts (Dec 2026): 30 homes · 12 assistants · 8 caterers · 12 furniture · 8 bookstores · 12 tutors.",8)
 notes(s,"Catalog proof — ALL numbers computed at build time from src/lib/data.ts (see Appendix B for table). Houses: Dhaka 12, Chittagong 5, Sylhet 4, Rajshahi 2, +1 each Cox's Bazar/Khulna/Barisal/Rangpur/Saint Martin/Bandarban/Sundarbans. Medians: monthly rent BDT 20,000 (n=21), nightly 2,200 (n=9), furniture 13,000 (n=12), tutor 7,250 (n=12), assistant 465 (n=12, demo rate units), caterer 82.5/meal (n=8). These are DEMO prices — used only to size the TAM basket (Appendix A), never presented as market prices. Chart: matplotlib PNG, brand colors.")
@@ -339,8 +340,8 @@ why=[("layers","One integration stack","Six services, one catalogue — no six-t
 ("map-pin","Hyperlocal depth","Dhaka first, then catalog cities — neighborhoods, not just pins."),
 ("wallet","Asset-light by design","No inventory, no fleet — partner supply fills the shelves.")]
 for i,(ic,t1,d1) in enumerate(why):
-    x=0.55+(i%2)*6.12; y=2.0+(i//2)*2.3; card(s,x,y,5.95,2.0); icon(s,ic,x+0.3,y+0.3,0.82,bg=[TERRA,MARIGOLD,ESPRESSO,OLIVE][i])
-    text(s,x+1.35,y+0.35,4.4,1.5,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.18)
+    x=0.55+(i%2)*6.12; y=2.15+(i//2)*2.42; card(s,x,y,5.95,2.2); icon(s,ic,x+0.3,y+0.42,0.82,bg=[TERRA,MARIGOLD,ESPRESSO,OLIVE][i])
+    text(s,x+1.35,y+0.5,4.4,1.5,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.18)
 foot(s,"Defensible wedge today: breadth + planner + honest demo. Moat = verified local supply (roadmap).",11)
 notes(s,"Why us / defensibility: breadth+planner+live deployment today; durable moat must be verified local supply + reviews (roadmap 0–24mo) — stated plainly, not oversold. 'Grounded' = planner input/output constrained to catalog fields; one verified submit (slide 15). No competitor stats claimed anywhere.")
 
@@ -365,9 +366,9 @@ phases=[("Phase 1 · Dhaka density","Onboard Dhaka supply (2–3 zones); univers
 ("Phase 2 · Catalog cities","Chattogram, Sylhet, Rajshahi — reuse Dhaka playbook locally."),
 ("Phase 3 · Intake peaks","Admission-season campaigns; referral from settled movers.")]
 for i,(t1,d1) in enumerate(phases):
-    x=0.55+i*4.22; card(s,x,2.05,3.85,2.9); icon(s,["map-pin","globe","graduation-cap"][i],x+0.3,2.35,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+0.3,3.35,3.3,1.5,[[(t1,{"bold":True,"size":18,"color":FG,"font":FONT_HEAD})],[(d1,{"size":13.5,"color":MUTED})]],leading=1.2)
-text(s,0.55,5.25,12.2,0.9,[[("Channel logic (assumption, to test):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
+    x=0.55+i*4.22; card(s,x,2.2,3.85,3.45); icon(s,["map-pin","globe","graduation-cap"][i],x+0.3,2.55,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,3.65,3.3,1.8,[[(t1,{"bold":True,"size":18,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.25)
+text(s,0.55,5.85,12.2,0.9,[[("Channel logic (assumption, to test):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
 ("partner-led first keeps paid CAC near zero until conversion proves.",{"size":14.5,"color":MUTED})]],leading=1.25)
 foot(s,"Phases follow catalog-city evidence (slide 8). No acquisition spend assumed in SOM math.",13)
 notes(s,"GTM is a PLAN with labeled assumptions, not results. Sequencing logic: supply density before demand spend; cities chosen from catalog coverage (Dhaka 28 listings strongest, then Chattogram 13, Sylhet 10 — counted data.ts); student peaks grounded in tertiary enrollment pattern (WDI 24.2% gross, slide 5). CAC: no number invented — 'partner-led first' is the stated assumption to validate in pilot (slide 15 proof points).")
@@ -382,7 +383,7 @@ shape(s,MSO_SHAPE.RECTANGLE,0.85,3.35,11.6,0.06,fill=SAND)
 for i,(when,t1,d1) in enumerate(mile[0]):
     x=0.55+i*4.22; card(s,x,2.1,3.85,3.9)
     icon(s,["shield-check","wallet","globe"][i],x+0.3,2.35,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+0.3,2.45,3.3,0.4,when,size=13,bold=True,color=MARIGOLD if i==1 else TERRA,align=PP_ALIGN.LEFT)
+    text(s,x+2.3,2.52,1.25,0.4,when,size=13,bold=True,color=TERRA,align=PP_ALIGN.RIGHT)
     text(s,x+0.3,3.45,3.3,2.4,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
     c=shape(s,MSO_SHAPE.OVAL,x+1.75,3.24,0.28,0.28,fill=[TERRA,MARIGOLD,ESPRESSO][i])
 foot(s,"Targets, not commitments. Each phase gates on the previous proof point (slide 15).",14)
@@ -392,9 +393,9 @@ notes(s,"Roadmap is a PLAN (targets, gated): 0–12mo verified supply in Dhaka +
 s=slide(); head(s,"Stage, honestly","Live demo. Mock catalogue. No fake traction.",15)
 stats=[("list-checks","82","demo listings · 6 categories",TERRA),("circle-check","1","planner submit verified",OLIVE),("ban","0","revenue or users claimed",BERRY)]
 for i,(ic,num,lab,col) in enumerate(stats):
-    x=0.55+i*4.22; card(s,x,2.0,3.85,2.6); icon(s,ic,x+0.3,2.3,0.82,bg=col)
-    text(s,x+0.3,3.3,3.3,1.2,[[(num,{"bold":True,"size":54,"color":col,"font":FONT_HEAD})],[(lab,{"size":15,"color":MUTED})]],leading=1.1)
-text(s,0.55,4.95,12.2,1.1,[[("Next proof points sought:  ",{"bold":True,"size":16,"color":FG,"font":FONT_HEAD}),
+    x=0.55+i*4.22; card(s,x,2.15,3.85,2.85); icon(s,ic,x+0.3,2.5,0.82,bg=col)
+    text(s,x+0.3,3.55,3.3,1.2,[[(num,{"bold":True,"size":54,"color":col,"font":FONT_HEAD})],[(lab,{"size":15,"color":MUTED})]],leading=1.1)
+text(s,0.55,5.25,12.2,1.1,[[("Next proof points sought:  ",{"bold":True,"size":16,"color":FG,"font":FONT_HEAD}),
 ("2 pilot cities with real supply · first paid bookings · planner→booking conversion measured.",{"size":15.5,"color":MUTED})]],leading=1.25)
 foot(s,"Live at newcity.asayman.xyz (production retest PASS, Dec 2026). Prices/reviews in catalog = demonstration data.",15)
 notes(s,"Stage honesty. Verified: production deployment + retest PASS incl. one /planner AI submit (project context); 82 listings counted in src/lib/data.ts. Demo data ≠ real supply; 0 revenue/users claimed because none evidenced. Next proof points are the pilot asks (slide 17) — measured conversion replaces assumptions A1–A3/A5.")
@@ -428,7 +429,7 @@ appA=[
 "TAM workings — A1 movers 3% of urban/yr (2–5% ⇒ 37–94B) ≈1.70M · A2 SAM 35% ≈0.60M · A3 SOM 0.5% of SAM yr-3 ≈3,000 (target) · A4 basket ৳33,000 (catalog medians) · A5 take-rate 5% illustrative ⇒ SOM revenue ≈৳4.9M/yr. GBV≠revenue.",
 "Catalog medians method: parsed src/lib/data.ts Dec 2026 (30/12/8/12/8/12 per category); monthly rent n=21, nightly n=9. Demo prices — sizing input only.",
 ]
-text(s,0.55,1.95,12.23,4.6,[[(t,{"size":13.5,"color":FG})] for t in appA],leading=1.3)
+text(s,0.55,2.1,12.23,4.6,[[(t,{"size":15,"color":FG})] for t in sum(([t,""] for t in appA),[])],leading=1.45)
 foot(s,"Appendix A — every stat on slides 2/4/5/9 traces to [1]–[3] above or is labeled ASSUMPTION A1–A5.",18)
 notes(s,"Appendix A talk track: walk the workings only if challenged. Key honesty points: (1) no direct movers/yr statistic exists — A1 is an explicit assumption with 2–5% sensitivity; (2) DataReportal urban share (41.6%, UN-based) differs from WDI (32.7%) — deck uses WDI consistently for TAM, DataReportal only for mobile/internet/age; (3) tertiary 24.2% is a gross ratio, not a headcount. Full URLs/dates in completion file.")
 
@@ -442,7 +443,7 @@ for lab,n,med,cc in CATSTATS:
     rowsB.append([lab,str(n),meds,tops])
 rowsB.append(["Rent monthly (subset)","21","৳20,000","Dhaka-heavy (see houses)"])
 rowsB.append(["Rent nightly (subset)","9","৳2,200","short-stay listings"])
-tbl_shape=s.shapes.add_table(len(rowsB)+1,4,Inches(0.55),Inches(1.95),Inches(12.23),Inches(3.1))
+tbl_shape=s.shapes.add_table(len(rowsB)+1,4,Inches(0.55),Inches(1.95),Inches(12.23),Inches(3.5))
 tbl=tbl_shape.table
 for j,wdt in enumerate([2.6,0.9,2.2,6.53]): tbl.columns[j].width=Inches(wdt)
 for j,hh in enumerate(hdr):
@@ -450,9 +451,9 @@ for j,hh in enumerate(hdr):
     c.fill.solid(); c.fill.fore_color.rgb=TERRA; c.margin_left=Inches(0.08)
 for i,row in enumerate(rowsB):
     for j,val in enumerate(row):
-        c=tbl.cell(i+1,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(12.5); r.font.bold=(j==0); r.font.color.rgb=FG
+        c=tbl.cell(i+1,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(13.5); r.font.bold=(j==0); r.font.color.rgb=FG
         c.fill.solid(); c.fill.fore_color.rgb=CARD if i%2==0 else SAND; c.margin_left=Inches(0.08)
-text(s,0.55,5.3,12.23,1.3,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
+text(s,0.55,5.6,12.23,1.3,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
 ("Bproperty (rent/buy portal) · Bikroy (classifieds incl. furniture) · Airbnb (short-stay) · Daraz (furniture retail) · brokers/dalal (offline, opaque). Public sites checked Dec 2026; scope matrix slide 10 is qualitative.",{"size":13,"color":MUTED})]],leading=1.25)
 foot(s,"Appendix B — catalog computed from src/lib/data.ts at build time. Demo data throughout.",19)
 notes(s,"Appendix B: table values are build-time computed (script parses data.ts; medians: houses overall mixed rent types shown via subsets, assistants 465 demo rate, caterers 82.5/meal→৳83 rounded on slide 8, furniture 13,000, tutors 7,250, bookstores no price field). Competition notes from URLs on slide 10 notes. If challenged on any checkmark, walk scope definitions there.")
