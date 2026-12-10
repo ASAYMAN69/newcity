@@ -378,14 +378,12 @@ s=slide(); head(s,"Roadmap","12 · 24 · 36 months. Supply first, scale second."
 mile=[[("0–12 mo","Verified supply","Onboard real landlords/tutors/caterers in Dhaka; payments pilot; planner→booking tracking."),
 ("12–24 mo","Monetize + expand","Take-rate live; Chattogram/Sylhet supply; employer + university bundles; mobile app."),
 ("24–36 mo","Multi-city network","Instant booking across catalog cities; reviews travel with neighborhoods; regional playbook.")]]
-# timeline line + 3 nodes
-shape(s,MSO_SHAPE.RECTANGLE,0.85,3.35,11.6,0.06,fill=SAND)
+# v4-fix: no connector line, no floating nodes — cards only, period labels top-right
 for i,(when,t1,d1) in enumerate(mile[0]):
-    x=0.55+i*4.22; card(s,x,2.1,3.85,3.9)
-    icon(s,["shield-check","wallet","globe"][i],x+0.3,2.35,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+2.3,2.52,1.25,0.4,when,size=13,bold=True,color=TERRA,align=PP_ALIGN.RIGHT)
-    text(s,x+0.3,3.45,3.3,2.4,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
-    c=shape(s,MSO_SHAPE.OVAL,x+1.75,3.24,0.28,0.28,fill=[TERRA,MARIGOLD,ESPRESSO][i])
+    x=0.55+i*4.22; card(s,x,2.8,3.85,2.85)
+    icon(s,["shield-check","wallet","globe"][i],x+0.3,3.1,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+2.3,3.27,1.25,0.4,when,size=13,bold=True,color=TERRA,align=PP_ALIGN.RIGHT)
+    text(s,x+0.3,4.15,3.3,1.3,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
 foot(s,"Targets, not commitments. Each phase gates on the previous proof point (slide 15).",14)
 notes(s,"Roadmap is a PLAN (targets, gated): 0–12mo verified supply in Dhaka + payments pilot (replaces demo catalog — the gating work); 12–24 monetize (take-rate live) + Chattogram/Sylhet + app; 24–36 multi-city instant booking. Nothing here is committed/dated externally — sequencing logic: supply→payments→scale. Kill criteria: if pilot conversion (planner→booking) stays ~0 at 12mo, pause expansion spend.")
 
