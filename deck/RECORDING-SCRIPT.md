@@ -1,7 +1,7 @@
 # New City — Recording Script (read this aloud)
 
-*Your voices, natural pace. Numbers are written the way you say them. Pause ~2 seconds between sections. Team lines are scripted per speaker.*
-*Total scripted words ≈ 350 ≈ 2:30 at natural pace including the team section — still under 3:00.*
+*Your voice only (Ayman narrator), natural pace. Numbers are written the way you say them. Pause ~2 seconds between sections. Team section removed — not part of your recording.*
+*Total scripted words ≈ 270 ≈ 1:55 at natural pace (team section removed).*
 
 ---
 
@@ -37,15 +37,7 @@ Portals do rentals. Marketplaces do furniture. Brokers do introductions. Nobody 
 
 *[pause]*
 
-**[6. OUR TEAM — Team slide on screen]**
-AYMAN: "I'm AS Ayman, the team lead. I came up with New City, built the product and its AI planner, and I'm presenting it today — most of the building you see is my work."
-AYSHWARJA: "I'm Ayshwarja Jeet. I led the market research and customer validation behind this pitch."
-NIROB: "I'm Nirob Hossain. I worked on the design and outreach, making sure New City looks as clear as it works."
-AYMAN (close): "Three students, one local problem — and building it for real is our next step."
-
-*[pause]*
-
-**[7. VISION + CLOSE — Vision, then Closing slide]**
+**[6. VISION + CLOSE — Vision, then Closing slide]**
 Every city, one starter kit. Land well first. Belong sooner. The demo is live at newcity dot asayman dot xyz. Thank you.
 
 ---
@@ -53,7 +45,7 @@ Every city, one starter kit. Land well first. Belong sooner. The demo is live at
 ## How to send the audio
 
 Preferred (cleanest sync) — one file per section, any format (mp3/wav/m4a):
-`01-title.mp3` · `02-problem.mp3` · `03-relate.mp3` · `04-solution.mp3` · `05-market.mp3` · `06-whyus.mp3` · `07-team.mp3` · `08-vision.mp3`
+`01-title.mp3` · `02-problem.mp3` · `03-relate.mp3` · `04-solution.mp3` · `05-market.mp3` · `06-whyus.mp3` · `07-vision.mp3` (names are suggestions only — send any names/order, matching is done from transcripts)
 
 Also fine: ONE continuous recording following this exact order, with ~2-second pauses between sections.
 
