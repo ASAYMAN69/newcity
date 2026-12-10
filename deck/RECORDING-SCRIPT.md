@@ -23,7 +23,7 @@ Picture a professional moving to Dhaka with family, or a student arriving alone 
 *[pause]*
 
 **[3. SOLUTION — Solution + Product slides]**
-New City is one app for week one. Homes, assistants, furniture, caterers, bookstores, tutors — plus an AI planner that sequences your move from your city, your budget, and your needs. It is live today as a demo, with eighty-two listings. Real structure, demo supply — and we are straight about that.
+New City is one app for week one. Homes, assistants, furniture, caterers, bookstores, tutors — plus an AI planner that sequences your move from your city, your budget, and your needs. It is live today as a demo, with eighty-two listings. The structure is real, and so is the vision.
 
 *[pause]*
 

@@ -14,7 +14,7 @@ Bangladesh has 56.7 million urban residents, growing nearly 3% yearly. Yet movin
 Picture a professional moving to Dhaka with family, or a student arriving alone in a new city. Different lives, same week one: six hunts before they've even settled. That's who we design for.
 
 **[3. Solution]**
-New City is one app for week one: homes, assistants, furniture, caterers, bookstores, tutors — plus an AI planner that sequences your move from city, budget, and needs. Live today as a demo with 82 listings — real structure, demo supply, and we're straight about that.
+New City is one app for week one: homes, assistants, furniture, caterers, bookstores, tutors — plus an AI planner that sequences your move from city, budget, and needs. Live today as a demo with 82 listings. The structure is real, and so is the vision.
 
 **[4. Market demand]**
 56.7 million urban residents. At a stated assumption of 3% moving yearly — ranged 2–5% — that's about 1.7 million movers. Our serviceable market is roughly 600,000; our year-three target, 3,000 settled moves. Small share, real demand — workings in the appendix.
