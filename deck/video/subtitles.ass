@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Hind Siliguri,48,&H00FFFFFF,&H0000FF00,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3,6,0,2,40,40,95,1
+
+Events
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:03.90,Default,,0,0,0,,Hello. We are Team Entrepretors, and our\Nbusiness idea is New City.
+Dialogue: 0,0:00:03.90,0:00:09.94,Default,,0,0,0,,New City: your guide to settling in a new city —\Nrentals, help, food, furniture, books, and
+Dialogue: 0,0:00:09.94,0:00:11.36,Default,,0,0,0,,tutoring, in one place.
+Dialogue: 0,0:00:13.66,0:00:18.66,Default,,0,0,0,,Bangladesh has 56.7M urban residents, growing\Nnearly 3% every year.
+Dialogue: 0,0:00:19.12,0:00:27.07,Default,,0,0,0,,Yet moving means six separate hunts — home,\Nhelp, food, furniture — scattered, opaque, and
+Dialogue: 0,0:00:27.07,0:00:27.60,Default,,0,0,0,,referral-led.
+Dialogue: 0,0:00:28.16,0:00:29.70,Default,,0,0,0,,Nobody owns your first month.
+Dialogue: 0,0:00:31.26,0:00:35.91,Default,,0,0,0,,Picture a professional moving to Dhaka with\Nfamily, or a student arriving alone in a new
+Dialogue: 0,0:00:35.91,0:00:36.20,Default,,0,0,0,,city.
+Dialogue: 0,0:00:36.68,0:00:40.68,Default,,0,0,0,,Different lives, same week one: six hunts before\Nthey've even settled.
+Dialogue: 0,0:00:41.12,0:00:42.26,Default,,0,0,0,,That is who we design for.
+Dialogue: 0,0:00:43.90,0:00:46.22,Default,,0,0,0,,New City is one app for week one.
+Dialogue: 0,0:00:47.10,0:00:52.21,Default,,0,0,0,,Homes, assistants, furniture, caterers,\Nbookstores, tutors — plus an AI planner that
+Dialogue: 0,0:00:52.21,0:00:56.90,Default,,0,0,0,,sequences your move from your city, your budget,\Nand your needs.
+Dialogue: 0,0:00:57.74,0:01:00.24,Default,,0,0,0,,It is live today as a demo, with 82 listings.
+Dialogue: 0,0:01:03.14,0:01:05.48,Default,,0,0,0,,The structure is real, and so is the vision.
+Dialogue: 0,0:01:09.41,0:01:10.35,Default,,0,0,0,,56.7M urban residents.
+Dialogue: 0,0:01:10.79,0:01:18.39,Default,,0,0,0,,At a stated assumption of 3% moving yearly —\Nranged 2 to 5% — that is about 1.7M movers.
+Dialogue: 0,0:01:18.85,0:01:25.33,Default,,0,0,0,,Our serviceable market is roughly 600,000, and\Nour year-three target is 3,000 settled moves.
+Dialogue: 0,0:01:25.61,0:01:28.65,Default,,0,0,0,,Small share, real demand — workings in the\Nappendix.
+Dialogue: 0,0:01:30.41,0:01:34.83,Default,,0,0,0,,Portals do rentals. Marketplaces do furniture.\NBrokers do introductions.
+Dialogue: 0,0:01:35.27,0:01:36.91,Default,,0,0,0,,Nobody sequences week one.
+Dialogue: 0,0:01:37.31,0:01:43.19,Default,,0,0,0,,We combine all six services with the planner —\Nand the moat we build first is verified local
+Dialogue: 0,0:01:43.19,0:01:44.17,Default,,0,0,0,,supply and reviews.
+Dialogue: 0,0:01:49.10,0:01:53.72,Default,,0,0,0,,Every city, one starter kit. Land well first.\NBelong sooner.
+Dialogue: 0,0:01:54.43,0:01:58.66,Default,,0,0,0,,The demo is live at newcity.asayman.xyz.
+Dialogue: 0,0:01:58.96,0:01:59.28,Default,,0,0,0,,Thank you.
