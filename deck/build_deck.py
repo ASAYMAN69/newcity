@@ -349,23 +349,23 @@ notes(s,"Why us / defensibility: breadth+planner+live deployment today; durable 
 # ---------- 12 TEAM ----------
 s=slide(); head(s,"Team","Three students. One local problem.",12)
 text(s,0.55,1.78,12.2,0.4,"Students building a demo for people new to a city.",size=14,color=MUTED)
-_members=[("team-ayman.jpg","AS","AS Ayman","Team Lead",TERRA),("team-ayshwarja.jpg","AJ","Ayshwarja Jeet","Team Member",MARIGOLD),("team-nirob.jpg","NH","Nirob Hossain","Team Member",ESPRESSO)]
-for i,(fn,ini,name,role,col) in enumerate(_members):
-    x=0.55+i*4.22; card(s,x,2.35,3.85,3.3)
+_members=[("team-ayman.jpg","AS","AS Ayman","Team Lead",TERRA,0.38),("team-ayshwarja.jpg","AJ","Ayshwarja Jeet","Team Member",MARIGOLD,0.38),("team-nirob.jpg","NH","Nirob Hossain","Team Member",ESPRESSO,0.40)]
+for i,(fn,ini,name,role,col,fy) in enumerate(_members):
+    x=0.55+i*4.22; card(s,x,2.25,3.85,3.5)
     _ph=ASSETS/fn
     if _ph.exists():
-        pic_cover(s,str(_ph),x+1.175,2.6,1.5,1.5,fy=0.38)  # real headshot slot (user to supply); face-safe focus
+        pic_cover(s,str(_ph),x+0.27,2.52,3.31,2.14,fy=fy)  # wide band ~1.55:1; face-safe focus per person
     else:
-        _o=shape(s,MSO_SHAPE.OVAL,x+1.175,2.6,1.5,1.5,fill=col)
-        _tb=s.shapes.add_textbox(Inches(x+1.175),Inches(3.12),Inches(1.5),Inches(0.6)); _tf=_tb.text_frame; _tf.word_wrap=True
+        _o=shape(s,MSO_SHAPE.OVAL,x+1.175,2.82,1.5,1.5,fill=col)
+        _tb=s.shapes.add_textbox(Inches(x+1.175),Inches(3.34),Inches(1.5),Inches(0.6)); _tf=_tb.text_frame; _tf.word_wrap=True
         for _m in ("margin_left","margin_right","margin_top","margin_bottom"): setattr(_tf,_m,0)
         _pp=_tf.paragraphs[0]; _pp.alignment=PP_ALIGN.CENTER; _r=_pp.add_run(); _r.text=ini
         _r.font.name=FONT_HEAD; _r.font.size=Pt(30); _r.font.bold=True; _r.font.color.rgb=WHITE
-    text(s,x+0.3,4.35,3.25,0.45,name,size=19,bold=True,color=FG,font=FONT_HEAD,align=PP_ALIGN.CENTER,leading=1.1)
-    text(s,x+0.3,4.85,3.25,0.4,role,size=14,color=MUTED,align=PP_ALIGN.CENTER)
+    text(s,x+0.3,4.85,3.25,0.45,name,size=19,bold=True,color=FG,font=FONT_HEAD,align=PP_ALIGN.CENTER,leading=1.1)
+    text(s,x+0.3,5.35,3.25,0.4,role,size=14,color=MUTED,align=PP_ALIGN.CENTER)
 text(s,0.55,5.95,12.23,0.4,"Student-built demo. Real supply is the next milestone.",size=15,bold=True,color=FG,align=PP_ALIGN.CENTER)
 foot(s,"Roles beyond Team Lead: detail to be added by the team.",12)
-notes(s,"Team slide (spoken by the members themselves in the recording — script team section is intentionally blank; AS Ayman is team lead + main narrator). Avatars: initial monograms AS/AJ/NH until real headshots are supplied at deck/assets/team-ayman.jpg, team-ayshwarja.jpg, team-nirob.jpg — frames are fixed 1.5in squares already wired to pic_cover(fy=0.38 face-safe); NEVER stock portraits for named people. Role/bio detail: user to supply (roles beyond lead intentionally generic — none invented).")
+notes(s,"Team slide (spoken by the members themselves in the recording — script team section is intentionally blank; AS Ayman is team lead + main narrator). Avatars: initial monograms AS/AJ/NH until real headshots are supplied at deck/assets/team-ayman.jpg, team-ayshwarja.jpg, team-nirob.jpg — frames are fixed 3.31x2.14in wide bands wired to pic_cover (fy per person 0.38/0.38/0.40, face-safe); NEVER stock portraits for named people. Role/bio detail: user to supply (roles beyond lead intentionally generic — none invented).")
 
 # ---------- 13 BUSINESS MODEL ----------
 s=slide(); head(s,"Business model","We earn when you settle.",13)
