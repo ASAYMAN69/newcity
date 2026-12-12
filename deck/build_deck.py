@@ -384,14 +384,16 @@ notes(s,"Business model — PROPOSED, nothing live/charged today (stated on slid
 
 # ---------- 13 GTM ----------
 s=slide(); head(s,"Go-to-market","Dhaka density first. Then follow the catalog.",14)
-phases=[("Phase 1 · Dhaka density","Onboard Dhaka supply (2–3 zones); university + employer pilots."),
-("Phase 2 · Catalog cities","Chattogram, Sylhet, Rajshahi — reuse Dhaka playbook locally."),
-("Phase 3 · Intake peaks","Admission-season campaigns; referral from settled movers.")]
-for i,(t1,d1) in enumerate(phases):
-    x=0.55+i*4.22; card(s,x,2.2,3.85,3.45); icon(s,["map-pin","globe","graduation-cap"][i],x+0.3,2.55,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+0.3,3.65,3.3,1.8,[[(t1,{"bold":True,"size":18,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.25)
-text(s,0.55,5.85,12.2,0.9,[[("Channel logic (assumption, to test):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
-("partner-led first keeps paid CAC near zero until conversion proves.",{"size":14.5,"color":MUTED})]],leading=1.25)
+phases=[("Phase 1 · Dhaka density","Onboard Dhaka supply (2–3 zones); university + employer pilots.","28 demo listings today"),
+("Phase 2 · Catalog cities","Chattogram, Sylhet, Rajshahi — reuse Dhaka playbook locally.","Chattogram 13 · Sylhet 10 demo listings"),
+("Phase 3 · Intake peaks","Admission-season campaigns; referral from settled movers.","~49.9K admissions/yr (UGC)")]
+for i,(t1,d1,chip) in enumerate(phases):
+    x=0.55+i*4.22; card(s,x,2.3,3.85,3.15); icon(s,["map-pin","globe","graduation-cap"][i],x+0.3,2.6,0.95,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+0.3,3.78,3.3,1.0,[[(t1,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})],[(d1,{"size":15,"color":MUTED})]],leading=1.22)
+    _ch=shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,x+0.3,4.82,3.25,0.44,fill=SAND); _ch.adjustments[0]=0.5
+    text(s,x+0.3,4.92,3.25,0.3,chip,size=12.5,bold=True,color=FG,align=PP_ALIGN.CENTER)
+text(s,0.55,5.68,12.2,0.9,[[("Channel logic (assumption):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
+("partner-led first, near-zero paid CAC.",{"size":14.5,"color":MUTED})]],leading=1.25)
 foot(s,"Phases follow catalog-city evidence (slide 8). No acquisition spend assumed in SOM math.",14)
 notes(s,"GTM is a PLAN with labeled assumptions, not results. Sequencing logic: supply density before demand spend; cities chosen from catalog coverage (Dhaka 28 listings strongest, then Chattogram 13, Sylhet 10 — counted data.ts); student peaks grounded in UGC first-year admissions ~49,900 in 2023 (slide 5). CAC: no number invented — 'partner-led first' is the stated assumption to validate in pilot (slide 15 proof points).")
 
@@ -402,10 +404,12 @@ mile=[[("0–12 mo","Verified supply","Onboard real landlords/tutors/caterers in
 ("24–36 mo","Multi-city network","Instant booking across catalog cities; reviews travel with neighborhoods; regional playbook.")]]
 # v4-fix: no connector line, no floating nodes — cards only, period labels top-right
 for i,(when,t1,d1) in enumerate(mile[0]):
-    x=0.55+i*4.22; card(s,x,2.8,3.85,2.85)
-    icon(s,["shield-check","wallet","globe"][i],x+0.3,3.1,0.82,bg=[TERRA,MARIGOLD,ESPRESSO][i])
-    text(s,x+2.3,3.27,1.25,0.4,when,size=13,bold=True,color=TERRA,align=PP_ALIGN.RIGHT)
-    text(s,x+0.3,4.15,3.3,1.3,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
+    x=0.55+i*4.22; card(s,x,2.95,3.85,2.8)
+    icon(s,["shield-check","wallet","globe"][i],x+0.3,3.3,0.92,bg=[TERRA,MARIGOLD,ESPRESSO][i])
+    text(s,x+2.3,3.47,1.25,0.4,when,size=13,bold=True,color=TERRA,align=PP_ALIGN.RIGHT)
+    text(s,x+0.3,4.35,3.3,1.2,[[(t1,{"bold":True,"size":20,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.2)
+for _gx in (4.435,8.655):  # progression chevrons in card gaps only (on background, nothing behind cards)
+    shape(s,MSO_SHAPE.CHEVRON,_gx,3.55,0.30,0.52,fill=TERRA)
 foot(s,"Targets, not commitments. Each phase gates on the previous proof point (slide 16).",15)
 notes(s,"Roadmap is a PLAN (targets, gated): 0–12mo verified supply in Dhaka + payments pilot (replaces demo catalog — the gating work); 12–24 monetize (take-rate live) + Chattogram/Sylhet + app; 24–36 multi-city instant booking. Nothing here is committed/dated externally — sequencing logic: supply→payments→scale. Kill criteria: if pilot conversion (planner→booking) stays ~0 at 12mo, pause expansion spend.")
 
