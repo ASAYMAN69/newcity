@@ -170,8 +170,8 @@ def head(s,kicker,headline,n,kcolor=TERRA,hcolor=FG):
     text(s,0.55,0.82,12.2,0.95,headline,size=30,bold=True,color=hcolor,leading=0.98,font=FONT_HEAD)
     pageno(s,n,color=kcolor if kcolor!=TERRA else GOLD if False else TERRA)
 def foot(s,txt,n=None):
+    # page number is added exactly once by head()/pageno() callers — do NOT add here (dup bug fixed)
     text(s,0.55,6.82,11.5,0.3,txt,size=9.5,color=MUTEDFG)
-    if n: pageno(s,n)
 def points3(s,pts,y=2.0,h=2.45):
     cols=[TERRA,MARIGOLD,ESPRESSO]
     for i,(ic,b,rest) in enumerate(pts):
@@ -455,7 +455,7 @@ appA=[
 "TAM workings (Option A) — A1 movers ≈1–3% of urban households/yr, central 2% ⇒ ≈1.13M (no official annual-movers stat; rural→urban alone ~0.4–1%/yr WB; intra-urban churn in assumption) · A2 SAM 35% ≈0.40M · A3 SOM 0.5% SAM yr-3 ≈2,000 (target) · A4 basket ≈৳33,000/move (1mo rent 15–25k + furniture 10–20k assumption; midpoint 25–45k — catalog medians demo only) · A5 5% ⇒ revenue ≈৳3.3M/yr. GBV≠revenue.",
 "Catalog medians method: parsed src/lib/data.ts Dec 2026 (30/12/8/12/8/12 per category); monthly rent n=21, nightly n=9. Demo prices — sizing input only.",
 ]
-text(s,0.55,2.1,12.23,4.6,[[(t,{"size":15,"color":FG})] for t in sum(([t,""] for t in appA),[])],leading=1.45)
+text(s,0.55,2.0,12.23,4.4,[[(t,{"size":13,"color":FG})] for t in sum(([t,""] for t in appA),[])],leading=1.25)
 foot(s,"Appendix A — every stat on slides 2/4/5/9 traces to [1]–[3] above or is labeled ASSUMPTION A1–A5.",19)
 notes(s,"Appendix A talk track: walk the workings only if challenged. Key honesty points: (1) no direct movers/yr statistic exists — A1 is an explicit assumption with 1–3% sensitivity; (2) national urban definitions vary — deck uses WDI 32.7%/56.7M consistently (other national definitions not used on slides); (3) tertiary GER 24.2% is gross-ratio context only, never movers — student grounding uses UGC admissions [4]. Full URLs/dates in completion file.")
 
@@ -479,7 +479,7 @@ for i,row in enumerate(rowsB):
     for j,val in enumerate(row):
         c=tbl.cell(i+1,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(13.5); r.font.bold=(j==0); r.font.color.rgb=FG
         c.fill.solid(); c.fill.fore_color.rgb=CARD if i%2==0 else SAND; c.margin_left=Inches(0.08)
-text(s,0.55,5.6,12.23,1.3,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
+text(s,0.55,5.55,12.23,0.95,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
 ("Bproperty (rent/buy portal) · Bikroy (classifieds incl. furniture) · Airbnb (short-stay) · Daraz (furniture retail) · brokers/dalal (offline, opaque). Public sites checked Dec 2026; scope matrix slide 10 is qualitative. Fee benchmarks (verified, appendix only): Daraz furniture 10%, Airbnb host 15.5%.",{"size":13,"color":MUTED})]],leading=1.25)
 foot(s,"Appendix B — catalog computed from src/lib/data.ts at build time. Demo data throughout.",20)
 notes(s,"Appendix B: table values are build-time computed (script parses data.ts; medians: houses overall mixed rent types shown via subsets, assistants 465 demo rate, caterers 82.5/meal→৳83 rounded on slide 8, furniture 13,000, tutors 7,250, bookstores no price field). Competition notes from URLs on slide 10 notes. If challenged on any checkmark, walk scope definitions there.")
