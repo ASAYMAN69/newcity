@@ -194,14 +194,14 @@ notes(s,"Title. One-liner verbatim from site (src/app/layout.tsx). Six categorie
 
 # ---------- 2 PROBLEM, QUANTIFIED ----------
 s=slide(); head(s,"Problem","56.7M urban residents. Moving never stops.",2)
-stats2=[("users","56.7M","urban residents — 32.7% of Bangladesh¹"),("trending-up","2.8%/yr","urban population growth in 2024¹"),("smartphone","44.5%","online — phone-first search²")]
+stats2=[("users","56.7M","urban residents — 32.7% of Bangladesh¹"),("trending-up","2.8%/yr","urban population growth in 2024¹"),("smartphone","53.4%","use the internet (ITU 2024)²")]
 for i,(ic,num,lab) in enumerate(stats2):
     x=0.55+i*4.22; card(s,x,1.95,3.85,2.2); icon(s,ic,x+0.3,2.15,0.8,bg=[TERRA,MARIGOLD,ESPRESSO][i])
     text(s,x+0.3,3.05,3.3,0.95,[[(num,{"bold":True,"size":30,"color":FG,"font":FONT_HEAD})],[(lab,{"size":13.5,"color":MUTED})]],leading=1.1)
 text(s,0.55,4.3,12.2,0.55,"Every year a slice of those residents re-hunts home, help, food and furniture — scattered, opaque, referral-led.",size=16,color=FG)
 pic_cover(s,S2A,0.55,4.85,4.0,1.9); pic_cover(s,S2B,4.72,4.85,4.0,1.9); pic_cover(s,S2C,8.89,4.85,3.89,1.9,fy=0.36)
-foot(s,"¹ World Bank WDI 2024 · ² WDI internet users 2023; DataReportal Digital 2025 (BD). Full citations: Appendix A.",2)
-notes(s,"Problem quantified. SOURCES: [1] World Bank WDI 2024 (api.worldbank.org): population 173,562,364; urban 56,717,264 = 32.7%; urban growth SP.URB.GROW 2.82%/yr 2024. [2] WDI IT.NET.USER.ZS 44.5% (2023); DataReportal Digital 2025 Bangladesh: 77.7M internet users Jan-2025. Interpretation (ours, labeled): annual re-hunting is inference from urban churn proxies — no direct 'movers/yr' stat exists; TAM slide models it as explicit assumption A1 2–5%. Photos aligned: home/food/help under the three pain words.")
+foot(s,"¹ World Bank WDI 2024 · ² ITU via World Bank WDI 2024. Full citations: Appendix A.",2)
+notes(s,"Problem quantified. SOURCES: [1] World Bank WDI 2024 (api.worldbank.org): population 173,562,364; urban 56,717,264 = 32.7%; urban growth SP.URB.GROW 2.82%/yr 2024. [2] ITU individuals using the internet 53.4% (2024, via WDI IT.NET.USER.ZS). Interpretation (ours, labeled): annual re-hunting is inference from urban churn proxies — no direct 'movers/yr' stat exists; TAM slide models it as explicit assumption A1 Option A (1–3% of urban households, central 2% — Appendix A). Photos aligned: home/food/help under the three pain words.")
 
 # ---------- 3 PROBLEM DEEP-DIVE: SIX HUNTS ----------
 s=slide(); head(s,"Problem deep-dive","Six hunts. Six information gaps.",3)
@@ -235,20 +235,20 @@ for j,(ph,name,sub,s1,s2,s3) in enumerate(personas):
     for k,st in enumerate([s1,s2,s3]):
         icon(s,["luggage","key-round","heart"][k],x+0.3,yy+k*0.6,0.5,bg=[TERRA,MARIGOLD,ESPRESSO][k])
         text(s,x+0.95,yy+k*0.6+0.12,4.8,0.4,st,size=15,color=FG)
-foot(s,"Grounded in: urban growth¹ · enrollment² · median age³.",4)
-notes(s,"Personas are ILLUSTRATIVE composites synthesized from sourced patterns — explicitly NOT interviews (none conducted). Grounding: [1] WDI urban growth 2.82% 2024; [2] WDI SE.TER.ENRR tertiary gross enrollment 24.2% (2023) — gross ratio incl. over-age students, used only as 'large annual student intake' pattern; [3] DataReportal Digital 2025 Bangladesh: median age 26.0. Journey steps mirror demo catalog capabilities (nightly stays exist: 9 of 30 houses nightly — counted src/lib/data.ts). Photos: professional=assistant-7 (smiling man), student=tutor-4 (young woman outdoors) — stock demo portraits, labeled illustrative.")
+foot(s,"Grounded in: urban growth¹ · UGC admissions⁴.",4)
+notes(s,"Personas are ILLUSTRATIVE composites synthesized from sourced patterns — explicitly NOT interviews (none conducted). Grounding: [1] WDI urban growth 2.82% 2024; [4] UGC: public universities admitted ~49,900 first-year students in 2023 (50,455 seats) — annual intake pattern behind the student persona. (Tertiary GER 24.2% is gross-ratio context only — Appendix A; median-age stat removed from slides.) Journey steps mirror demo catalog capabilities (nightly stays exist: 9 of 30 houses nightly — counted src/lib/data.ts). Photos: professional=assistant-7 (smiling man), student=tutor-4 (young woman outdoors) — stock demo portraits, labeled illustrative.")
 
 # ---------- 5 RESEARCH INSIGHTS ----------
 s=slide(); head(s,"Research insights","Four patterns the data shows.",5)
 ins=[("trending-up","Cities keep filling","Urban growth +2.8%/yr (2024)¹ — demand renews yearly.",TERRA),
-("users","A young country's first moves","Median age 26³ — first jobs and rentals cluster here.",MARIGOLD),
-("smartphone","Mobile-first search","185M mobile connections³ — discovery starts on a phone.",ESPRESSO),
-("graduation-cap","Students move in cohorts","Tertiary enrollment 24.2% gross² — annual student intake.",OLIVE)]
+("users","First jobs, first rentals","Life-stage moves repeat with every cohort.",MARIGOLD),
+("smartphone","Mobile-first search","~59% of people are unique mobile subscribers³ — phone-first discovery.",ESPRESSO),
+("graduation-cap","Students move in cohorts","Public universities admitted ~49,900 first-years (2023)⁴ — intake peaks yearly.",OLIVE)]
 for i,(ic,t1,d1,col) in enumerate(ins):
     x=0.55+(i%2)*6.12; y=1.95+(i//2)*2.35; card(s,x,y,5.95,2.05); icon(s,ic,x+0.3,y+0.3,0.85,bg=col)
     text(s,x+1.35,y+0.32,4.4,1.6,[[(t1,{"bold":True,"size":19,"color":FG,"font":FONT_HEAD})],[(d1,{"size":14,"color":MUTED})]],leading=1.18)
-foot(s,"Sources: WDI 2024/2023 · DataReportal 2025. Appendix A.",5)
-notes(s,"Research insights — every number sourced: [1] WDI SP.URB.GROW 2.82% (2024); urban pop 56.7M. [2] WDI SE.TER.ENRR 24.2% gross (2023). [3] DataReportal Digital 2025 Bangladesh (Jan-2025, GSMA/Kepios): 185M mobile connections =106% pop; 77.7M internet users 44.5%; median age 26.0. Implications are our inference (labeled as such): recurring demand, youth-first onboarding, mobile-first design, seasonal student peaks → GTM slide 14.")
+foot(s,"Sources: WDI 2024 · ITU · GSMA · UGC. Appendix A.",5)
+notes(s,"Research insights — sourced: [1] WDI 2024 urban growth 2.82% + urban pop 56.7M. [3] GSMA State of Mobile Internet Connectivity (2022 ed., 2025 forecast): ~59% unique mobile subscribers — connections ≠ people (multi-SIM inflates connection counts; connection-count framing not used). [4] UGC 2023: ~49,900 first-year admissions (50,455 seats). WDI tertiary GER 24.2% (2023) appears only as labeled gross-ratio context in Appendix A — never as movers/intake. Median-age-26 removed from slides (optional context: UN WPP 2024 median age ≈26 via UNESCAP — notes only). Implications labeled inference: recurring demand, phone-first discovery, seasonal student peaks → GTM slide 14.")
 
 # ---------- 6 SOLUTION GRID ----------
 s=slide(); head(s,"Solution","One app. Week one, handled.",6)
@@ -297,16 +297,16 @@ notes(s,"Catalog proof — ALL numbers computed at build time from src/lib/data.
 s=slide(DEEP)
 text(s,0.55,0.45,10,0.35,"MARKET",size=13,bold=True,color=GOLD)
 text(s,0.55,0.82,12.2,0.8,"Big cities. Constant moves.",size=30,bold=True,color=WHITE,font=FONT_HEAD)
-rows=[("users","TAM","56.7M","urban residents",TERRA,7.4),("truck","EACH YEAR","≈1.7M","move or resettle",CINNAMON,6.2),
-("map-pin","SAM","≈0.60M","movers reachable",BERRY,5.2),("target","SOM","≈3,000","moves, year-3 target",OLIVE,4.4)]
+rows=[("users","TAM","56.7M","urban residents",TERRA,7.4),("truck","EACH YEAR","≈1.13M","move or resettle",CINNAMON,6.2),
+("map-pin","SAM","≈0.40M","movers reachable",BERRY,5.2),("target","SOM","≈2,000","moves, year-3 target",OLIVE,4.4)]
 for i,(ic,lab,num,sub,col,wdt) in enumerate(rows):
     y=1.95+i*1.08
     shape(s,MSO_SHAPE.ROUNDED_RECTANGLE,0.55,y,wdt,0.95,fill=col)
     icon(s,ic,0.8,y+0.16,0.64,bg=WHITE,hexcolor="221A16")
     text(s,1.65,y+0.1,wdt-1.2,0.8,[[(lab+"  ",{"bold":True,"color":WHITE,"size":12}),(num,{"bold":True,"color":WHITE,"size":30,"font":FONT_HEAD})],[(sub,{"color":WHITE,"size":13})]],leading=1.0)
-text(s,0.55,6.35,12.2,0.35,"Movers at 2% ⇒ TAM ≈BDT 37B · at 5% ⇒ ≈BDT 94B. Workings: Appendix A.",size=11,color=MIST)
+text(s,0.55,6.35,12.2,0.35,"Movers at 1% ⇒ TAM ≈BDT 19B · at 3% ⇒ ≈BDT 56B. Workings: Appendix A.",size=11,color=MIST)
 pageno(s,9,color=GOLD)
-notes(s,"MARKET workings (full: Appendix A). SOURCED: WDI 2024 urban pop 56,717,264 (32.7% of 173.56M). ASSUMPTIONS: A1 3%/yr of urban residents move/resettle (2–5% ⇒ TAM GBV BDT 37B–94B) →≈1.70M movers. A2 SAM=35% (covered metros+online) →≈0.60M. A3 SOM=0.5% of SAM yr3 (TARGET, not traction) →≈3,000 moves. A4 basket BDT 33,000 = catalog medians (rent 20,000×1mo + furniture 13,000). A5 5% illustrative take-rate → SOM revenue≈BDT 5M/yr. GBV≠revenue; no USD conversion.")
+notes(s,"MARKET workings (full: Appendix A). SOURCED: WDI 2024 urban pop 56,717,264 (32.7% of 173.56M). MOVERS ASSUMPTION (Option A): illustrative ~1–3% of urban households relocate yearly, central 2%; no official annual-movers statistic exists (rural-to-urban component alone measured ~0.4–1%/yr, WB — intra-urban rental churn included in assumption) → central ≈1.13M movers/yr, TAM GBV ≈BDT 37B (1%⇒0.57M/BDT 19B; 3%⇒1.70M/BDT 56B). A2 SAM=35% →≈0.40M (GBV≈BDT 13B). A3 SOM=0.5% of SAM yr-3 (TARGET, not traction) →≈2,000 moves (GBV≈BDT 65M). A4 basket ≈BDT 33,000 per settled move — assumption: 1 month rent (market range BDT 15–25k; Numbeo Dhaka 1BR ≈18,538, Chattogram ≈15,060, crowd-sourced) + starter furniture (BDT 10–20k assumption, no official source); midpoint of BDT 25–45k range. Catalog medians = demo illustration only (slide 8). A5 5% illustrative take-rate → SOM revenue ≈BDT 3.3M/yr. GBV≠revenue; no USD conversion.")
 
 # ---------- 10 COMPETITION ----------
 s=slide(); head(s,"Competition","Nobody owns the whole first month.",10)
@@ -331,8 +331,8 @@ for i,(name,*vals) in enumerate(players):
         r=p.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(14 if j else 13.5); r.font.bold=(j==0 or last); r.font.color.rgb=CREAM if last else FG
         c.fill.solid(); c.fill.fore_color.rgb=ESPRESSO if last else (CARD if i%2==0 else SAND)
         c.margin_left=Inches(0.08); c.margin_right=Inches(0.04)
-foot(s,"✓ full · ◐ partial · — none · *demo today. Sites: Appendix B.",10)
-notes(s,"Competition — scope checkmarks from public sites checked Dec 2026: Bproperty ('Buy, Sell, Rent Real Estate in Bangladesh', bproperty.com), Bikroy classifieds marketplace (bikroy.com — rentals/furniture listings, services partial), Airbnb (vacation/short-stay rentals, airbnb.com), Daraz BD e-commerce (daraz.com.bd — furniture retail), local brokers/dalal (offline referral, opaque pricing — qualitative). Food=catering subscriptions/menus, Student=tutor+books bundled, AI planner=seq. starter-kit. New City row is DEMO breadth today — verified supply is the gap (roadmap slide 14). No competitor traction/pricing claims made.")
+foot(s,"✓ full · ◐ partial · — none · *demo today. Scope as observed on public sites, Dec 2026.",10)
+notes(s,"Competition — scope checkmarks from public sites checked Dec 2026: Bproperty ('Buy, Sell, Rent Real Estate in Bangladesh', bproperty.com), Bikroy classifieds marketplace (bikroy.com — rentals/furniture listings, services partial), Airbnb (vacation/short-stay rentals, airbnb.com), Daraz BD e-commerce (daraz.com.bd — furniture retail), local brokers/dalal (offline referral, opaque pricing — qualitative). Food=catering subscriptions/menus, Student=tutor+books bundled, AI planner=seq. starter-kit. New City row is DEMO breadth today — verified supply is the gap (roadmap slide 15). Verified fee benchmarks (appendix notes only): Daraz furniture 10% commission; Airbnb host fee 15.5%. No Bproperty/Bikroy fee claims made (unverified).")
 
 # ---------- 11 WHY US ----------
 s=slide(); head(s,"Why us","Built for week one, not listing day.",11)
@@ -378,9 +378,9 @@ for i,(ic,t1,d1) in enumerate(rev):
     text(s,x+0.25,3.15,2.5,1.0,[[(t1,{"bold":True,"size":16.5,"color":FG,"font":FONT_HEAD})],[(d1,{"size":12.5,"color":MUTED})]],leading=1.15)
 card(s,0.55,4.5,12.23,1.5,fill=ESPRESSO,border=False)
 text(s,0.85,4.72,11.6,1.15,[[("Illustrative SOM math — assumptions A3+A4+A5:  ",{"bold":True,"color":DARKGOLD,"size":15,"font":FONT_HEAD})],
-[("3,000 moves × ৳33,000 basket × 5% take-rate ≈ ৳4.9M/yr revenue at SOM. GBV ≠ revenue. Nothing charged today.",{"size":15.5,"color":CREAM})]],leading=1.25)
+[("2,000 moves × ৳33,000 basket × 5% take-rate ≈ ৳3.3M/yr revenue at SOM. GBV ≠ revenue. Nothing charged today.",{"size":15.5,"color":CREAM})]],leading=1.25)
 foot(s,"All streams proposed until pilot supply signs. Unit economics: pilot phase (no invented CAC/LTV).",13)
-notes(s,"Business model — PROPOSED, nothing live/charged today (stated on slide). Visible math: A3 SOM 3,000 moves/yr (0.5% of SAM, yr-3 target) × A4 basket BDT 33,000 (catalog medians rent+furniture) = GBV ≈BDT 99M × A5 5% illustrative take-rate ≈BDT 4.9–5M/yr revenue. Sensitivity: SOM 0.1%⇒~BDT 1M; 1%⇒~BDT 10M at same take-rate. CAC/LTV deliberately not invented — pilot phase measures them.")
+notes(s,"Business model — PROPOSED, nothing live/charged today (stated on slide). Visible math: A3 SOM 2,000 moves/yr (0.5% of SAM≈0.40M, yr-3 target) × A4 basket BDT 33,000 (assumption: 1mo rent + starter furniture — Appendix A) = GBV ≈BDT 65M × A5 5% illustrative take-rate ≈BDT 3.3M/yr revenue. Sensitivity: SOM 0.1%⇒~BDT 0.65M; 1%⇒~BDT 6.5M at same take-rate. CAC/LTV deliberately not invented — pilot phase measures them.")
 
 # ---------- 13 GTM ----------
 s=slide(); head(s,"Go-to-market","Dhaka density first. Then follow the catalog.",14)
@@ -393,7 +393,7 @@ for i,(t1,d1) in enumerate(phases):
 text(s,0.55,5.85,12.2,0.9,[[("Channel logic (assumption, to test):  ",{"bold":True,"size":14.5,"color":FG,"font":FONT_HEAD}),
 ("partner-led first keeps paid CAC near zero until conversion proves.",{"size":14.5,"color":MUTED})]],leading=1.25)
 foot(s,"Phases follow catalog-city evidence (slide 8). No acquisition spend assumed in SOM math.",14)
-notes(s,"GTM is a PLAN with labeled assumptions, not results. Sequencing logic: supply density before demand spend; cities chosen from catalog coverage (Dhaka 28 listings strongest, then Chattogram 13, Sylhet 10 — counted data.ts); student peaks grounded in tertiary enrollment pattern (WDI 24.2% gross, slide 5). CAC: no number invented — 'partner-led first' is the stated assumption to validate in pilot (slide 15 proof points).")
+notes(s,"GTM is a PLAN with labeled assumptions, not results. Sequencing logic: supply density before demand spend; cities chosen from catalog coverage (Dhaka 28 listings strongest, then Chattogram 13, Sylhet 10 — counted data.ts); student peaks grounded in UGC first-year admissions ~49,900 in 2023 (slide 5). CAC: no number invented — 'partner-led first' is the stated assumption to validate in pilot (slide 15 proof points).")
 
 # ---------- 14 ROADMAP ----------
 s=slide(); head(s,"Roadmap","12 · 24 · 36 months. Supply first, scale second.",15)
@@ -444,14 +444,16 @@ notes(s,"Ask: (1) pilot supply partners in two launch cities replacing demo list
 s=slide(); head(s,"Appendix A","Sources & TAM workings.",19)
 appA=[
 "¹ World Bank WDI 2024 (api.worldbank.org): BD population 173,562,364; urban 56,717,264 (32.7%); urban growth 2.82%/yr (SP.URB.GROW); mobile subs 108.1/100 (IT.CEL.SETS.P2).",
-"² World Bank WDI: internet users 44.5% of pop. (2023, IT.NET.USER.ZS); tertiary gross enrollment 24.2% (2023, SE.TER.ENRR).",
-"³ DataReportal, Digital 2025: Bangladesh (Jan-2025; GSMA/Kepios): 185M mobile connections (106%), 77.7M internet users, median age 26.0.",
-"TAM workings — A1 movers 3% of urban/yr (2–5% ⇒ 37–94B) ≈1.70M · A2 SAM 35% ≈0.60M · A3 SOM 0.5% of SAM yr-3 ≈3,000 (target) · A4 basket ৳33,000 (catalog medians) · A5 take-rate 5% illustrative ⇒ SOM revenue ≈৳4.9M/yr. GBV≠revenue.",
+"² ITU via World Bank WDI (2024): individuals using the internet 53.4% (IT.NET.USER.ZS). WDI tertiary GER 24.2% (2023) = gross ratio — context only, never movers/intake.",
+"³ GSMA State of Mobile Internet Connectivity (2022 ed.; 2025 forecast): ~59% of people are unique mobile subscribers. Connections ≠ people (multi-SIM inflates counts).",
+"⁴ UGC: public universities admitted ~49,900 first-year students in 2023 (50,455 seats).",
+"⁵ Numbeo (crowd-sourced, Dec 2026): Dhaka 1BR ≈BDT 18,538/mo; Chattogram ≈BDT 15,060/mo — basket rent anchor.",
+"TAM workings (Option A) — A1 movers ≈1–3% of urban households/yr, central 2% ⇒ ≈1.13M (no official annual-movers stat; rural→urban alone ~0.4–1%/yr WB; intra-urban churn in assumption) · A2 SAM 35% ≈0.40M · A3 SOM 0.5% SAM yr-3 ≈2,000 (target) · A4 basket ≈৳33,000/move (1mo rent 15–25k + furniture 10–20k assumption; midpoint 25–45k — catalog medians demo only) · A5 5% ⇒ revenue ≈৳3.3M/yr. GBV≠revenue.",
 "Catalog medians method: parsed src/lib/data.ts Dec 2026 (30/12/8/12/8/12 per category); monthly rent n=21, nightly n=9. Demo prices — sizing input only.",
 ]
 text(s,0.55,2.1,12.23,4.6,[[(t,{"size":15,"color":FG})] for t in sum(([t,""] for t in appA),[])],leading=1.45)
 foot(s,"Appendix A — every stat on slides 2/4/5/9 traces to [1]–[3] above or is labeled ASSUMPTION A1–A5.",19)
-notes(s,"Appendix A talk track: walk the workings only if challenged. Key honesty points: (1) no direct movers/yr statistic exists — A1 is an explicit assumption with 2–5% sensitivity; (2) DataReportal urban share (41.6%, UN-based) differs from WDI (32.7%) — deck uses WDI consistently for TAM, DataReportal only for mobile/internet/age; (3) tertiary 24.2% is a gross ratio, not a headcount. Full URLs/dates in completion file.")
+notes(s,"Appendix A talk track: walk the workings only if challenged. Key honesty points: (1) no direct movers/yr statistic exists — A1 is an explicit assumption with 1–3% sensitivity; (2) national urban definitions vary — deck uses WDI 32.7%/56.7M consistently (other national definitions not used on slides); (3) tertiary GER 24.2% is gross-ratio context only, never movers — student grounding uses UGC admissions [4]. Full URLs/dates in completion file.")
 
 # ---------- 19 APPENDIX B ----------
 s=slide(); head(s,"Appendix B","Catalog data + competition notes.",20)
@@ -474,7 +476,7 @@ for i,row in enumerate(rowsB):
         c=tbl.cell(i+1,j); c.text=""; pp=c.text_frame.paragraphs[0]; r=pp.add_run(); r.text=val; r.font.name=FONT_BODY; r.font.size=Pt(13.5); r.font.bold=(j==0); r.font.color.rgb=FG
         c.fill.solid(); c.fill.fore_color.rgb=CARD if i%2==0 else SAND; c.margin_left=Inches(0.08)
 text(s,0.55,5.6,12.23,1.3,[[("Competition notes: ",{"bold":True,"size":13,"color":FG,"font":FONT_HEAD}),
-("Bproperty (rent/buy portal) · Bikroy (classifieds incl. furniture) · Airbnb (short-stay) · Daraz (furniture retail) · brokers/dalal (offline, opaque). Public sites checked Dec 2026; scope matrix slide 10 is qualitative.",{"size":13,"color":MUTED})]],leading=1.25)
+("Bproperty (rent/buy portal) · Bikroy (classifieds incl. furniture) · Airbnb (short-stay) · Daraz (furniture retail) · brokers/dalal (offline, opaque). Public sites checked Dec 2026; scope matrix slide 10 is qualitative. Fee benchmarks (verified, appendix only): Daraz furniture 10%, Airbnb host 15.5%.",{"size":13,"color":MUTED})]],leading=1.25)
 foot(s,"Appendix B — catalog computed from src/lib/data.ts at build time. Demo data throughout.",20)
 notes(s,"Appendix B: table values are build-time computed (script parses data.ts; medians: houses overall mixed rent types shown via subsets, assistants 465 demo rate, caterers 82.5/meal→৳83 rounded on slide 8, furniture 13,000, tutors 7,250, bookstores no price field). Competition notes from URLs on slide 10 notes. If challenged on any checkmark, walk scope definitions there.")
 
@@ -484,3 +486,89 @@ assert len(_md5s)==len(set(_md5s)), f"duplicate photo MD5s {_md5s}"
 print(f"photo placements: {len(_md5s)} unique MD5s OK")
 out=DECK/"newcity-pitch.pptx"; prs.save(str(out))
 print(f"saved {out} slides={len(prs.slides._sldIdLst)}")
+
+# ---------- transitions + entrance animations (native OOXML, post-process zip) ----------
+# System (one consistent family): Push-from-right (spd=med) on slides 1-18, Fade on appendices 19-20.
+# Entrances: auto-start cascade on slide entry (no click needed) — fade + small rise (0.08), 650ms,
+# stagger 140ms capped at 1260ms. Final states are the static shapes (animations only add timing;
+# LibreOffice/PDF export renders full content regardless).
+def add_transitions_and_animations(path):
+    import zipfile, io as _io
+    from lxml import etree
+    P="http://schemas.openxmlformats.org/presentationml/2006/main"
+    A="http://schemas.openxmlformats.org/drawingml/2006/main"
+    def q(t): return f"{{{P}}}{t}"
+    zin=zipfile.ZipFile(path)
+    names=zin.namelist(); blobs={n:zin.read(n) for n in names}; zin.close()
+    slide_names=sorted([n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml",n)], key=lambda n:int(re.search(r"\d+",n).group()))
+    for idx,sname in enumerate(slide_names,1):
+        root=etree.fromstring(blobs[sname])
+        # --- collect target shape ids (exclude full-slide background) ---
+        targets=[]
+        for sp in root.iter():
+            if sp.tag in (q("sp"),q("pic")):
+                cnv=sp.find(f".//{q('cNvPr')}")
+                if cnv is None: continue
+                off=sp.find(f".//{{{A}}}off"); ext=sp.find(f".//{{{A}}}ext")
+                if off is not None and ext is not None and off.get("x")=="0" and off.get("y")=="0" and int(ext.get("cx",0))>=12190000:
+                    continue  # background
+                targets.append(cnv.get("id"))
+        # --- transition element (insert after cSld / clrMapOvr) ---
+        inner='<p:push dir="r"/>' if idx<19 else '<p:fade thruBlk="0"/>'
+        trans=etree.fromstring(f'<p:transition xmlns:p="{P}" spd="med" advClick="1">{inner}</p:transition>')
+        insert_at=1
+        for j,ch in enumerate(root):
+            if ch.tag in (q("cSld"),q("clrMapOvr")): insert_at=j+1
+        root.insert(insert_at,trans)
+        # --- timing: one auto-start group, staggered fade+rise effects ---
+        _id=[100]
+        def nid():
+            _id[0]+=1; return str(_id[0])
+        def el(parent,tag,**attrs):
+            e=etree.SubElement(parent,q(tag))
+            for k,v in attrs.items(): e.set(k,str(v))
+            return e
+        def cond(parent,delay,evt=None):
+            sc=el(parent,"stCondLst"); c=el(sc,"cond",delay=delay)
+            if evt: c.set("evt",evt)
+            return c
+        def tgt(parent,spid):
+            t=el(parent,"tgtEl"); return el(t,"spTgt",spid=spid)
+        timing=el(root,"timing") if False else None
+        # build timing element detached then insert after transition
+        timing=etree.Element(q("timing"))
+        tnLst=el(timing,"tnLst"); par=el(tnLst,"par")
+        ctn=el(par,"cTn",id=nid(),dur="indefinite",restart="never",nodeType="tmRoot")
+        child=el(ctn,"childTnLst")
+        seq=el(child,"seq",concurrent="1",nextAc="seek")
+        sctn=el(seq,"cTn",id=nid(),dur="indefinite",nodeType="mainSeq")
+        schild=el(sctn,"childTnLst")
+        grp=el(schild,"par"); gctn=el(grp,"cTn",id=nid(),fill="hold")
+        cond(gctn,0)  # no evt=onClick -> auto-start on slide entry
+        gchild=el(gctn,"childTnLst")
+        for k,spid in enumerate(targets):
+            delay=min(k*140,1260)
+            ep=el(gchild,"par"); ec=el(ep,"cTn",id=nid(),presetID=10,presetClass="entr",presetSubtype=0,fill="hold",grpId=0,nodeType="withEffect")
+            cond(ec,delay)
+            ech=el(ec,"childTnLst")
+            # visibility set
+            st=el(ech,"set"); bh=el(st,"cBhvr"); sc2=el(bh,"cTn",id=nid(),dur="1",fill="hold"); cond(sc2,0)
+            tgt(bh,spid); al=el(bh,"attrNameLst"); e2=el(al,"attrName"); e2.text="style.visibility"
+            to=el(st,"to"); sv=el(to,"strVal",val="visible")
+            # fade effect
+            ae=el(ech,"animEffect",transition="in",filter="fade")
+            bh2=el(ae,"cBhvr"); el(bh2,"cTn",id=nid(),dur="650"); tgt(bh2,spid)
+            # rise motion (small offset from below, ease-out decel)
+            am=el(ech,"animMotion",origin="parent",path="M 0.00000 0.08000 L 0.00000 0.00000",ptsTypes="",rAng="0")
+            bh3=el(am,"cBhvr"); el(bh3,"cTn",id=nid(),dur="650",decel="50"); tgt(bh3,spid)
+            al3=el(bh3,"attrNameLst")
+            for an in ("ppt_x","ppt_y"):
+                ee=el(al3,"attrName"); ee.text=an
+        root.insert(insert_at+1,timing)
+        blobs[sname]=etree.tostring(root,xml_declaration=True,encoding="UTF-8",standalone=True)
+    tmp=path.with_suffix(".tmp.pptx")
+    with zipfile.ZipFile(tmp,"w",zipfile.ZIP_DEFLATED) as zout:
+        for n in names: zout.writestr(n,blobs[n])
+    tmp.replace(path)
+    print(f"transitions+animations added to {len(slide_names)} slides")
+add_transitions_and_animations(out)
